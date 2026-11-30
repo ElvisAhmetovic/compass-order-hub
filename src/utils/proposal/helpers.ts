@@ -4,19 +4,19 @@ import { supabase } from "@/integrations/supabase/client";
 export const getProposalStatusColor = (status: string) => {
   switch (status) {
     case "Draft":
-      return "bg-yellow-100 text-yellow-800";
+      return "bg-muted text-muted-foreground";
     case "Sent":
-      return "bg-blue-100 text-blue-800";
+      return "bg-info/10 text-info";
     case "Accepted":
-      return "bg-green-100 text-green-800";
+      return "bg-success/10 text-success";
     case "Rejected":
-      return "bg-red-100 text-red-800";
+      return "bg-destructive/10 text-destructive";
     case "Expired":
-      return "bg-gray-100 text-gray-800";
+      return "bg-muted text-muted-foreground";
     case "Revised":
-      return "bg-purple-100 text-purple-800";
+      return "bg-status-review/10 text-status-review";
     default:
-      return "bg-gray-100 text-gray-800";
+      return "bg-muted text-muted-foreground";
   }
 };
 

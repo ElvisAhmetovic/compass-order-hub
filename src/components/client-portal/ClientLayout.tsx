@@ -17,7 +17,7 @@ const ClientLayout = ({ children }: ClientLayoutProps) => {
       <ClientHeader />
       <ClientTopNav />
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 md:px-8 py-6 md:py-8 pb-24 md:pb-10">
-        {children}
+        <div key={pathname} className="ui-page-enter">{children}</div>
       </main>
     </div>
   );

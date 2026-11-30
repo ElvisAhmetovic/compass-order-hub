@@ -41,7 +41,7 @@ const STATUS_TRANSLATION_MAP: Record<string, ClientStatusConfig> = {
     label: "Completed", 
     emoji: "🎉", 
     badgeVariant: "default",
-    badgeClassName: "bg-green-500 hover:bg-green-600 text-white",
+    badgeClassName: "bg-success hover:bg-success/90 text-success-foreground",
     progress: 100 
   },
   "Cancelled": { 
@@ -80,7 +80,7 @@ const STATUS_TRANSLATION_MAP: Record<string, ClientStatusConfig> = {
     label: "Action Required", 
     emoji: "🕒", 
     badgeVariant: "action",
-    badgeClassName: "bg-red-500 hover:bg-red-600 text-white",
+    badgeClassName: "bg-destructive hover:bg-destructive/90 text-destructive-foreground",
     progress: 50,
     requiresAction: true,
     actionButtonLabel: "Provide Feedback"

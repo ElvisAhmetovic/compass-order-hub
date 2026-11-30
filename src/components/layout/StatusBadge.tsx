@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { statusTone, type StatusTone } from '@/lib/statusTone';
 
@@ -24,8 +25,13 @@ interface StatusBadgeProps {
 export function StatusBadge({ status, label, tone, className }: StatusBadgeProps) {
   const t = tone ?? statusTone(status);
   const text = label ?? (status ?? '').replace(/_/g, ' ');
+  const prev = useRef(status);
+  const [changed, setChanged] = useState(0);
+  useEffect(() => {
+    if (prev.current !== status) { prev.current = status; setChanged((n) => n + 1); }
+  }, [status]);
   return (
-    <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize', TONE_CLASS[t], className)}>
+    <span key={changed} className={cn(changed > 0 && 'ui-status-changed', 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize', TONE_CLASS[t], className)}>
       <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
       {text}
     </span>

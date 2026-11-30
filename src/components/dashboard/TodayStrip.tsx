@@ -1,3 +1,4 @@
+import { useCountUp } from '@/hooks/useCountUp';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { AlertTriangle, LifeBuoy, Mail, ListChecks, Plus, FileText, FileSignature } from 'lucide-react';
@@ -57,18 +58,19 @@ export function TodayStrip({ onCreateOrder }: { onCreateOrder?: () => void }) {
         </div>
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {cards.map(({ label, value, href, icon: Icon, tone }) => (
+        {cards.map(({ label, value, href, icon: Icon, tone }, i) => (
           <Link
             key={label}
             to={href}
-            className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+            style={{ '--i': i } as React.CSSProperties}
+            className="ui-stagger group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
           >
             <span className={cn('flex h-10 w-10 items-center justify-center rounded-xl', TONE[tone])}>
               <Icon className="h-5 w-5" strokeWidth={1.75} />
             </span>
             <span className="min-w-0">
               <span className="block text-2xl font-bold tabular-nums text-foreground">
-                {isError ? '–' : value ?? '…'}
+                {isError ? '–' : value == null ? '…' : <CountUp value={value} />}
               </span>
               <span className="block truncate text-xs font-medium text-muted-foreground">{label}</span>
             </span>
@@ -77,4 +79,8 @@ export function TodayStrip({ onCreateOrder }: { onCreateOrder?: () => void }) {
       </div>
     </section>
   );
+}
+
+function CountUp({ value }: { value: number }) {
+  return <>{useCountUp(value)}</>;
 }

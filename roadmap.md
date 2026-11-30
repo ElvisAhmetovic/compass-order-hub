@@ -37,3 +37,9 @@
 - [x] Styled confirmation box replaces 15 browser confirms
 - [x] Quick-and-calm motion, unified toast look, last plain "Loading..." texts replaced, red trash buttons, keyboard focus ring
 - [ ] Signed-in click-through of team pages (signed-in checks not available here; owner checks)
+
+## Design QA round 3 (approved 2026-11-30)
+- [x] Leftover offer and portal status colours moved to status colours
+- [x] Page fade-in, staggered Today cards, table rows fade, count-up numbers, status pulse on change, tab pop, shimmer loading
+- [ ] Check-mark pop on save buttons (not done: needs per-form changes)
+- [ ] Signed-in visual check of the new motion (owner)

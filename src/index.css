@@ -252,10 +252,24 @@ html {
   html.workspace .ui-toast { border-radius: 0.875rem; box-shadow: var(--shadow-lg); font-family: inherit; }
   html.workspace .ui-btn:not([data-variant="destructive"]):not([data-variant="default"]):has(> svg.lucide-trash-2:only-child, > svg.lucide-trash:only-child) { color: hsl(var(--destructive)); }
   html.workspace .ui-btn:not([data-variant="destructive"]):not([data-variant="default"]):has(> svg.lucide-trash-2:only-child, > svg.lucide-trash:only-child):hover { background-color: hsl(var(--destructive) / 0.1); }
+  /* ---- Motion pass 3 ---- */
+  html.workspace .ui-page-enter { animation: ui-rise-in .28s var(--ease-out-soft) both; }
+  html.workspace .ui-stagger { animation: ui-rise-in .32s var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * 45ms); }
+  html.workspace .ui-tr { animation: ui-fade-in .25s var(--ease-out-soft) both; }
+  html.workspace .ui-status-changed { animation: ui-status-pulse .6s var(--ease-out-soft); }
+  html.workspace .ui-tab[data-state="active"] { animation: ui-pop-in .18s var(--ease-out-soft); }
+  html.workspace .ui-skeleton { animation: ui-shimmer 1.4s ease-in-out infinite; background: linear-gradient(90deg, hsl(var(--muted)) 0%, hsl(var(--muted-foreground) / 0.12) 50%, hsl(var(--muted)) 100%); background-size: 200% 100%; }
+  html.workspace .bg-sidebar .sb-item { position: relative; }
+  html.workspace .bg-sidebar .sb-label { transition: opacity .18s var(--ease-out-soft); }
+  html.workspace main .grid > .ui-card { animation: ui-rise-in .3s var(--ease-out-soft) both; }
+  @keyframes ui-rise-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes ui-status-pulse { 0% { box-shadow: 0 0 0 0 currentColor; transform: scale(1); } 40% { transform: scale(1.06); } 100% { box-shadow: 0 0 0 6px transparent; transform: scale(1); } }
+  @keyframes ui-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
   @keyframes ui-fade-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes ui-pop-in { from { opacity: 0; transform: scale(.96) translateY(4px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
     html.workspace .ui-btn:active:not(:disabled), html.workspace a .ui-card:hover { transform: none; }
+    html.workspace .ui-page-enter, html.workspace .ui-stagger, html.workspace .ui-tr, html.workspace .ui-status-changed, html.workspace .ui-skeleton, html.workspace main .grid > .ui-card { animation: none !important; }
     html.workspace * { transition-duration: 0.01ms !important; }
   }
 
