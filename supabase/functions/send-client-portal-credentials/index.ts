@@ -62,6 +62,7 @@ const handler = async (req: Request): Promise<Response> => {
       clientEmail,
       clientName,
       password,
+      resetLink,
       companyName,
       senderName,
       senderId,
@@ -84,19 +85,23 @@ const handler = async (req: Request): Promise<Response> => {
         </div>
         <p style="font-size:16px;line-height:1.6;">Hallo <strong>${name}</strong>,</p>
         <p style="font-size:16px;line-height:1.6;">${isResend
-          ? "Ihre Zugangsdaten für das Kundenportal wurden aktualisiert. Bitte verwenden Sie die folgenden Daten:"
+          ? (resetLink ? "Sie haben Ihre Zugangsdaten für das Kundenportal angefordert." : "Ihre Zugangsdaten für das Kundenportal wurden aktualisiert. Bitte verwenden Sie die folgenden Daten:")
           : "Ihr Kundenportal-Konto wurde erstellt. Dort sehen Sie Ihre Aufträge, Rechnungen und offene Zahlungen und können direkt mit unserem Team kommunizieren."}</p>
         <p style="font-size:14px;line-height:1.6;color:#555;"><em>${isResend
-          ? "Your client portal login has been updated. Please use the details below:"
+          ? (resetLink ? "You requested your client portal login." : "Your client portal login has been updated. Please use the details below:")
           : "Your client portal account has been created. There you can see your orders, invoices and open payments and talk to our team directly."}</em></p>
         <div style="background:#f8f9fa;border:1px solid #e9ecef;border-radius:8px;padding:20px;margin:24px 0;">
           <h3 style="margin:0 0 16px 0;">Ihre Zugangsdaten / Your login details</h3>
           <table style="width:100%;border-collapse:collapse;">
             <tr><td style="padding:8px 0;color:#666;font-weight:600;">Portal:</td><td style="padding:8px 0;"><a href="${portalUrl}" style="color:#1e3a5f;">${portalUrl}</a></td></tr>
             ${row("E-Mail:", clientEmail)}
-            ${row("Passwort / Password:", password)}
+            ${resetLink ? "" : row("Passwort / Password:", password)}
           </table>
         </div>
+        ${resetLink ? `<p style="font-size:16px;line-height:1.6;">Bitte legen Sie über den folgenden Button ein neues Passwort fest. Der Link ist nur einmal gültig.<br/><em style="font-size:14px;color:#555;">Please set a new password using the button below. The link works only once.</em></p>
+        <div style="text-align:center;margin:30px 0;">
+          <a href="${resetLink}" style="background:#1e3a5f;color:white;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;">Neues Passwort festlegen / Set new password →</a>
+        </div>` : ""}
         <div style="text-align:center;margin:30px 0;">
           <a href="${portalUrl}" style="background:#1e3a5f;color:white;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;">Zum Portal / Go to portal →</a>
         </div>
@@ -140,7 +145,7 @@ const handler = async (req: Request): Promise<Response> => {
           <li><strong>Time:</strong> ${new Date().toISOString()}</li>
           <li><strong>Portal Login:</strong> <a href="${portalUrl}">${portalUrl}</a></li>
         </ul>
-        <p><strong>Password sent:</strong> <code>${password}</code></p>
+        ${resetLink ? "<p><strong>Password reset link sent (no password shared).</strong></p>" : `<p><strong>Password sent:</strong> <code>${password}</code></p>`}
       </div>
     `;
 

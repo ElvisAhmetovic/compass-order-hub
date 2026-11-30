@@ -23,6 +23,6 @@
 ## Security fixes (plan approved 2026-11-30)
 - [x] Step 1: invoice functions team/server only
 - [x] Step 2: portal login status lookup team only
-- [ ] Step 3: old role checks — waiting on owner's choice of roles for 18 accounts without a role + 1 mismatch
-- [ ] Step 4: "send me my login" reset-link change — waiting on approval of email change
+- [x] Step 3: old role checks moved to user_roles; 4 client accounts given client role, 14 others stay without access
+- [x] Step 4: existing clients get a one-time set-password link; team emails never turned into clients
 - [ ] Step 5: secret code for automatic email jobs

@@ -79,24 +79,36 @@ serve(async (req) => {
       .eq('role', 'client')
       .maybeSingle();
 
-    const password = generatePassword();
+    // Existing accounts never get their password overwritten: they receive a one-time
+    // "set a new password" link instead (signs them in and opens portal settings).
+    const APP_URL = Deno.env.get('APP_URL') || 'https://www.empriatech.com';
+    const makeResetLink = async (): Promise<string> => {
+      const { data, error } = await supabase.auth.admin.generateLink({
+        type: 'recovery',
+        email: clientEmail,
+        options: { redirectTo: `${APP_URL}/client/settings` },
+      });
+      const link = data?.properties?.action_link;
+      if (error || !link) {
+        console.error('Error creating reset link:', error);
+        throw new Error('Failed to create reset link');
+      }
+      return link;
+    };
+
+    let password: string | null = generatePassword();
+    let resetLink: string | null = null;
     let userId: string;
 
     if (existingProfile) {
-      // Update password for existing user
       userId = existingProfile.id;
-      const { error: updateError } = await supabase.auth.admin.updateUserById(userId, {
-        password,
-      });
-      if (updateError) {
-        console.error('Error updating user password:', updateError);
-        throw new Error('Failed to update credentials');
-      }
+      password = null;
+      resetLink = await makeResetLink();
     } else {
       // Create new client user
       const { data: newUser, error: createError } = await supabase.auth.admin.createUser({
         email: clientEmail,
-        password,
+        password: password ?? undefined,
         email_confirm: true,
         user_metadata: {
           first_name: clientName.split(' ')[0] || clientName,
@@ -118,7 +130,8 @@ serve(async (req) => {
           }
           if (authUser) {
             userId = authUser.id;
-            await supabase.auth.admin.updateUserById(userId, { password });
+            password = null;
+            resetLink = await makeResetLink();
           } else {
             throw new Error('Failed to find or create user');
           }
@@ -129,7 +142,12 @@ serve(async (req) => {
         userId = newUser.user!.id;
       }
 
-      // Make sure the account is a fully set-up portal client
+      // Make sure the account is a fully set-up portal client (never turn a team account into a client)
+      const { data: teamRole } = await supabase.from('user_roles').select('role')
+        .eq('user_id', userId!).in('role', ['admin', 'agent', 'user']).limit(1);
+      if (teamRole && teamRole.length > 0) {
+        throw new Error('This email belongs to a team account');
+      }
       await supabase.from('profiles').update({ role: 'client' }).eq('id', userId!);
       await supabase.from('user_roles').upsert(
         { user_id: userId!, role: 'client' },
@@ -162,6 +180,7 @@ serve(async (req) => {
         clientEmail,
         clientName,
         password,
+        resetLink,
         companyName,
         senderName: 'Media Marketing',
         senderId: null,
