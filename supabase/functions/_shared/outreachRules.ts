@@ -250,7 +250,50 @@ export function headerValue(headers: Record<string, string>, name: string): stri
   return k ? String(headers[k]) : null;
 }
 
-/** Spam scan never flags replies linked to one of our offers or sent by a known client. */
-export function spamScanProtected(r: { draft_id: string | null; from_email: string }, knownEmails: Set<string>): boolean {
-  return !!r.draft_id || knownEmails.has((r.from_email ?? "").trim().toLowerCase());
+/** Free-mail domains are never used for "same company as a client" matching. */
+export const FREE_MAIL_DOMAINS = ["gmail.com","googlemail.com","outlook.com","hotmail.com","live.com","yahoo.com","icloud.com","me.com","gmx.de","gmx.net","gmx.at","web.de","t-online.de","aol.com","proton.me","protonmail.com","mail.com","freenet.de","yahoo.de","outlook.de","hotmail.de","ziggo.nl","kpnmail.nl"];
+export const emailDomain = (e: string | null | undefined) => (e ?? "").trim().toLowerCase().split("@")[1] ?? "";
+/** Company domains of known clients (free-mail domains excluded). */
+export function clientDomains(emails: Iterable<string>): Set<string> {
+  const out = new Set<string>();
+  for (const e of emails) { const d = emailDomain(e); if (d && !FREE_MAIL_DOMAINS.includes(d)) out.add(d); }
+  return out;
+}
+/** Subject shows the mail is an answer to one of our mails. */
+export const isReplySubject = (s: string | null | undefined) => /^\s*(re|aw|antw|antwort|sv|wg)\s*(\[\d+\])?\s*:/i.test(s ?? "");
+
+export type SpamProtectContext = { knownEmails: Set<string>; clientDomains?: Set<string>; contactedEmails?: Set<string> };
+/** Spam scan never flags: offer-linked replies, known clients, colleagues at a client's company domain, people we emailed before, and answers to our mail. */
+export function spamScanProtected(r: { draft_id: string | null; from_email: string; subject?: string | null }, ctx: Set<string> | SpamProtectContext): boolean {
+  const c: SpamProtectContext = ctx instanceof Set ? { knownEmails: ctx } : ctx;
+  const email = (r.from_email ?? "").trim().toLowerCase();
+  if (r.draft_id || c.knownEmails.has(email)) return true;
+  if (c.contactedEmails?.has(email)) return true;
+  const d = emailDomain(email);
+  if (d && c.clientDomains?.has(d)) return true;
+  return isReplySubject(r.subject);
+}
+
+/** Words that may mean a lead, order or real answer (EN/DE/NL). Such mails are never auto-ticked. */
+export const LEAD_SIGNAL_TERMS = [
+  "interesse","interested","interest in","angebot anfordern","quote","quotation","offerte","prijs","preis","price","kosten","cost","budget",
+  "termin","appointment","call me","rückruf","ruf mich","bel me","afspraak","meeting","gespräch",
+  "auftrag","bestellung","order","bestellen","beauftragen","opdracht",
+  "rechnung","invoice","factuur","zahlung","payment","betaling","überweisung",
+  "website","webseite","homepage","seo","google ads","werbung","marketing","social media","logo",
+  "praxis","zahnarzt","dental","patient","klinik","practice",
+  "ihr angebot","your offer","uw aanbod","ihre nachricht","your email","rückfrage","frage","question","vraag",
+];
+const BULK_TERMS = ["unsubscribe","abmelden","abbestellen","afmelden","uitschrijven","newsletter","nieuwsbrief","view in browser","im browser ansehen"];
+export const hasLeadSignal = (text: string) => { const t = text.toLowerCase(); return LEAD_SIGNAL_TERMS.some((w) => t.includes(w)); };
+export const looksBulk = (text: string) => { const t = text.toLowerCase(); return BULK_TERMS.some((w) => t.includes(w)); };
+
+export const SPAM_MIN_CONFIDENCE = 85;
+export type SpamVerdict = "spam" | "review" | "genuine";
+/** Final decision: only confident spam without lead signals is ticked. Lead words in a non-bulk mail → review; in a bulk mail (newsletter with "price" etc.) → spam only at higher confidence. */
+export function finalSpamVerdict(ai: SpamVerdict, confidence: number, s: { leadSignal: boolean; bulk: boolean }): SpamVerdict {
+  if (ai !== "spam") return ai;
+  if (confidence < SPAM_MIN_CONFIDENCE) return "review";
+  if (s.leadSignal && !(s.bulk && confidence >= 95)) return "review";
+  return "spam";
 }

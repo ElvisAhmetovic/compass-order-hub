@@ -41,6 +41,7 @@ export default function OutreachReplies({ replies, drafts, q, onChanged }: {
   const [deleting, setDeleting] = useState(false);
   const [scanning, setScanning] = useState(false);
   const [spamReasons, setSpamReasons] = useState<Map<string, string>>(new Map());
+  const [reviewReasons, setReviewReasons] = useState<Map<string, string>>(new Map());
   const qc = useQueryClient();
   const { data: known = [] } = useClientsByEmail(replies.map((r) => r.from_email));
   const byId = new Map(drafts.map((d) => [d.id, d]));
@@ -81,11 +82,18 @@ export default function OutreachReplies({ replies, drafts, q, onChanged }: {
     setScanning(true);
     const { data, error } = await supabase.functions.invoke("outreach-spam-scan", { body: { ids } });
     setScanning(false);
-    const found: { id: string; reason: string }[] = data?.spam ?? [];
-    if (error && !found.length) { toast({ title: "Spam check failed", description: error.message, variant: "destructive" }); return; }
-    setSpamReasons(new Map(found.map((f) => [f.id, f.reason])));
+    type Hit = { id: string; reason: string; confidence: number };
+    const found: Hit[] = data?.spam ?? [];
+    const review: Hit[] = data?.review ?? [];
+    if (error && !found.length && !review.length) { toast({ title: "Spam check failed", description: error.message, variant: "destructive" }); return; }
+    setSpamReasons(new Map(found.map((f) => [f.id, `${f.confidence}% · ${f.reason}`])));
+    setReviewReasons(new Map(review.map((f) => [f.id, f.reason])));
     setSelected(new Set(found.map((f) => f.id)));
-    toast({ title: `${found.length} of ${ids.length} look like spam and are selected`, description: "Untick anything that is a real reply, then press Move to spam." });
+    toast({
+      title: `${found.length} spam selected, ${review.length} to check manually, ${data?.genuine ?? 0} genuine, ${(data?.protected ?? 0) + (list.length - ids.length)} protected`,
+      description: error ? "Part of the check failed — only the checked replies are marked." : "Untick anything that is a real reply, then press Move to spam. Yellow ones are not ticked — open and decide.",
+      variant: error ? "destructive" : undefined,
+    });
   };
   const moveToSpam = async () => {
     const knownEmails = new Set(known.map((c) => (c.email ?? "").trim().toLowerCase()).filter(Boolean));
@@ -165,6 +173,7 @@ export default function OutreachReplies({ replies, drafts, q, onChanged }: {
                     : <Badge variant="outline">Not linked to an offer</Badge>}
                   {r.source === "office" && <Badge variant="outline" className="ml-1">Office inbox</Badge>}
                   {spamReasons.has(r.id) && <Badge variant="destructive" className="ml-1">Spam · {spamReasons.get(r.id)}</Badge>}
+                  {reviewReasons.has(r.id) && <Badge className="ml-1 bg-amber-100 text-amber-900 hover:bg-amber-100 border-amber-300">Check manually · {reviewReasons.get(r.id)}</Badge>}
                   {r.ticket_skip_reason === "newsletter" && <Badge variant="outline" className="ml-1">Newsletter / not a reply</Badge>}
                   {r.forwarded_to && <p className="text-xs text-muted-foreground mt-1">Forwarded to {r.forwarded_to}</p>}
                   {r.followup_status && <p className="text-xs text-muted-foreground mt-1">{followUpLabel(r)}</p>}

@@ -20,3 +20,18 @@ describe("moving replies to spam", () => {
     expect(showsInReplies({ spam_at: null })).toBe(true);
   });
 });
+
+describe("splitSpamMove extra protections", () => {
+  it("Given a colleague at a client's company domain, then it is kept", () => {
+    const r = splitSpamMove([{ id: "1", draft_id: null, from_email: "boss@firma.de" }], new Set(["client@firma.de"]));
+    expect(r.protectedRows).toHaveLength(1);
+  });
+  it("Given a client on gmail, then other gmail senders can be moved", () => {
+    const r = splitSpamMove([{ id: "1", draft_id: null, from_email: "promo@gmail.com" }], new Set(["client@gmail.com"]));
+    expect(r.movable).toHaveLength(1);
+  });
+  it("Given an 'AW:' subject, then it is kept", () => {
+    const r = splitSpamMove([{ id: "1", draft_id: null, from_email: "a@b.de", subject: "AW: Angebot" }], new Set());
+    expect(r.protectedRows).toHaveLength(1);
+  });
+});
