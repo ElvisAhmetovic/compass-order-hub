@@ -24,6 +24,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "next-themes";
 import Index from "./pages/Index";
+import WorkspaceScope from "@/components/layout/WorkspaceScope";
+import GlobalSearch from "@/components/layout/GlobalSearch";
 const AssistantBubble = lazy(() => import("@/components/assistant/AssistantBubble"));
 const ServicePage = lazy(() => import("./pages/ServicePage"));
 const LegalPage = lazy(() => import("./pages/LegalPage"));
@@ -145,6 +147,8 @@ function App() {
           <AuthProvider>
             <Router>
               <NavigationProgress />
+              <WorkspaceScope />
+              <GlobalSearch />
               <Suspense fallback={null}><AssistantBubble /></Suspense>
               <div className="min-h-screen bg-background">
                 <Suspense fallback={<div className="min-h-screen bg-background" />}>

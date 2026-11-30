@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { LogOut, Building2 } from "lucide-react";
 import { DarkModeToggle } from "@/components/theme/DarkModeToggle";
 import ClientNotificationCenter from "@/components/client-portal/ClientNotificationCenter";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useLanguage } from "@/context/ClientLanguageContext";
@@ -17,10 +16,9 @@ const ClientHeader = () => {
   const initials = `${(user?.first_name || "")[0] || ""}${(user?.last_name || "")[0] || ""}`.toUpperCase() || "?";
 
   return (
-    <header className="h-14 md:h-16 border-b border-border bg-card px-3 md:px-6 flex items-center justify-between gap-2">
+    <header className="sticky top-0 z-30 h-14 md:h-16 border-b border-border bg-card/90 backdrop-blur px-3 md:px-6 flex items-center justify-between gap-2">
       <div className="flex items-center gap-2 md:gap-3 min-w-0 flex-1">
-        <SidebarTrigger className="md:hidden" />
-        <Building2 className="h-5 w-5 md:h-6 md:w-6 text-primary flex-shrink-0" />
+        <span className="hidden sm:inline-flex items-center gap-2 font-heading font-bold text-foreground mr-2"><Building2 className="h-5 w-5 text-primary" />{t('nav.clientPortal')}</span>
         <Avatar className="h-7 w-7 border border-border flex-shrink-0">
           <AvatarImage src={user?.avatar_url || undefined} alt="Profile" />
           <AvatarFallback className="text-[10px] font-semibold bg-primary/10 text-primary">

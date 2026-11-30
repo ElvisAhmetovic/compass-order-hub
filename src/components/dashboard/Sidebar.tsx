@@ -46,8 +46,10 @@ import {
   Globe,
   Music2,
   Twitter as TwitterIcon,
-  Share2
+  Share2,
+  Search
 } from 'lucide-react';
+import { OPEN_GLOBAL_SEARCH } from '@/components/layout/GlobalSearch';
 import { isSuperAdminEmail, fetchLateCountToday } from '@/services/workHoursV2Service';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
@@ -55,6 +57,18 @@ import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useSidebarConfig } from '@/hooks/useSidebarConfig';
 
+
+// Sidebar sections; labels must match menuItems (and Settings show/hide labels).
+const SIDEBAR_GROUP: Record<string, string> = {
+  'Dashboard': 'Work', 'Work Hours': 'Work', 'Work Hours Admin': 'Work', 'My Orders': 'Work', 'Active Orders': 'Work',
+  'Completed': 'Work', 'Cancelled': 'Work', 'Complaints': 'Work', 'Google Deletion': 'Work', 'Reviews': 'Work', 'Deleted': 'Work',
+  'Monthly Packages': 'Sales', 'Yearly Packages': 'Sales', 'Proposals': 'Sales', 'Offers': 'Sales', 'Inventory': 'Sales', 'Rankings': 'Sales',
+  'Invoices': 'Finance', 'Invoice Sent': 'Finance', 'Invoice Paid': 'Finance', 'Invoice Status': 'Finance', 'Reminders': 'Finance', 'Invoice Audit Log': 'Finance',
+  'Clients': 'Clients', 'Companies': 'Clients', 'Client Portal Activity': 'Clients', 'Support': 'Clients', 'Customer Tickets': 'Clients', 'Tech Support': 'Clients',
+  'Team Chat': 'Team', 'User Management': 'Team', 'Analytics': 'Team', 'User Statistics': 'Team',
+  'Settings': 'Settings',
+};
+const SIDEBAR_GROUP_ORDER = ['Work', 'Sales', 'Finance', 'Clients', 'Team', 'Other', 'Settings'];
 
 // Shared across page changes so the counters aren't re-fetched on every click.
 const SIDEBAR_COUNT_TTL = 60_000;
@@ -226,7 +240,11 @@ const Sidebar = () => {
   });
 
   // Split into main and "more" items
-  const mainItems = roleFilteredItems.filter(item => !isHidden(item.label));
+  const mainItems = roleFilteredItems
+    .filter(item => !isHidden(item.label))
+    .map((item, i) => ({ item, i }))
+    .sort((a, b) => (SIDEBAR_GROUP_ORDER.indexOf(SIDEBAR_GROUP[a.item.label] ?? 'Other') - SIDEBAR_GROUP_ORDER.indexOf(SIDEBAR_GROUP[b.item.label] ?? 'Other')) || a.i - b.i)
+    .map(({ item }) => item);
   const moreItems = roleFilteredItems.filter(item => isHidden(item.label));
 
   // Auto-expand "More..." if active route is inside it
@@ -274,7 +292,7 @@ const Sidebar = () => {
           key={`${item.href}-${item.label}`}
           title="Restricted to authorized admins"
           aria-disabled="true"
-          className="flex items-center justify-between px-6 py-3 text-sidebar-foreground/40 cursor-not-allowed select-none"
+          className="mx-3 flex items-center justify-between rounded-lg px-3 py-2 text-sm text-sidebar-foreground/40 cursor-not-allowed select-none"
         >
           <div className="flex items-center">
             <Icon className="w-5 h-5 mr-3" strokeWidth={1.75} />
@@ -290,13 +308,13 @@ const Sidebar = () => {
         key={`${item.href}-${item.label}`}
         to={item.href}
         className={cn(
-          "flex items-center justify-between px-6 py-3 text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
-          isActive && "bg-sidebar-accent text-sidebar-foreground border-r-2 border-sidebar-primary"
+          "mx-3 flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
+          isActive && "bg-sidebar-accent text-sidebar-foreground shadow-sm ring-1 ring-sidebar-primary/30"
         )}
       >
         <div className="flex items-center">
           <Icon
-            className={cn("w-5 h-5 mr-3 transition-colors", isActive ? "text-sidebar-primary" : "text-sidebar-foreground/60")}
+            className={cn("w-[18px] h-[18px] mr-3 transition-colors", isActive ? "text-sidebar-primary" : "text-sidebar-foreground/55")}
             strokeWidth={1.75}
           />
           <span className="relative inline-block">
@@ -339,7 +357,7 @@ const Sidebar = () => {
                 <button
                   onClick={() => setSocialOpen(!socialOpen)}
                   className={cn(
-                    "flex items-center justify-between w-full px-6 py-3 text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
+                    "mx-3 flex items-center justify-between w-[calc(100%-1.5rem)] rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
                     socialActive && "text-sidebar-foreground"
                   )}
                 >
@@ -350,7 +368,7 @@ const Sidebar = () => {
                   <ChevronDown className={cn("w-4 h-4 transition-transform", socialOpen && "rotate-180")} />
                 </button>
                 {socialOpen && (
-                  <div className="bg-sidebar-accent/40">
+                  <div className="py-1 space-y-0.5">
                     {socialItems.map((item) => {
                       const Icon = item.icon;
                       const isActive = location.pathname === item.href;
@@ -401,7 +419,7 @@ const Sidebar = () => {
                   <button
                     onClick={() => setAiOpen(!open)}
                     className={cn(
-                      "flex items-center justify-between w-full px-6 py-3 text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
+                      "mx-3 flex items-center justify-between w-[calc(100%-1.5rem)] rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
                       aiActive && "text-sidebar-foreground"
                     )}
                   >
@@ -412,7 +430,7 @@ const Sidebar = () => {
                     <ChevronDown className={cn("w-4 h-4 transition-transform", open && "rotate-180")} />
                   </button>
                   {open && (
-                    <div className="bg-sidebar-accent/40">
+                    <div className="py-1 space-y-0.5">
                       {aiItems.map((item) => {
                         const Icon = item.icon;
                         const isActive = location.pathname.startsWith(item.href);
@@ -421,8 +439,8 @@ const Sidebar = () => {
                             key={item.href}
                             to={item.href}
                             className={cn(
-                              "flex items-center px-10 py-2.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
-                              isActive && "bg-sidebar-accent text-sidebar-foreground border-r-2 border-sidebar-primary"
+                              "mx-3 flex items-center rounded-lg pl-9 pr-3 py-1.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
+                              isActive && "bg-sidebar-accent text-sidebar-foreground"
                             )}
                           >
                             <Icon
@@ -441,7 +459,7 @@ const Sidebar = () => {
 
   return (
     <aside className="sticky top-0 flex h-screen w-64 shrink-0 self-start flex-col bg-sidebar border-r border-sidebar-border">
-      <div className="p-6 shrink-0">
+      <div className="px-6 pt-6 pb-4 shrink-0">
         <a
           href="https://www.mediaamarketing.com/de"
           target="_blank"
@@ -460,7 +478,18 @@ const Sidebar = () => {
           </div>
         </div>
       </div>
-      <nav className="mt-6 flex-1 min-h-0 overflow-y-auto pb-6">
+      <div className="px-3 shrink-0">
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event(OPEN_GLOBAL_SEARCH))}
+          className="flex w-full items-center gap-2 rounded-lg border border-sidebar-border bg-sidebar-accent/50 px-3 py-2 text-sm text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
+        >
+          <Search className="h-4 w-4" />
+          <span className="flex-1 text-left">Search…</span>
+          <kbd className="rounded border border-sidebar-border px-1.5 text-[10px] font-mono">Ctrl K</kbd>
+        </button>
+      </div>
+      <nav className="mt-2 flex-1 min-h-0 overflow-y-auto pb-6">
         {roleFilteredItems.length === 0 ? (
           <div className="px-6 py-3 text-sidebar-foreground/60 text-sm">
             No menu items available
@@ -473,21 +502,32 @@ const Sidebar = () => {
               // AI group sits where AI Outreach used to be (after Monthly Packages), so it stays visible near the top.
               const anchorIdx = mainItems.findIndex((i) => i.href === '/monthly-packages');
               const insertAt = anchorIdx >= 0 ? anchorIdx + 1 : Math.min(1, mainItems.length);
-              return [
-                ...mainItems.slice(0, insertAt).map(renderItem),
-                aiHidden || !sidebarReady ? null : renderAiGroup(),
-                ...mainItems.slice(insertAt).map(renderItem),
-              ];
+              const nodes: React.ReactNode[] = [];
+              let lastGroup = '';
+              mainItems.forEach((item, idx) => {
+                const group = SIDEBAR_GROUP[item.label] ?? 'Other';
+                if (group !== lastGroup) {
+                  nodes.push(
+                    <div key={`h-${group}`} className="px-6 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/40">
+                      {group}
+                    </div>
+                  );
+                  lastGroup = group;
+                }
+                nodes.push(renderItem(item));
+                if (idx === insertAt - 1 && !aiHidden && sidebarReady) nodes.push(<React.Fragment key="ai-group">{renderAiGroup()}</React.Fragment>);
+              });
+              return nodes;
             })()}
 
 
             {sidebarReady && showSocialGroup && !socialHidden && renderSocialGroup()}
 
             {sidebarReady && (moreItems.length > 0 || aiHidden || (showSocialGroup && socialHidden)) && (
-              <div className="border-t border-sidebar-border mt-2" data-testid="sidebar-more">
+              <div className="border-t border-sidebar-border mt-3 pt-2" data-testid="sidebar-more">
                 <button
                   onClick={() => setMoreOpen(!moreOpen)}
-                  className="flex items-center justify-between w-full px-6 py-3 text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors"
+                  className="mx-3 flex items-center justify-between w-[calc(100%-1.5rem)] rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors"
                 >
                   <div className="flex items-center">
                     <MoreHorizontal className="w-5 h-5 mr-3" />
@@ -496,7 +536,7 @@ const Sidebar = () => {
                   <ChevronDown className={cn("w-4 h-4 transition-transform", moreOpen && "rotate-180")} />
                 </button>
                 {moreOpen && (
-                  <div className="bg-sidebar-accent/40">
+                  <div className="py-1 space-y-0.5">
                     {aiHidden && renderAiGroup()}
                     {showSocialGroup && socialHidden && renderSocialGroup()}
                     {moreItems.map(renderItem)}

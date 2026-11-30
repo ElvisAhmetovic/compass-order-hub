@@ -109,6 +109,77 @@ html {
 }
 
 @layer base {
+  /* "Calm workspace" — team CRM + client portal only (html.workspace set by WorkspaceScope) */
+  html.workspace {
+    --background: 220 27% 97%;
+    --foreground: 224 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 45% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 45% 12%;
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 22% 93%;
+    --secondary-foreground: 224 45% 18%;
+    --muted: 220 22% 94%;
+    --muted-foreground: 220 12% 44%;
+    --accent: 224 80% 95%;
+    --accent-foreground: 224 76% 38%;
+    --success: 152 60% 36%;
+    --warning: 36 92% 50%;
+    --destructive: 0 74% 52%;
+    --border: 220 18% 89%;
+    --input: 220 18% 86%;
+    --ring: 224 76% 52%;
+    --radius: 0.75rem;
+    --sidebar-background: 226 52% 12%;
+    --sidebar-foreground: 220 25% 82%;
+    --sidebar-primary: 218 90% 66%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 225 40% 19%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 225 35% 18%;
+    --sidebar-ring: 218 90% 66%;
+    --shadow-sm: 0 1px 2px hsl(224 45% 12% / 0.04), 0 1px 3px hsl(224 45% 12% / 0.04);
+    --shadow-md: 0 6px 16px -4px hsl(224 45% 12% / 0.08);
+    --shadow-lg: 0 18px 40px -12px hsl(224 45% 12% / 0.18);
+  }
+  html.workspace.dark {
+    --background: 226 35% 7%;
+    --foreground: 220 25% 93%;
+    --card: 226 30% 10%;
+    --card-foreground: 220 25% 93%;
+    --popover: 226 30% 11%;
+    --popover-foreground: 220 25% 93%;
+    --primary: 218 90% 62%;
+    --primary-foreground: 226 50% 8%;
+    --secondary: 225 25% 16%;
+    --secondary-foreground: 220 25% 93%;
+    --muted: 225 25% 15%;
+    --muted-foreground: 220 14% 64%;
+    --accent: 224 45% 20%;
+    --accent-foreground: 218 90% 80%;
+    --border: 225 22% 18%;
+    --input: 225 22% 20%;
+    --ring: 218 90% 62%;
+    --sidebar-background: 226 40% 6%;
+    --sidebar-accent: 225 32% 14%;
+    --sidebar-border: 225 28% 13%;
+  }
+  html.workspace body {
+    font-family: 'Plus Jakarta Sans', 'Epilogue', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  html.workspace .font-heading,
+  html.workspace h1,
+  html.workspace h2 {
+    font-family: 'Plus Jakarta Sans', 'Urbanist', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+  html.workspace [class~="rounded-lg"].border.bg-card { box-shadow: var(--shadow-sm); }
+}
+
+@layer base {
   * {
     @apply border-border;
   }
