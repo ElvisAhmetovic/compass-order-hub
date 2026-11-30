@@ -3,12 +3,13 @@ import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 let mockRole: string = "admin";
+let mockHidden: string[] = [];
 
 vi.mock("@/context/AuthContext", () => ({
   useAuth: () => ({ user: { id: "u1", email: "tester@example.com", role: mockRole } }),
 }));
 vi.mock("@/hooks/useSidebarConfig", () => ({
-  useSidebarConfig: () => ({ isHidden: () => false }),
+  useSidebarConfig: () => ({ isHidden: (l: string) => mockHidden.includes(l) }),
 }));
 vi.mock("@/services/workHoursV2Service", () => ({
   isSuperAdminEmail: () => false,
@@ -42,7 +43,7 @@ const renderAt = (path: string) =>
   );
 
 describe("Sidebar AI group", () => {
-  beforeEach(() => { mockRole = "admin"; });
+  beforeEach(() => { mockRole = "admin"; mockHidden = []; });
 
   it("shows an AI menu that is closed on the dashboard and opens on click", () => {
     renderAt("/dashboard");
@@ -84,5 +85,14 @@ describe("Sidebar AI group", () => {
     mockRole = "client";
     renderAt("/dashboard");
     expect(screen.queryByTestId("sidebar-ai-group")).toBeNull();
+  });
+
+  it("Given AI is unticked in Settings, When the sidebar renders, Then the AI group moves under More", () => {
+    mockHidden = ["AI"];
+    renderAt("/dashboard");
+    expect(screen.queryByTestId("sidebar-ai-group")).toBeNull();
+    const more = screen.getByTestId("sidebar-more");
+    fireEvent.click(within(more).getByRole("button", { name: /More/ }));
+    expect(within(more).getByTestId("sidebar-ai-group")).toBeInTheDocument();
   });
 });

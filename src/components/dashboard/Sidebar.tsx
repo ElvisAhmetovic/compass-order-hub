@@ -248,6 +248,8 @@ const Sidebar = () => {
   const [socialOpen, setSocialOpen] = useState(false);
   useEffect(() => { if (socialActive) setSocialOpen(true); }, [socialActive]);
   const showSocialGroup = isAdminOrAgent;
+  const aiHidden = isHidden('AI');
+  const socialHidden = isHidden('Social Media');
 
   useEffect(() => {
     if (activeInMore) setMoreOpen(true);
@@ -328,6 +330,59 @@ const Sidebar = () => {
       </Link>
     );
   };
+
+  const renderSocialGroup = () => (
+
+              <div className="border-t border-sidebar-border mt-2">
+                <button
+                  onClick={() => setSocialOpen(!socialOpen)}
+                  className={cn(
+                    "flex items-center justify-between w-full px-6 py-3 text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
+                    socialActive && "text-sidebar-foreground"
+                  )}
+                >
+                  <div className="flex items-center">
+                    <Share2 className="w-5 h-5 mr-3" />
+                    Social Media
+                  </div>
+                  <ChevronDown className={cn("w-4 h-4 transition-transform", socialOpen && "rotate-180")} />
+                </button>
+                {socialOpen && (
+                  <div className="bg-sidebar-accent/40">
+                    {socialItems.map((item) => {
+                      const Icon = item.icon;
+                      const isActive = location.pathname === item.href;
+                      return (
+                        <Link
+                          key={item.href}
+                          to={item.href}
+                          className={cn(
+                            "flex items-center px-10 py-2.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
+                            isActive && "bg-sidebar-accent text-sidebar-foreground border-r-2 border-sidebar-primary"
+                          )}
+                        >
+                          <Icon
+                            className={cn("w-4 h-4 mr-3 transition-colors", isActive ? "text-sidebar-primary" : "text-sidebar-foreground/60")}
+                            strokeWidth={1.75}
+                          />
+                          <span className="relative inline-block">
+                            {item.label}
+                            <span
+                              className={cn(
+                                "absolute left-0 -bottom-1 h-0.5 rounded-full bg-sidebar-primary transition-all duration-200",
+                                isActive ? "w-full opacity-100" : "w-0 opacity-0"
+                              )}
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            
+  );
 
   const renderAiGroup = () => {
               if (!isTeamRole(user?.role)) return null;
@@ -418,65 +473,16 @@ const Sidebar = () => {
               const insertAt = anchorIdx >= 0 ? anchorIdx + 1 : Math.min(1, mainItems.length);
               return [
                 ...mainItems.slice(0, insertAt).map(renderItem),
-                renderAiGroup(),
+                aiHidden ? null : renderAiGroup(),
                 ...mainItems.slice(insertAt).map(renderItem),
               ];
             })()}
 
 
-            {showSocialGroup && (
-              <div className="border-t border-sidebar-border mt-2">
-                <button
-                  onClick={() => setSocialOpen(!socialOpen)}
-                  className={cn(
-                    "flex items-center justify-between w-full px-6 py-3 text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
-                    socialActive && "text-sidebar-foreground"
-                  )}
-                >
-                  <div className="flex items-center">
-                    <Share2 className="w-5 h-5 mr-3" />
-                    Social Media
-                  </div>
-                  <ChevronDown className={cn("w-4 h-4 transition-transform", socialOpen && "rotate-180")} />
-                </button>
-                {socialOpen && (
-                  <div className="bg-sidebar-accent/40">
-                    {socialItems.map((item) => {
-                      const Icon = item.icon;
-                      const isActive = location.pathname === item.href;
-                      return (
-                        <Link
-                          key={item.href}
-                          to={item.href}
-                          className={cn(
-                            "flex items-center px-10 py-2.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
-                            isActive && "bg-sidebar-accent text-sidebar-foreground border-r-2 border-sidebar-primary"
-                          )}
-                        >
-                          <Icon
-                            className={cn("w-4 h-4 mr-3 transition-colors", isActive ? "text-sidebar-primary" : "text-sidebar-foreground/60")}
-                            strokeWidth={1.75}
-                          />
-                          <span className="relative inline-block">
-                            {item.label}
-                            <span
-                              className={cn(
-                                "absolute left-0 -bottom-1 h-0.5 rounded-full bg-sidebar-primary transition-all duration-200",
-                                isActive ? "w-full opacity-100" : "w-0 opacity-0"
-                              )}
-                              aria-hidden="true"
-                            />
-                          </span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            )}
+            {showSocialGroup && !socialHidden && renderSocialGroup()}
 
-            {moreItems.length > 0 && (
-              <div className="border-t border-sidebar-border mt-2">
+            {(moreItems.length > 0 || aiHidden || (showSocialGroup && socialHidden)) && (
+              <div className="border-t border-sidebar-border mt-2" data-testid="sidebar-more">
                 <button
                   onClick={() => setMoreOpen(!moreOpen)}
                   className="flex items-center justify-between w-full px-6 py-3 text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors"
@@ -489,6 +495,8 @@ const Sidebar = () => {
                 </button>
                 {moreOpen && (
                   <div className="bg-sidebar-accent/40">
+                    {aiHidden && renderAiGroup()}
+                    {showSocialGroup && socialHidden && renderSocialGroup()}
                     {moreItems.map(renderItem)}
                   </div>
                 )}

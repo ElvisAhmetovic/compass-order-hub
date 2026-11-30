@@ -15,7 +15,12 @@ import { useSidebarConfig } from "@/hooks/useSidebarConfig";
 const ALL_SIDEBAR_ITEMS = [
   { label: 'Dashboard', alwaysVisible: true },
   { label: 'Work Hours' },
+  { label: 'Work Hours Admin' },
+  { label: 'Client Portal Activity' },
   { label: 'Monthly Packages' },
+  { label: 'AI' },
+  { label: 'Invoice Status' },
+  { label: 'Reminders' },
   { label: 'Text' },
   { label: 'User Management' },
   { label: 'Support' },
@@ -26,7 +31,9 @@ const ALL_SIDEBAR_ITEMS = [
   { label: 'Invoice Sent' },
   { label: 'Invoice Paid' },
   { label: 'Invoices' },
+  { label: 'Invoice Audit Log' },
   { label: 'Proposals' },
+  { label: 'Offers' },
   { label: 'Google Deletion' },
   { label: 'Complaints' },
   { label: 'Completed' },
@@ -42,6 +49,7 @@ const ALL_SIDEBAR_ITEMS = [
   { label: 'Deleted' },
   { label: 'Yearly Packages' },
   { label: 'Team Chat' },
+  { label: 'Social Media' },
 ];
 
 export default function SettingsPage() {
