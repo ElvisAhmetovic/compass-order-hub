@@ -27,6 +27,7 @@
 - [x] Step 4: existing clients get a one-time set-password link; team emails never turned into clients
 - [x] Step 5c: review-request emails need trigger code or team login
 - [x] Orders view rule uses protected roles
+- [x] #8 clients list: admins all, agents own rows only, everyone else nothing
 - [x] Step 5a/5b: functions locked; replacement jobs *-v2 send the vault code (old jobs 2/4/6 can't be removed, now refused)
 - [ ] Old jobs 2,4,5,6 refused but can't be removed by us (owned by another database user)
 - [ ] Owner: switch off public sign-up in Supabase Auth settings if not needed
