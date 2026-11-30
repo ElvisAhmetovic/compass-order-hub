@@ -25,4 +25,8 @@
 - [x] Step 2: portal login status lookup team only
 - [x] Step 3: old role checks moved to user_roles; 4 client accounts given client role, 14 others stay without access
 - [x] Step 4: existing clients get a one-time set-password link; team emails never turned into clients
-- [ ] Step 5: secret code for automatic email jobs
+- [x] Step 5c: review-request emails need trigger code or team login
+- [x] Orders view rule uses protected roles
+- [ ] Step 5a/5b: order payment reminders, follow-up reminders, daily attendance — waiting on owner to run the job-update SQL in Supabase (jobs owned by another database user), then lock the functions
+- [ ] Remove old duplicate invoice-reminder job (same SQL)
+- [ ] Owner: switch off public sign-up in Supabase Auth settings if not needed

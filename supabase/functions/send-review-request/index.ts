@@ -1,11 +1,12 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "npm:resend@2.0.0";
+import { requireReminderCaller, requireTeam } from "../_shared/assistantAuth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+    "authorization, x-cron-secret, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
 type Lang = "en" | "de" | "fr" | "it" | "es";
@@ -77,6 +78,13 @@ function detectLang(country?: string | null, addr?: string | null): Lang {
 
 serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  // Only the order trigger (scheduler pass), the server key, or a signed-in team member may send review emails.
+  const denied = await requireReminderCaller(req, requireTeam);
+  if (denied) {
+    const body = await denied.text();
+    return new Response(body, { status: denied.status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  }
 
   try {
     const placeId = Deno.env.get("GOOGLE_REVIEW_PLACE_ID")?.trim();
