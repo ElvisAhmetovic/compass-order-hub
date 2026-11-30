@@ -10,6 +10,7 @@ import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
 import PerformanceForm from "@/components/social/PerformanceForm";
+import { confirmAction } from "@/lib/confirmAction";
 
 interface Props {
   item: SocialChecklistItem;
@@ -65,7 +66,7 @@ const ChecklistItemCard = ({ item, onChanged }: Props) => {
   };
 
   const handleDelete = async () => {
-    if (!confirm("Delete this checklist item?")) return;
+    if (!(await confirmAction("Delete this checklist item?"))) return;
     setBusy(true);
     try {
       await softDelete(item.id);

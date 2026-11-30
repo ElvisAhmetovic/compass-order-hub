@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { UserRole } from '@/types';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Loader2 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { isTeamRole } from './teamAccess';
 
@@ -23,7 +23,7 @@ const AuthGuard = ({ children, requiredRoles = [] }: AuthGuardProps) => {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <p>Loading...</p>
+        <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" />Loading…</p>
       </div>
     );
   }

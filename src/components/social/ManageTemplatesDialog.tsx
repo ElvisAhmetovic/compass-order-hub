@@ -16,6 +16,7 @@ import {
   updateTemplate,
 } from "@/services/socialChecklistService";
 import { Plus, Trash2, Save, Pencil, X } from "lucide-react";
+import { confirmAction } from "@/lib/confirmAction";
 
 interface Props {
   open: boolean;
@@ -90,7 +91,7 @@ const ManageTemplatesDialog = ({ open, onClose, platform, platformLabel }: Props
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Delete this template?")) return;
+    if (!(await confirmAction("Delete this template?"))) return;
     try {
       await deleteTemplate(id);
       await load();

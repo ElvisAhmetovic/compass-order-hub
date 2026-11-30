@@ -11,6 +11,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Brain, Pencil, Trash2, Sparkles, Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { confirmAction } from "@/lib/confirmAction";
 
 const TOPICS = ["general", "orders", "invoices", "statuses", "clients", "outreach", "packages", "client_replies"];
 const KINDS = [
@@ -63,7 +64,7 @@ export default function AssistantKnowledgePanel() {
     if (fail(error)) { setEditing(null); load(); }
   };
   const remove = async (ids: string[]) => {
-    if (!ids.length || !confirm(`Delete ${ids.length} item(s) from the assistant's knowledge?`)) return;
+    if (!ids.length || !(await confirmAction(`Delete ${ids.length} item(s) from the assistant's knowledge?`))) return;
     const { error } = await supabase.from("assistant_knowledge").delete().in("id", ids);
     if (fail(error)) load();
   };

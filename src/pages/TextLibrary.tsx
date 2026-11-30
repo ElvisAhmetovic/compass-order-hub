@@ -151,7 +151,7 @@ const TextLibrary = () => {
                     <DialogTrigger asChild>
                       <Button><Plus className="h-4 w-4 mr-2" /> Add Category</Button>
                     </DialogTrigger>
-                    <DialogContent onFocusOutside={(e) => e.preventDefault()} onPointerDownOutside={(e) => e.preventDefault()}>
+                    <DialogContent>
                       <DialogHeader>
                         <DialogTitle>Add New Category</DialogTitle>
                       </DialogHeader>
@@ -229,7 +229,7 @@ const TextLibrary = () => {
                     <DialogTrigger asChild>
                       <Button><Plus className="h-4 w-4 mr-2" /> Add Text</Button>
                     </DialogTrigger>
-                    <DialogContent onFocusOutside={(e) => e.preventDefault()} onPointerDownOutside={(e) => e.preventDefault()}>
+                    <DialogContent>
                       <DialogHeader>
                         <DialogTitle>Add New Text</DialogTitle>
                       </DialogHeader>

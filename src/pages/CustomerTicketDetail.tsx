@@ -14,6 +14,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
 import { toast } from '@/hooks/use-toast';
 import { useAuth } from '@/context/AuthContext';
+import { confirmAction } from "@/lib/confirmAction";
 
 const CustomerTicketDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -121,7 +122,7 @@ const CustomerTicketDetail = () => {
   };
 
   const handleDelete = async () => {
-    if (!id || !confirm('Are you sure you want to delete this ticket?')) return;
+    if (!id || !(await confirmAction('Are you sure you want to delete this ticket?'))) return;
     try {
       await customerTicketService.deleteTicket(id);
       toast({ title: 'Ticket deleted' });

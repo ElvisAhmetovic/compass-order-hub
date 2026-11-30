@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookOpen, Loader2, Plus, Sparkles, Trash2, Check, EyeOff, Eye } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { confirmAction } from "@/lib/confirmAction";
 
 type Service = { id: string; name: string; description: string | null; typical_price: string | null; languages: string | null; active: boolean };
 type Insight = { id: string; service_name: string; display_name: string | null; order_count: number; revenue: number; revenue_share: number; typical_clients: string | null; bought_with: string | null; confirmed: boolean; hidden: boolean; computed_at: string };
@@ -54,7 +55,7 @@ export default function ServicesKnowledge() {
     load();
   };
   const remove = async (s: Service) => {
-    if (!confirm(`Delete "${s.name}"?`)) return;
+    if (!(await confirmAction(`Delete "${s.name}"?`))) return;
     const { error } = await db.from("service_catalog").delete().eq("id", s.id);
     if (error) toast({ title: "Could not delete", description: error.message, variant: "destructive" });
     load();

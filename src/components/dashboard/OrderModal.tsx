@@ -102,8 +102,8 @@ const OrderModal = ({ order: orderProp, open, onClose, userRole }: OrderModalPro
     <Dialog open={open} onOpenChange={handleModalClose}>
       <DialogContent 
         className="max-w-6xl h-[90vh] flex flex-col p-0"
-        onFocusOutside={(e) => e.preventDefault()}
-        onPointerDownOutside={(e) => e.preventDefault()}
+       
+       
       >
         <div className="flex items-center justify-between p-6 border-b shrink-0">
           <div className="flex-1">

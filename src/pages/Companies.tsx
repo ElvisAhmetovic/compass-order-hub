@@ -28,6 +28,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { confirmAction } from "@/lib/confirmAction";
 
 const Companies = () => {
   const { user } = useAuth();
@@ -216,7 +217,7 @@ const Companies = () => {
   };
 
   const handleDeleteClick = async (company: Company) => {
-    if (!confirm(`Are you sure you want to delete ${company.name}?`)) {
+    if (!(await confirmAction(`Are you sure you want to delete ${company.name}?`))) {
       return;
     }
 

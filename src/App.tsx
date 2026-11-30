@@ -21,6 +21,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { ClientLanguageProvider } from "./context/ClientLanguageContext";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
+import { ConfirmDialogHost } from "@/components/layout/ConfirmDialogHost";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "next-themes";
 import Index from "./pages/Index";
@@ -494,6 +495,7 @@ function App() {
               </div>
               <Toaster />
               <Sonner />
+              <ConfirmDialogHost />
             </Router>
           </AuthProvider>
         </TooltipProvider>

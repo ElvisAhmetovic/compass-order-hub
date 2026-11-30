@@ -14,6 +14,7 @@ import {
 import { MoreHorizontal } from "lucide-react";
 import { AssignOrdersModal } from "./AssignOrdersModal";
 import { supabase } from "@/integrations/supabase/client";
+import { confirmAction } from "@/lib/confirmAction";
 
 interface UserManagementTableProps {
   users: User[];
@@ -54,7 +55,7 @@ export function UserManagementTable({ users, setUsers, onReload }: UserManagemen
       return;
     }
     
-    if (window.confirm("Are you sure you want to delete this user profile?")) {
+    if ((await confirmAction("Are you sure you want to delete this user profile?"))) {
       try {
         console.log('Deleting user profile:', userId);
         

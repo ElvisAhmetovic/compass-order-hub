@@ -15,6 +15,7 @@ import { useAuth } from '@/context/AuthContext';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { UserCheck, UserX, Lock, Unlock, CheckCircle2 } from 'lucide-react';
+import { TableSkeleton } from "@/components/layout/TableSkeleton";
 
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -275,7 +276,7 @@ const WorkHoursTable = ({ userId, month, year }: WorkHoursTableProps) => {
     return sum + (e.absent ? 0 : (Number(e.working_hours) || 0));
   }, 0);
 
-  if (loading) return <div className="py-8 text-center text-muted-foreground">Loading...</div>;
+  if (loading) return <TableSkeleton rows={5} columns={6} />;
 
   return (
     <div>

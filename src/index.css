@@ -230,6 +230,35 @@ html {
   html.workspace .ui-dialog h2 { letter-spacing: -0.015em; }
   html.workspace .ui-btn[data-size="icon"] { border-radius: 0.625rem; }
 
+  /* ---- Motion: quick and calm (workspace only) ---- */
+  html.workspace { --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1); }
+  html.workspace .ui-btn { transition: background-color .15s var(--ease-out-soft), box-shadow .15s var(--ease-out-soft), transform .12s var(--ease-out-soft), color .15s, border-color .15s; }
+  html.workspace .ui-btn:active:not(:disabled) { transform: scale(0.97); }
+  html.workspace .ui-btn:disabled { cursor: not-allowed; }
+  html.workspace .ui-btn svg { stroke-width: 2; }
+  html.workspace .ui-btn[data-variant="ghost"]:hover:not(:disabled) { background-color: hsl(var(--accent)); }
+  html.workspace .ui-dialog { animation-timing-function: var(--ease-out-soft); animation-duration: .2s; }
+  html.workspace [data-radix-popper-content-wrapper] > .ui-menu,
+  html.workspace .ui-menu { animation-duration: .16s; animation-timing-function: var(--ease-out-soft); }
+  html.workspace .fixed.inset-0.z-50[data-state] { backdrop-filter: blur(3px); background-color: hsl(222 47% 11% / 0.45); }
+  html.workspace .ui-card { transition: box-shadow .2s var(--ease-out-soft), border-color .2s, transform .2s var(--ease-out-soft); }
+  html.workspace a .ui-card:hover, html.workspace .ui-card[role="button"]:hover, html.workspace button > .ui-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+  html.workspace .ui-tr { transition: background-color .12s; }
+  html.workspace .ui-tab { transition: color .15s, background-color .15s, box-shadow .15s; }
+  html.workspace .sb-item, html.workspace .bg-sidebar a, html.workspace .bg-sidebar button { transition: background-color .15s, color .15s, padding .2s var(--ease-out-soft); }
+  html.workspace :where(a, button, [role="button"], [role="tab"], [role="menuitem"], input, select, textarea):focus-visible { outline: 2px solid hsl(var(--ring) / 0.6); outline-offset: 2px; }
+  html.workspace .ui-discard { animation: ui-fade-in .15s var(--ease-out-soft); }
+  html.workspace .ui-discard > div { animation: ui-pop-in .18s var(--ease-out-soft); }
+  html.workspace .ui-toast { border-radius: 0.875rem; box-shadow: var(--shadow-lg); font-family: inherit; }
+  html.workspace .ui-btn:not([data-variant="destructive"]):not([data-variant="default"]):has(> svg.lucide-trash-2:only-child, > svg.lucide-trash:only-child) { color: hsl(var(--destructive)); }
+  html.workspace .ui-btn:not([data-variant="destructive"]):not([data-variant="default"]):has(> svg.lucide-trash-2:only-child, > svg.lucide-trash:only-child):hover { background-color: hsl(var(--destructive) / 0.1); }
+  @keyframes ui-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ui-pop-in { from { opacity: 0; transform: scale(.96) translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html.workspace .ui-btn:active:not(:disabled), html.workspace a .ui-card:hover { transform: none; }
+    html.workspace * { transition-duration: 0.01ms !important; }
+  }
+
   /* Slim scrollbars — workspace only */
   html.workspace * { scrollbar-width: thin; scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent; }
   html.workspace *::-webkit-scrollbar { width: 8px; height: 8px; }

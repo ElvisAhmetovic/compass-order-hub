@@ -31,3 +31,9 @@
 - [x] Step 5a/5b: functions locked; replacement jobs *-v2 send the vault code (old jobs 2/4/6 can't be removed, now refused)
 - [ ] Old jobs 2,4,5,6 refused but can't be removed by us (owned by another database user)
 - [ ] Owner: switch off public sign-up in Supabase Auth settings if not needed
+
+## Design and comfort pass 2 (approved 2026-11-30)
+- [x] Pop-ups close on outside click / Esc; asks "Discard changes?" when typed; blocked while saving
+- [x] Styled confirmation box replaces 15 browser confirms
+- [x] Quick-and-calm motion, unified toast look, last plain "Loading..." texts replaced, red trash buttons, keyboard focus ring
+- [ ] Signed-in click-through of team pages (signed-in checks not available here; owner checks)

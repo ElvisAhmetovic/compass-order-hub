@@ -24,6 +24,7 @@ import { toast } from "@/hooks/use-toast";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 import PlatformMetricsCard from "@/components/social/PlatformMetricsCard";
 import { Trash2, Pencil } from "lucide-react";
+import { confirmAction } from "@/lib/confirmAction";
 
 const PLATFORM_LABELS: Record<SocialPlatform, string> = {
   facebook: "Facebook",
@@ -58,7 +59,7 @@ const WeeklyReportPage = () => {
   };
 
   const handleDeleteMetric = async (m: PlatformMetric) => {
-    if (!confirm("Delete this entry?")) return;
+    if (!(await confirmAction("Delete this entry?"))) return;
     try {
       await deletePlatformMetric(m.id);
       toast({ title: "Deleted" });

@@ -147,7 +147,7 @@ const SendInvoicePDFDialog: React.FC<SendInvoicePDFDialogProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto" onFocusOutside={e => e.preventDefault()} onPointerDownOutside={e => e.preventDefault()}>
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Mail className="h-5 w-5" />

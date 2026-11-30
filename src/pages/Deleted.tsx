@@ -12,6 +12,7 @@ import { OrderService } from "@/services/orderService";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { Input } from "@/components/ui/input";
+import { confirmAction } from "@/lib/confirmAction";
 
 const Deleted = () => {
   const { user } = useAuth();
@@ -121,7 +122,7 @@ const Deleted = () => {
       return;
     }
 
-    if (!window.confirm(`Are you sure you want to permanently delete the order for ${companyName}? This action cannot be undone.`)) {
+    if (!(await confirmAction(`Are you sure you want to permanently delete the order for ${companyName}? This action cannot be undone.`))) {
       return;
     }
 

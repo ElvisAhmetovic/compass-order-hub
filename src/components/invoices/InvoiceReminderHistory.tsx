@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Bell, Mail, Clock, CheckCircle2, X, Plus, Users, Timer } from "lucide-react";
+import { Bell, Mail, Clock, CheckCircle2, X, Plus, Users, Timer, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Invoice } from "@/types/invoice";
 import { useToast } from "@/hooks/use-toast";
@@ -366,7 +366,7 @@ const InvoiceReminderHistory: React.FC<InvoiceReminderHistoryProps> = ({ invoice
 
           {/* Reminder list */}
           {loading ? (
-            <div className="text-center py-4 text-sm text-muted-foreground">Loading...</div>
+            <div className="flex items-center justify-center gap-2 py-4 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" />Loading reminders…</div>
           ) : reminders.length === 0 ? (
             <div className="text-center py-4 text-sm text-muted-foreground">
               No reminders sent yet

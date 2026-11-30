@@ -29,6 +29,7 @@ import {
   listRecentPlatformMetrics,
   upsertPlatformMetric,
 } from "@/services/socialChecklistService";
+import { confirmAction } from "@/lib/confirmAction";
 
 interface Props {
   platform: SocialPlatform;
@@ -278,7 +279,7 @@ const PlatformMetricsCard = ({ platform, platformLabel, onChanged, externalReloa
 
   const remove = async () => {
     if (!existingId) return;
-    if (!confirm("Delete this metrics entry?")) return;
+    if (!(await confirmAction("Delete this metrics entry?"))) return;
     setBusy(true);
     try {
       await deletePlatformMetric(existingId);
@@ -293,7 +294,7 @@ const PlatformMetricsCard = ({ platform, platformLabel, onChanged, externalReloa
   };
 
   const removeFromHistory = async (m: PlatformMetric) => {
-    if (!confirm("Delete this entry?")) return;
+    if (!(await confirmAction("Delete this entry?"))) return;
     try {
       await deletePlatformMetric(m.id);
       await Promise.all([loadExisting(), loadHistory()]);

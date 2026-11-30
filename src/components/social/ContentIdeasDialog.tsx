@@ -17,6 +17,7 @@ import {
   updateIdea,
   useIdeaOnDate,
 } from "@/services/socialChecklistService";
+import { confirmAction } from "@/lib/confirmAction";
 
 interface Props {
   open: boolean;
@@ -109,7 +110,7 @@ const ContentIdeasDialog = ({ open, onClose, platform, platformLabel, currentDat
   };
 
   const remove = async (idea: ContentIdea) => {
-    if (!confirm("Delete this idea?")) return;
+    if (!(await confirmAction("Delete this idea?"))) return;
     try {
       await deleteIdea(idea.id);
       await load();

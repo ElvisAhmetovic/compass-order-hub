@@ -13,6 +13,7 @@ import { Sparkles, Send, X, Search, Loader2, RefreshCw, FlaskConical, Trophy } f
 import { toast } from "@/hooks/use-toast";
 import OutreachFlowDiagram from "@/components/outreach/OutreachFlowDiagram";
 import OutreachReplies, { type OutreachReply } from "@/components/outreach/OutreachReplies";
+import { confirmAction } from "@/lib/confirmAction";
 
 type Draft = {
   id: string; email: string; company_name: string | null; language: string; reason: string | null;
@@ -102,7 +103,7 @@ export default function AiOutreach() {
 
   const sendTest = async (d: Draft) => {
     if (!myEmail) return toast({ title: "Your account has no email address", variant: "destructive" });
-    if (!confirm(`Send a test of this draft to ${myEmail}? The client will not receive it.`)) return;
+    if (!(await confirmAction(`Send a test of this draft to ${myEmail}? The client will not receive it.`))) return;
     setBusy(d.id);
     const e = edits[d.id];
     const { data, error } = await supabase.functions.invoke("outreach-send", { body: { id: d.id, subject: e?.subject, body: e?.body, test: true } });

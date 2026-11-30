@@ -19,6 +19,7 @@ import { OrderService } from "@/services/orderService";
 import { WorkflowService } from "@/services/workflowService";
 import { InvoiceAuditService } from "@/services/invoiceAuditService";
 import { SelectedInventoryItem } from "./InventoryItemsSelector";
+import { confirmAction } from "@/lib/confirmAction";
 
 interface OrderActionsProps {
   order: Order;
@@ -315,7 +316,7 @@ const OrderActions = ({ order, onOrderView, onRefresh }: OrderActionsProps) => {
       return;
     }
 
-    if (!window.confirm("Are you sure you want to delete this order? It will be moved to the deleted items where it can be restored.")) {
+    if (!(await confirmAction("Are you sure you want to delete this order? It will be moved to the deleted items where it can be restored."))) {
       return;
     }
     
@@ -374,7 +375,7 @@ const OrderActions = ({ order, onOrderView, onRefresh }: OrderActionsProps) => {
       return;
     }
 
-    if (!window.confirm("Are you sure you want to move this order to yearly packages?")) {
+    if (!(await confirmAction("Are you sure you want to move this order to yearly packages?"))) {
       return;
     }
     

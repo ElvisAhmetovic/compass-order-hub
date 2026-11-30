@@ -1,6 +1,6 @@
 
 import { useState, useEffect, useRef } from "react";
-import { Search, ChevronDown } from "lucide-react";
+import { Search, ChevronDown, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -162,8 +162,8 @@ const OrderSearchDropdown = ({ onOrderSelect, className }: OrderSearchDropdownPr
           </div>
           <div className="max-h-[300px] overflow-y-auto">
             {loading ? (
-              <div className="p-4 text-center text-muted-foreground">
-                Loading...
+              <div className="flex items-center justify-center gap-2 p-4 text-muted-foreground">
+                <Loader2 className="h-4 w-4 animate-spin" />Loading…
               </div>
             ) : filteredItems.length === 0 ? (
               <div className="p-4 text-center text-muted-foreground">

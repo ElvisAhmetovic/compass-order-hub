@@ -20,6 +20,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { TableSkeleton } from "@/components/layout/TableSkeleton";
 
 interface SupportInquiry {
   id: string;
@@ -327,7 +328,7 @@ export const InquiryDetail = () => {
   };
 
   if (isLoading) {
-    return <div className="p-4 text-muted-foreground">Loading...</div>;
+    return <div className="p-4"><TableSkeleton rows={4} columns={1} /></div>;
   }
 
   if (!inquiry) {
