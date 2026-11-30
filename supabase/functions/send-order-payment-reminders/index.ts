@@ -1,10 +1,11 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { requireReminderCaller } from "../_shared/assistantAuth.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.8";
 import { Resend } from "npm:resend@2.0.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+  "Access-Control-Allow-Headers": "authorization, x-cron-secret, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
 // Team emails to receive payment reminders
@@ -33,6 +34,9 @@ const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+  // Only the scheduler (vault pass), the server key, or a signed-in admin may run this job.
+  const denied = await requireReminderCaller(req);
+  if (denied) return new Response(await denied.text(), { status: denied.status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
   try {
     console.log("Starting payment reminder check...");
