@@ -26,6 +26,16 @@ const DEFAULT_COMPANY_INFO = {
   bic: "DEUTDE2HP22"
 };
 
+/** Removed Belgian Wise accounts — must never be printed for clients. */
+export const isRemovedAccount = (iban?: string | null): boolean =>
+  !!iban && /^BE/i.test(iban.replace(/\s/g, ""));
+
+/** Returns a printable IBAN/BIC pair, swapping removed accounts for the German account. */
+export const safePaymentAccount = (iban?: string | null, bic?: string | null) =>
+  !iban || isRemovedAccount(iban)
+    ? { iban: DEFAULT_COMPANY_INFO.iban, bic: DEFAULT_COMPANY_INFO.bic }
+    : { iban, bic: bic || DEFAULT_COMPANY_INFO.bic };
+
 // Cache for company info to avoid repeated async calls
 let cachedCompanyInfo: typeof DEFAULT_COMPANY_INFO | null = null;
 
@@ -54,8 +64,8 @@ export const loadCompanyInfo = async () => {
       accountHolder: settings.account_holder || DEFAULT_COMPANY_INFO.accountHolder,
       paymentMethod: settings.payment_method || DEFAULT_COMPANY_INFO.paymentMethod,
       bankCode: settings.bank_code || DEFAULT_COMPANY_INFO.bankCode,
-      iban: settings.iban || DEFAULT_COMPANY_INFO.iban,
-      bic: settings.bic || DEFAULT_COMPANY_INFO.bic
+      iban: safePaymentAccount(settings.iban, settings.bic).iban,
+      bic: safePaymentAccount(settings.iban, settings.bic).bic
     };
     return cachedCompanyInfo;
   } catch (error) {

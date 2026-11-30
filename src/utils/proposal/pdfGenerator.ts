@@ -1,6 +1,6 @@
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas";
-import { getCompanyInfo } from "./companyInfo";
+import { getCompanyInfo, isRemovedAccount, safePaymentAccount } from "./companyInfo";
 import { translations, SUPPORTED_LANGUAGES } from "../proposalTranslations";
 import { translateProposalData } from "../../services/translationService";
 import { sanitizeHtml } from "../sanitize";
@@ -395,8 +395,12 @@ const createSecondPageContent = (proposalData: any, language: string = "en") => 
   const textDirection = getTextDirection(language);
 
   // Payment data (only if enabled) - UPDATED TO USE NEW FIELD NAMES
-  const paymentIban = proposalData.iban || companyInfo.iban || 'DE91240703680071572200';
-  const paymentBic = proposalData.bic || companyInfo.bic || 'DEUTDE2HP22';
+  const safeAccount = safePaymentAccount(
+    proposalData.iban && !isRemovedAccount(proposalData.iban) ? proposalData.iban : companyInfo.iban,
+    proposalData.iban && !isRemovedAccount(proposalData.iban) ? proposalData.bic : companyInfo.bic,
+  );
+  const paymentIban = safeAccount.iban;
+  const paymentBic = safeAccount.bic;
   const paymentBank = 'Postbank/DSL Ndl of Deutsche Bank';
 
   return `
