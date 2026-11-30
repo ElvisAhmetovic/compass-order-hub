@@ -19,3 +19,10 @@
 - [x] Tickets, support, tasks and portal invoice/support badges use shared status colours
 - [x] Menus, popovers, tooltips, tick boxes, switches restyled (workspace only)
 - [ ] Signed-in screenshot pass of every page in light/dark and phone width (needs a team login)
+
+## Security fixes (plan approved 2026-11-30)
+- [x] Step 1: invoice functions team/server only
+- [x] Step 2: portal login status lookup team only
+- [ ] Step 3: old role checks — waiting on owner's choice of roles for 18 accounts without a role + 1 mismatch
+- [ ] Step 4: "send me my login" reset-link change — waiting on approval of email change
+- [ ] Step 5: secret code for automatic email jobs

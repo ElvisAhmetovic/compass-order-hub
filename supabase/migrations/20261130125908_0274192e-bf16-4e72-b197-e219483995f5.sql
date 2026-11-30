@@ -1,0 +1,1 @@
+ALTER FUNCTION public.assert_team_or_service() SECURITY INVOKER;
