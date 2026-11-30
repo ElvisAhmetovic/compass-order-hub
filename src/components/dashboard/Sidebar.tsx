@@ -475,15 +475,15 @@ const Sidebar = () => {
               const insertAt = anchorIdx >= 0 ? anchorIdx + 1 : Math.min(1, mainItems.length);
               return [
                 ...mainItems.slice(0, insertAt).map(renderItem),
-                aiHidden ? null : renderAiGroup(),
+                aiHidden || !sidebarReady ? null : renderAiGroup(),
                 ...mainItems.slice(insertAt).map(renderItem),
               ];
             })()}
 
 
-            {showSocialGroup && !socialHidden && renderSocialGroup()}
+            {sidebarReady && showSocialGroup && !socialHidden && renderSocialGroup()}
 
-            {(moreItems.length > 0 || aiHidden || (showSocialGroup && socialHidden)) && (
+            {sidebarReady && (moreItems.length > 0 || aiHidden || (showSocialGroup && socialHidden)) && (
               <div className="border-t border-sidebar-border mt-2" data-testid="sidebar-more">
                 <button
                   onClick={() => setMoreOpen(!moreOpen)}
