@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Mail, MailOpen } from "lucide-react";
+import { Mail, MailOpen, Target } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
@@ -38,6 +38,8 @@ export default function OutreachReplies({ replies, drafts, q, onChanged }: {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [confirmDel, setConfirmDel] = useState<string[] | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [scanning, setScanning] = useState(false);
+  const [spamReasons, setSpamReasons] = useState<Map<string, string>>(new Map());
   const qc = useQueryClient();
   const { data: known = [] } = useClientsByEmail(replies.map((r) => r.from_email));
   const byId = new Map(drafts.map((d) => [d.id, d]));
@@ -72,6 +74,18 @@ export default function OutreachReplies({ replies, drafts, q, onChanged }: {
     if (error) toast({ title: "Could not update", description: error.message, variant: "destructive" });
     setSelected(new Set()); onChanged();
   };
+  const findSpam = async () => {
+    const ids = list.filter((r) => !r.draft_id && !matchClientByEmail(known, r.from_email)).map((r) => r.id).slice(0, 200);
+    if (!ids.length) { toast({ title: "Nothing to check", description: "All shown replies are linked to offers or known clients." }); return; }
+    setScanning(true);
+    const { data, error } = await supabase.functions.invoke("outreach-spam-scan", { body: { ids } });
+    setScanning(false);
+    const found: { id: string; reason: string }[] = data?.spam ?? [];
+    if (error && !found.length) { toast({ title: "Spam check failed", description: error.message, variant: "destructive" }); return; }
+    setSpamReasons(new Map(found.map((f) => [f.id, f.reason])));
+    setSelected(new Set(found.map((f) => f.id)));
+    toast({ title: `${found.length} of ${ids.length} look like spam and are selected`, description: "Untick anything that is a real reply, then press Delete." });
+  };
   const allShown = list.length > 0 && list.every((r) => selected.has(r.id));
 
   useEffect(() => {
@@ -88,6 +102,9 @@ export default function OutreachReplies({ replies, drafts, q, onChanged }: {
           <Checkbox checked={allShown} onCheckedChange={(c) => setSelected(c ? new Set(list.map((r) => r.id)) : new Set())} aria-label="Select all" />
           Select all
         </label>
+        <Button size="sm" variant="outline" onClick={findSpam} disabled={scanning}>
+          <Target className="h-4 w-4 mr-1" />{scanning ? "Checking…" : "Find spam"}
+        </Button>
         {selected.size > 0 && <>
           <span className="font-semibold">{selected.size} selected</span>
           <Button size="sm" variant="outline" onClick={bulkRead}>Mark read</Button>
@@ -126,6 +143,7 @@ export default function OutreachReplies({ replies, drafts, q, onChanged }: {
                   {d ? <Badge variant="secondary">Offer sent by {d.approved_by_name || "unknown"}</Badge>
                     : <Badge variant="outline">Not linked to an offer</Badge>}
                   {r.source === "office" && <Badge variant="outline" className="ml-1">Office inbox</Badge>}
+                  {spamReasons.has(r.id) && <Badge variant="destructive" className="ml-1">Spam · {spamReasons.get(r.id)}</Badge>}
                   {r.ticket_skip_reason === "newsletter" && <Badge variant="outline" className="ml-1">Newsletter / not a reply</Badge>}
                   {r.forwarded_to && <p className="text-xs text-muted-foreground mt-1">Forwarded to {r.forwarded_to}</p>}
                   {r.followup_status && <p className="text-xs text-muted-foreground mt-1">{followUpLabel(r)}</p>}

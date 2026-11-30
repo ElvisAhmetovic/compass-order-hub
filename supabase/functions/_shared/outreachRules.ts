@@ -249,3 +249,8 @@ export function headerValue(headers: Record<string, string>, name: string): stri
   const k = Object.keys(headers).find((h) => h.toLowerCase() === name.toLowerCase());
   return k ? String(headers[k]) : null;
 }
+
+/** Spam scan never flags replies linked to one of our offers or sent by a known client. */
+export function spamScanProtected(r: { draft_id: string | null; from_email: string }, knownEmails: Set<string>): boolean {
+  return !!r.draft_id || knownEmails.has((r.from_email ?? "").trim().toLowerCase());
+}
