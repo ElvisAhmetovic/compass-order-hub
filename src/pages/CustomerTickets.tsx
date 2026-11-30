@@ -14,12 +14,14 @@ import { format } from 'date-fns';
 import { toast } from '@/hooks/use-toast';
 import { useClientsByEmail } from '@/hooks/useClientsByEmail';
 import { matchClientByEmail } from '@/lib/clientMatch';
+import SpamRepliesPanel, { useSpamReplies } from '@/components/tickets/SpamRepliesPanel';
 
 const CustomerTickets = () => {
   const [tickets, setTickets] = useState<CustomerTicket[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<string>('all');
   const navigate = useNavigate();
+  const spam = useSpamReplies();
   const { data: known = [] } = useClientsByEmail(tickets.map((t) => t.client_email));
 
   const fetchTickets = async () => {
@@ -86,13 +88,13 @@ const CustomerTickets = () => {
                 </h1>
                 <p className="text-muted-foreground mt-1">Support requests from clients via email</p>
               </div>
-          <Button variant="outline" onClick={fetchTickets} disabled={loading}>
+          <Button variant="outline" onClick={() => { fetchTickets(); spam.load(); }} disabled={loading}>
             <RefreshCw className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setFilter('open')}>
             <CardContent className="p-4 flex items-center justify-between">
               <div>
@@ -120,12 +122,21 @@ const CustomerTickets = () => {
               <Badge variant="secondary">{closedCount}</Badge>
             </CardContent>
           </Card>
+          <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setFilter('spam')}>
+            <CardContent className="p-4 flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground">Spam</p>
+                <p className="text-2xl font-bold text-muted-foreground">{spam.rows.length}</p>
+              </div>
+              <Badge variant="outline">Spam ({spam.rows.length})</Badge>
+            </CardContent>
+          </Card>
         </div>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>
-              {filter === 'all' ? 'All Tickets' : `${statusLabel(filter)} Tickets`}
+              {filter === 'all' ? 'All Tickets' : filter === 'spam' ? 'Spam' : `${statusLabel(filter)} Tickets`}
             </CardTitle>
             <Select value={filter} onValueChange={setFilter}>
               <SelectTrigger className="w-[150px]">
@@ -136,11 +147,14 @@ const CustomerTickets = () => {
                 <SelectItem value="open">Open</SelectItem>
                 <SelectItem value="in_progress">In Progress</SelectItem>
                 <SelectItem value="closed">Closed</SelectItem>
+                <SelectItem value="spam">Spam</SelectItem>
               </SelectContent>
             </Select>
           </CardHeader>
           <CardContent>
-            {loading ? (
+            {filter === 'spam' ? (
+              <SpamRepliesPanel rows={spam.rows} error={spam.error} reload={spam.load} />
+            ) : loading ? (
               <p className="text-center py-8 text-muted-foreground">Loading...</p>
             ) : filtered.length === 0 ? (
               <p className="text-center py-8 text-muted-foreground">No tickets found</p>

@@ -2388,6 +2388,9 @@ export type Database = {
           read_by: string | null
           received_at: string
           source: string
+          spam_at: string | null
+          spam_by: string | null
+          spam_reason: string | null
           subject: string | null
           text_body: string | null
           ticket_skip_reason: string | null
@@ -2413,6 +2416,9 @@ export type Database = {
           read_by?: string | null
           received_at?: string
           source?: string
+          spam_at?: string | null
+          spam_by?: string | null
+          spam_reason?: string | null
           subject?: string | null
           text_body?: string | null
           ticket_skip_reason?: string | null
@@ -2438,6 +2444,9 @@ export type Database = {
           read_by?: string | null
           received_at?: string
           source?: string
+          spam_at?: string | null
+          spam_by?: string | null
+          spam_reason?: string | null
           subject?: string | null
           text_body?: string | null
           ticket_skip_reason?: string | null

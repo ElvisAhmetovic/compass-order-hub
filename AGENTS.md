@@ -35,3 +35,4 @@
 
 - Assistant knowledge rows carry `source` (chat/manual/site_walkthrough/client_replies) and `kind` (fact/process/rule); `assistant-learn-replies` (admin-only) replaces only `client_replies` rows with anonymised patterns filtered by `patternRejectReason` — why: real client tone is learned without storing personal data.
 - Outreach spam scan (`outreach-spam-scan`, team-only) only suggests and selects replies; offer-linked and known-client replies are never flagged (`spamScanProtected`); deleting always needs a team click — why: real client replies must never be removed automatically.
+- Spam replies stay in `outreach_replies` with `spam_at`/`spam_reason`; they are hidden from AI Outreach → Replies and shown only under Customer Tickets → Spam; moving (`splitSpamMove` in `src/lib/spamReplies.ts` refuses offer-linked/known-client replies), restoring and deleting each need a team click — why: spam stops cluttering Replies without ever losing a real reply automatically.

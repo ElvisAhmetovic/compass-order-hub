@@ -13,6 +13,7 @@ import { CreateClientDialog } from "@/components/clients/CreateClientDialog";
 import { Checkbox } from "@/components/ui/checkbox";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import ReplyConversation from "./ReplyConversation";
+import { splitSpamMove } from "@/lib/spamReplies";
 
 export type OutreachReply = {
   id: string; draft_id: string | null; from_email: string; from_name: string | null; subject: string | null;
@@ -84,7 +85,26 @@ export default function OutreachReplies({ replies, drafts, q, onChanged }: {
     if (error && !found.length) { toast({ title: "Spam check failed", description: error.message, variant: "destructive" }); return; }
     setSpamReasons(new Map(found.map((f) => [f.id, f.reason])));
     setSelected(new Set(found.map((f) => f.id)));
-    toast({ title: `${found.length} of ${ids.length} look like spam and are selected`, description: "Untick anything that is a real reply, then press Delete." });
+    toast({ title: `${found.length} of ${ids.length} look like spam and are selected`, description: "Untick anything that is a real reply, then press Move to spam." });
+  };
+  const moveToSpam = async () => {
+    const knownEmails = new Set(known.map((c) => (c.email ?? "").trim().toLowerCase()).filter(Boolean));
+    const rows = replies.filter((r) => selected.has(r.id));
+    const { movable, protectedRows } = splitSpamMove(rows, knownEmails);
+    if (protectedRows.length) toast({ title: `${protectedRows.length} kept in Replies`, description: "Replies linked to an offer or from a known client are never moved to spam." });
+    if (!movable.length) return;
+    const { data: auth } = await supabase.auth.getUser();
+    const now = new Date().toISOString();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const sb = supabase as any;
+    let failed = 0;
+    for (const r of movable) {
+      const { error } = await sb.from("outreach_replies").update({ spam_at: now, spam_reason: spamReasons.get(r.id) ?? "Marked by team", spam_by: auth.user?.id ?? null, read_at: r.read_at ?? now }).eq("id", r.id);
+      if (error) failed++;
+    }
+    await sb.from("customer_tickets").update({ status: "closed" }).in("outreach_reply_id", movable.map((r) => r.id));
+    toast({ title: `${movable.length - failed} moved to spam`, description: failed ? `${failed} could not be moved.` : "Find them under Customer Tickets → Spam.", variant: failed ? "destructive" : undefined });
+    setSelected(new Set()); setOpen(null); onChanged();
   };
   const allShown = list.length > 0 && list.every((r) => selected.has(r.id));
 
@@ -108,6 +128,7 @@ export default function OutreachReplies({ replies, drafts, q, onChanged }: {
         {selected.size > 0 && <>
           <span className="font-semibold">{selected.size} selected</span>
           <Button size="sm" variant="outline" onClick={bulkRead}>Mark read</Button>
+          <Button size="sm" variant="outline" onClick={moveToSpam}>Move to spam</Button>
           <Button size="sm" variant="destructive" onClick={() => setConfirmDel([...selected])}>Delete</Button>
         </>}
       </div>

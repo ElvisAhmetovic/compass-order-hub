@@ -1,0 +1,2 @@
+ALTER TABLE public.outreach_replies ADD COLUMN IF NOT EXISTS spam_at timestamptz, ADD COLUMN IF NOT EXISTS spam_reason text, ADD COLUMN IF NOT EXISTS spam_by uuid;
+CREATE INDEX IF NOT EXISTS outreach_replies_spam_at_idx ON public.outreach_replies (spam_at);
