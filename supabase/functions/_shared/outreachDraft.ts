@@ -1,4 +1,4 @@
-import { generateResponse } from "npm:@lovable.dev/ai-gateway";
+import { generateWithFallback } from "./aiModels.ts";
 
 export type OutreachOrder = { id?: string; contact_email: string | null; company_name: string | null; company_address: string | null; description: string | null; price: number | null; amount: number | null; currency: string | null; created_at: string; contact_name: string | null; internal_notes?: string | null; status?: string | null; assigned_to_name?: string | null };
 
@@ -35,8 +35,8 @@ export async function generateDraft(email: string, os: OutreachOrder[], ourServi
   if (ctx) input += `\n\nPackages/contracts:\n${ctx.contracts ?? "none"}\n\nInvoices (private context):\n${ctx.invoices ?? "none"}\n\nPrevious offer emails to this client:\n${ctx.outreach ?? "none"}${ctx.lapsedContract ? "\n\nThis client's package has stopped or ended." : ""}`;
   if (extra?.previous) input += `\n\nPrevious draft (rewrite it, do not repeat it word for word):\n${extra.previous}`;
   if (extra?.instruction) input += `\n\nReviewer's instruction for the rewrite (follow it unless it breaks the rules above): ${extra.instruction}`;
-  const res = await generateResponse({
-    model: "openai/gpt-5.4-mini",
+  const res = await generateWithFallback({
+    
     reasoning: { effort: "low" },
     instructions: INSTRUCTIONS,
     input,
