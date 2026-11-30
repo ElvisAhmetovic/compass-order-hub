@@ -282,7 +282,7 @@ const Dashboard = () => {
                   }}
                   className={cn(
                     "shrink-0 relative",
-                    dueCount > 0 && "ring-2 ring-amber-500 ring-offset-2"
+                    dueCount > 0 && "ring-2 ring-warning ring-offset-2"
                   )}
                 >
                   <Clock className="h-4 w-4 mr-2" />

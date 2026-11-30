@@ -156,7 +156,7 @@ const ActivityFeed = () => {
       case 'task_created':
         return 'bg-success/10 text-success';
       case 'message_sent':
-        return 'bg-purple-100 text-purple-800';
+        return 'bg-status-review/10 text-status-review';
       default:
         return 'bg-muted text-foreground';
     }

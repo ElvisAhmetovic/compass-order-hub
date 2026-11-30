@@ -1,3 +1,5 @@
+import { TableSkeleton } from '@/components/layout/TableSkeleton';
+import { EmptyState } from '@/components/layout/EmptyState';
 import { getOfferConfirmUrl } from "@/config/appUrl";
 import { useState, useEffect, useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -421,7 +423,7 @@ const Offers = () => {
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-3xl font-bold text-foreground">Offers</h1>
+                <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Offers</h1>
                 <p className="text-muted-foreground">All sent offers to clients</p>
               </div>
               <Badge variant="secondary" className="text-sm">
@@ -559,12 +561,9 @@ const Offers = () => {
             {(() => {
               const filtered = filteredOffers;
               return loading ? (
-                <div className="text-center py-12 text-muted-foreground">Loading offers...</div>
+                <TableSkeleton rows={4} columns={4} />
               ) : offers.length === 0 ? (
-                <div className="text-center py-12 text-muted-foreground">
-                  <Send className="mx-auto h-12 w-12 mb-4 opacity-30" />
-                  <p>No offers sent yet</p>
-                </div>
+                <EmptyState icon={Send} title="No offers sent yet" />
               ) : filtered.length === 0 ? (
                 <div className="text-center py-12 text-muted-foreground">
                   <p>No offers match your search</p>
@@ -658,7 +657,7 @@ const Offers = () => {
                           <MessageCircle className="h-3.5 w-3.5 mr-1" /> WhatsApp
                         </a>
                       </Button>
-                      <Button type="button" size="sm" variant="outline" asChild className="h-8 flex-1 text-purple-700 border-purple-300 hover:bg-purple-50">
+                      <Button type="button" size="sm" variant="outline" asChild className="h-8 flex-1 text-status-review border-status-review/40 hover:bg-status-review/10">
                         <a href={viberUrl}>
                           <Phone className="h-3.5 w-3.5 mr-1" /> Viber
                         </a>

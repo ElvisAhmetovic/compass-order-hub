@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { TableSkeleton } from '@/components/layout/TableSkeleton';
 import Layout from "@/components/layout/Layout";
 import Sidebar from "@/components/dashboard/Sidebar";
 import { Button } from "@/components/ui/button";
@@ -79,7 +80,7 @@ const MonthlyPackages: React.FC = () => {
               <div className="flex items-center gap-3">
                 <CalendarRange className="w-8 h-8 text-primary" />
                 <div>
-                  <h1 className="text-2xl font-bold text-foreground">Monthly Packages</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Monthly Packages</h1>
                   <p className="text-sm text-muted-foreground">
                     Manage yearly contracts with monthly billing
                   </p>
@@ -131,7 +132,7 @@ const MonthlyPackages: React.FC = () => {
             </div>
 
             {loading ? (
-              <div className="text-center py-12 text-muted-foreground">Loading...</div>
+              <TableSkeleton rows={5} columns={5} />
             ) : (
               <MonthlyInstallmentsTable
                 contracts={filteredContracts}

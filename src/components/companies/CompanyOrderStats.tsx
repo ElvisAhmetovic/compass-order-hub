@@ -39,7 +39,7 @@ const CompanyOrderStats: React.FC<CompanyOrderStatsProps> = ({
       
       <Card className="p-4">
         <div className="flex items-center space-x-2">
-          <TrendingUp className="h-5 w-5 text-purple-500" />
+          <TrendingUp className="h-5 w-5 text-status-review" />
           <div>
             <p className="text-sm text-muted-foreground">Recent Syncs</p>
             <div className="flex items-center space-x-2">

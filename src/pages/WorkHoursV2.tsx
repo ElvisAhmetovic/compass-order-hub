@@ -16,7 +16,7 @@ import {
 } from '@/services/workHoursV2Service';
 
 const StatusBadge = ({ row }: { row: WorkHourV2 }) => {
-  if (row.status === 'admin_override') return <Badge className="bg-purple-600">Admin Override</Badge>;
+  if (row.status === 'admin_override') return <Badge className="bg-status-review text-white hover:bg-status-review">Admin Override</Badge>;
   if (row.locked && row.status === 'not_submitted') return <Badge variant="destructive">Missed</Badge>;
   if (row.locked) return <Badge variant="secondary"><Lock className="h-3 w-3 mr-1" />Locked</Badge>;
   if (row.status === 'submitted') return <Badge className="bg-success">Submitted</Badge>;
@@ -150,7 +150,7 @@ const WorkHoursV2 = () => {
         <div className="max-w-5xl mx-auto space-y-6">
           <div className="flex items-center gap-3">
             <Clock className="h-6 w-6 text-primary" />
-            <h1 className="text-2xl font-bold">My Work Hours</h1>
+            <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">My Work Hours</h1>
           </div>
 
           <Card>
@@ -211,7 +211,7 @@ const WorkHoursV2 = () => {
                     <StatusBadge row={e} />
                     <div>{e.total_hours}h</div>
                     {e.start_time && <div className="text-muted-foreground">{e.start_time}–{e.end_time}</div>}
-                    {e.admin_note && <div className="text-xs text-purple-700"><ShieldCheck className="h-3 w-3 inline mr-1" />{e.admin_note}</div>}
+                    {e.admin_note && <div className="text-xs text-status-review"><ShieldCheck className="h-3 w-3 inline mr-1" />{e.admin_note}</div>}
                     <div className="ml-auto">
                       <Button variant="ghost" size="sm" onClick={() => setHistoryId(e.id === historyId ? null : e.id)}>
                         {historyId === e.id ? 'Hide' : 'History'}

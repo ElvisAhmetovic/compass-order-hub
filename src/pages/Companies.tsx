@@ -1,3 +1,4 @@
+import { EmptyState } from '@/components/layout/EmptyState';
 import React, { useState, useEffect } from 'react';
 import Layout from "@/components/layout/Layout";
 import { useAuth } from "@/context/AuthContext";
@@ -318,7 +319,7 @@ const Companies = () => {
         <Layout userRole={user?.role || "user"}>
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <h1 className="text-2xl font-bold tracking-tight">Companies</h1>
+              <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Companies</h1>
               
               {isAdmin && (
                 <div className="flex gap-2">
@@ -421,11 +422,8 @@ const Companies = () => {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-12 border rounded-lg">
-                <p className="text-muted-foreground">No companies found.</p>
-                {searchTerm && (
-                  <p className="text-sm mt-2">Try a different search term.</p>
-                )}
+              <div>
+                <EmptyState title="No companies found" description={searchTerm ? "Try a different search term." : undefined} />
                 {isAdmin && !searchTerm && (
                   <p className="text-sm mt-2">Use the "Enhanced Sync" button to automatically create companies from your orders and clients.</p>
                 )}

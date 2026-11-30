@@ -1,3 +1,4 @@
+import { EmptyState } from '@/components/layout/EmptyState';
 import React, { useState, useEffect, useCallback } from 'react';
 import { format } from 'date-fns';
 import { AlarmClock, Trash2, Loader2, Phone, Building2, User, Clock, CheckCircle, XCircle, Plus, RefreshCw } from 'lucide-react';
@@ -277,7 +278,7 @@ const Reminders = () => {
         <div className="p-6 max-w-5xl mx-auto space-y-8">
           <div className="flex items-center gap-3">
             <AlarmClock className="w-7 h-7 text-primary" />
-            <h1 className="text-2xl font-bold text-foreground">Reminders</h1>
+            <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Reminders</h1>
           </div>
 
           {/* Create Reminder Form */}
@@ -512,10 +513,7 @@ const Reminders = () => {
           )}
 
           {!loading && reminders.length === 0 && (
-            <div className="text-center py-12 text-muted-foreground">
-              <AlarmClock className="w-12 h-12 mx-auto mb-3 opacity-30" />
-              <p>No reminders yet. Create your first follow-up reminder above.</p>
-            </div>
+            <EmptyState icon={AlarmClock} title="No reminders yet" description="Create your first follow-up reminder above." />
           )}
         </div>
 

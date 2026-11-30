@@ -95,7 +95,7 @@ const UserStatistics = () => {
           <div className="p-6 space-y-6">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
-                <h1 className="text-3xl font-bold tracking-tight">User Statistics</h1>
+                <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">User Statistics</h1>
                 <p className="text-muted-foreground">
                   Comprehensive performance metrics for all team members
                 </p>

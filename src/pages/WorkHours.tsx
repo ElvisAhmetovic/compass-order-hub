@@ -63,7 +63,7 @@ const WorkHours = () => {
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center gap-3 mb-6">
             <Clock className="h-6 w-6 text-primary" />
-            <h1 className="text-2xl font-bold">Work Hours</h1>
+            <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Work Hours</h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 mb-6">

@@ -15,7 +15,7 @@ const EmailManagement = () => {
         <Layout userRole={user?.role || "user"}>
           <div className="container mx-auto py-8">
             <div className="mb-6">
-              <h1 className="text-2xl font-bold">Email Management</h1>
+              <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Email Management</h1>
               <p className="text-muted-foreground">
                 Manage email templates and configure email settings.
               </p>

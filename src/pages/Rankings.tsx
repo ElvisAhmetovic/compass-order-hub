@@ -60,7 +60,7 @@ const Rankings = () => {
               <Trophy className="h-8 w-8 text-primary" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold">Team Rankings</h1>
+              <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Team Rankings</h1>
               <p className="text-muted-foreground">
                 Track your team's performance and order creation
               </p>

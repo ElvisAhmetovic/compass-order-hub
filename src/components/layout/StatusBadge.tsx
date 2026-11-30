@@ -9,6 +9,11 @@ const TONE_CLASS: Record<StatusTone, string> = {
   info: 'bg-accent text-accent-foreground border-primary/20',
 };
 
+/** Tone classes for places that must keep their own Badge element. */
+export function statusToneClass(status: string | null | undefined): string {
+  return `${TONE_CLASS[statusTone(status)]} border hover:bg-[inherit]`;
+}
+
 interface StatusBadgeProps {
   status: string | null | undefined;
   label?: string;

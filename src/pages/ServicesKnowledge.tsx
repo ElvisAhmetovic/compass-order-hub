@@ -85,7 +85,7 @@ export default function ServicesKnowledge() {
             <div className="flex items-center gap-3">
               <BookOpen className="h-6 w-6 text-primary" />
               <div>
-                <h1 className="text-2xl font-bold">Services Knowledge</h1>
+                <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Services Knowledge</h1>
                 <p className="text-sm text-muted-foreground">What we sell and what clients buy. The AI uses only active services from here when writing offers.</p>
               </div>
             </div>

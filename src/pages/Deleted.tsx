@@ -168,7 +168,7 @@ const Deleted = () => {
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-2xl font-bold tracking-tight">Deleted Orders</h1>
+                <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Deleted Orders</h1>
                 <p className="text-muted-foreground">
                   Orders that have been deleted can be restored or permanently removed
                 </p>

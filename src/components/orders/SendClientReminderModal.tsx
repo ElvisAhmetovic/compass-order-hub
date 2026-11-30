@@ -425,7 +425,7 @@ const SendClientReminderModal = ({ open, onOpenChange, order, onEmailSent }: Sen
 
             <TabsContent value="preview" className="mt-4">
               {selectedTemplate && (
-                <div className="border rounded-lg p-4 bg-white dark:bg-gray-900 max-h-[300px] overflow-y-auto">
+                <div className="border rounded-lg p-4 bg-card max-h-[300px] overflow-y-auto">
                   <div className="mb-2 pb-2 border-b">
                     <p className="text-sm text-muted-foreground">Subject: <span className="font-medium text-foreground">{emailSubject}</span></p>
                     <p className="text-xs text-muted-foreground mt-1">
@@ -472,7 +472,7 @@ const SendClientReminderModal = ({ open, onOpenChange, order, onEmailSent }: Sen
 
           {/* Info */}
           <div className="bg-info/5 dark:bg-info/30 rounded-lg p-3 text-sm">
-            <p className="text-info dark:text-blue-300">
+            <p className="text-info">
               <strong>Note:</strong> This will send an email to the client ({order.contact_email || "no email"}) and a notification to the entire team (11 members).
             </p>
           </div>

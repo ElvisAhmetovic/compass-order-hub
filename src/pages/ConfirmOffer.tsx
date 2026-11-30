@@ -105,7 +105,7 @@ const ConfirmOffer = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <div className="max-w-md w-full text-center space-y-4">
-          <CheckCircle2 className="h-20 w-20 text-green-500 mx-auto" />
+          <CheckCircle2 className="h-20 w-20 text-success mx-auto" />
           <h1 className="text-2xl font-bold text-foreground">Thank you for confirming!</h1>
           <p className="text-muted-foreground">
             We will contact you shortly via WhatsApp or email.
@@ -120,7 +120,7 @@ const ConfirmOffer = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <div className="max-w-md w-full text-center space-y-4">
-          <AlertCircle className="h-16 w-16 text-yellow-500 mx-auto" />
+          <AlertCircle className="h-16 w-16 text-warning mx-auto" />
           <h1 className="text-2xl font-bold text-foreground">This offer has expired</h1>
           <p className="text-muted-foreground">
             This offer is no longer valid. Please contact us and we will gladly send you an updated offer.
@@ -135,7 +135,7 @@ const ConfirmOffer = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <div className="max-w-md w-full text-center space-y-4">
-          <AlertCircle className="h-16 w-16 text-yellow-500 mx-auto" />
+          <AlertCircle className="h-16 w-16 text-warning mx-auto" />
           <h1 className="text-2xl font-bold text-foreground">Already Confirmed</h1>
           <p className="text-muted-foreground">
             This offer has already been confirmed. We will be in touch shortly!
@@ -153,7 +153,7 @@ const ConfirmOffer = () => {
         {/* Header */}
         <div className="text-center space-y-2">
           <h2 className="text-xl font-bold text-primary">Media Marketing</h2>
-          <div className="text-4xl text-yellow-400 tracking-widest">★★★★★</div>
+          <div className="text-4xl text-warning tracking-widest">★★★★★</div>
           <h1 className="text-2xl font-semibold text-foreground">Confirm Your Order</h1>
         </div>
 

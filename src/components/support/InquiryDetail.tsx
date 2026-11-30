@@ -1,3 +1,4 @@
+import { StatusBadge, statusToneClass } from '@/components/layout/StatusBadge';
 import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
@@ -365,7 +366,7 @@ export const InquiryDetail = () => {
                 From: {inquiry.user_name} ({inquiry.user_email})
               </CardDescription>
             </div>
-            <Badge className={getStatusColor(inquiry.status)}>
+            <Badge className={statusToneClass(inquiry.status)}>
               {inquiry.status.charAt(0).toUpperCase() + inquiry.status.slice(1)}
             </Badge>
           </div>

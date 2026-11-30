@@ -1,4 +1,7 @@
+import { StatusBadge, statusToneClass } from '@/components/layout/StatusBadge';
+import { EmptyState } from '@/components/layout/EmptyState';
 import React, { useState, useEffect } from 'react';
+import { TableSkeleton } from '@/components/layout/TableSkeleton';
 import Layout from '@/components/layout/Layout';
 import Sidebar from '@/components/dashboard/Sidebar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -82,7 +85,7 @@ const CustomerTickets = () => {
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-3xl font-bold text-foreground flex items-center gap-2">
+                <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground flex items-center gap-2">
                   <Ticket className="w-8 h-8" />
                   Customer Tickets
                 </h1>
@@ -155,9 +158,9 @@ const CustomerTickets = () => {
             {filter === 'spam' ? (
               <SpamRepliesPanel rows={spam.rows} error={spam.error} reload={spam.load} />
             ) : loading ? (
-              <p className="text-center py-8 text-muted-foreground">Loading...</p>
+              <TableSkeleton rows={5} columns={4} />
             ) : filtered.length === 0 ? (
-              <p className="text-center py-8 text-muted-foreground">No tickets found</p>
+              <EmptyState title="No tickets found" />
             ) : (
               <Table>
                 <TableHeader>
@@ -207,9 +210,7 @@ const CustomerTickets = () => {
                         )}
                       </TableCell>
                       <TableCell>
-                        <Badge variant={statusColor(ticket.status) as any}>
-                          {statusLabel(ticket.status)}
-                        </Badge>
+                        <StatusBadge status={ticket.status} label={statusLabel(ticket.status)} />
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-2">

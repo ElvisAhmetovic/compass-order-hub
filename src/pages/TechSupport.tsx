@@ -1,3 +1,4 @@
+import { EmptyState } from '@/components/layout/EmptyState';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Plus, Calendar, CheckCircle, Clock, Trash2, Image } from 'lucide-react';
@@ -156,7 +157,7 @@ const TechSupport = () => {
         <div className="flex-1 flex flex-col p-6 space-y-6">
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">Tech Support</h1>
+              <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Tech Support</h1>
               <p className="text-muted-foreground mt-2">Internal tech support tickets and issues</p>
             </div>
             <div className="flex gap-2">
@@ -180,11 +181,7 @@ const TechSupport = () => {
 
           <div className="grid gap-4">
             {tickets.length === 0 ? (
-              <Card>
-                <CardContent className="p-6 text-center text-muted-foreground">
-                  No tech support tickets found. Create your first ticket to get started.
-                </CardContent>
-              </Card>
+              <EmptyState title="No tech support tickets yet" description="Create your first ticket to get started." />
             ) : (
               tickets.map((ticket) => (
                 <Card key={ticket.id} className="hover:shadow-md transition-shadow">

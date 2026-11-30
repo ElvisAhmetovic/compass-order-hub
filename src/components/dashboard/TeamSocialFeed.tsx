@@ -132,7 +132,7 @@ const TeamSocialFeed = () => {
     switch (type) {
       case 'announcement': return 'bg-info/10 text-info';
       case 'achievement': return 'bg-success/10 text-success';
-      case 'celebration': return 'bg-purple-100 text-purple-800';
+      case 'celebration': return 'bg-status-review/10 text-status-review';
       default: return 'bg-muted text-foreground';
     }
   };

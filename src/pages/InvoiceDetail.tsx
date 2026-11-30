@@ -1,4 +1,5 @@
 import { toVatFraction, getDefaultLineVatRate } from "@/utils/invoiceVat";
+import { TableSkeleton } from '@/components/layout/TableSkeleton';
 import { isValidPaymentLink } from '@/components/invoices/stripePaymentLink';
 import { getInvoiceTemplateSettingsSync, loadInvoiceTemplateSettings, applyLanguageNoteReset } from '@/components/invoices/loadTemplateSettings';
 
@@ -654,7 +655,7 @@ const InvoiceDetail = () => {
         <div className="flex-1 flex min-w-0">
           <Layout userRole={user?.role || "user"}>
             <div className="container mx-auto py-8">
-              <div className="text-center">Loading...</div>
+              <TableSkeleton rows={6} columns={3} />
             </div>
           </Layout>
         </div>
@@ -680,7 +681,7 @@ const InvoiceDetail = () => {
                 <ArrowLeft size={16} className="mr-2" />
                 Back to Invoices
               </Button>
-              <h1 className="text-2xl font-bold">
+              <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">
                 {isNewInvoice ? 'Create New Invoice' : `Edit Invoice ${invoice?.invoice_number}`}
               </h1>
             </div>

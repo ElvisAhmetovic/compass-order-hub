@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/layout/StatusBadge';
 import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, Send, Clock, User, Loader2, Package } from "lucide-react";
@@ -128,11 +129,11 @@ const ClientSupportDetail = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "open":
-        return <Badge className="bg-info hover:bg-info">{t('support.statusOpen')}</Badge>;
+        return <StatusBadge status="open" tone="warning" label={t('support.statusOpen')} />;
       case "in_progress":
-        return <Badge className="bg-warning hover:bg-warning">{t('support.statusInProgress')}</Badge>;
+        return <StatusBadge status="in_progress" label={t('support.statusInProgress')} />;
       case "closed":
-        return <Badge variant="secondary">{t('support.statusClosed')}</Badge>;
+        return <StatusBadge status="closed" label={t('support.statusClosed')} />;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }

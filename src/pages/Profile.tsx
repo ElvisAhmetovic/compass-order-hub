@@ -24,7 +24,7 @@ export default function ProfilePage() {
               <ArrowLeft className="h-4 w-4" />
               Back
             </Button>
-            <h1 className="text-2xl font-bold">Your Profile</h1>
+            <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Your Profile</h1>
           </div>
           <ProfileForm />
         </div>

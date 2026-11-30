@@ -180,13 +180,13 @@ const OrderActivityTimeline = ({ orderId }: OrderActivityTimelineProps) => {
         return 'bg-success/10 text-success';
       case 'order assigned':
       case 'order unassigned':
-        return 'bg-purple-100 text-purple-800';
+        return 'bg-status-review/10 text-status-review';
       case 'order updated':
         return 'bg-warning/10 text-warning-foreground dark:text-warning';
       case 'comment':
         return 'bg-success/10 text-success';
       case 'file upload':
-        return 'bg-purple-100 text-purple-800';
+        return 'bg-status-review/10 text-status-review';
       default:
         return 'bg-muted text-foreground';
     }

@@ -74,7 +74,7 @@ export default function SettingsPage() {
                   Back to Dashboard
                 </Button>
                 <div>
-                  <h1 className="text-2xl font-bold">Settings</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Settings</h1>
                   <p className="text-muted-foreground">
                     Manage your application preferences and configurations.
                   </p>

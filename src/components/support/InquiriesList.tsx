@@ -1,3 +1,5 @@
+import { StatusBadge, statusToneClass } from '@/components/layout/StatusBadge';
+import { EmptyState } from '@/components/layout/EmptyState';
 import { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { format } from "date-fns";
@@ -225,9 +227,7 @@ export const InquiriesList = ({ showAll = false }: InquiriesListProps) => {
     <>
       <div className="space-y-4">
         {inquiries.length === 0 ? (
-          <div className="text-center py-10">
-            <p className="text-muted-foreground">No inquiries found.</p>
-          </div>
+          <EmptyState title="No inquiries found" />
         ) : (
           inquiries.map((inquiry) => (
             <Card key={inquiry.id} className="mb-4">
@@ -239,7 +239,7 @@ export const InquiriesList = ({ showAll = false }: InquiriesListProps) => {
                       From: {inquiry.user_name} ({inquiry.user_email})
                     </CardDescription>
                   </div>
-                  <Badge className={getStatusColor(inquiry.status)}>
+                  <Badge className={statusToneClass(inquiry.status)}>
                     {inquiry.status.charAt(0).toUpperCase() + inquiry.status.slice(1)}
                   </Badge>
                 </div>

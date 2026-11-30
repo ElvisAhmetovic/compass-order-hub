@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { TableSkeleton } from '@/components/layout/TableSkeleton';
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Download, RefreshCcw, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -167,7 +168,7 @@ export default function InvoiceAuditLogPage() {
               <ArrowLeft className="h-4 w-4" />
             </Button>
             <div>
-              <h1 className="text-2xl font-semibold">Invoice Audit Log</h1>
+              <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Invoice Audit Log</h1>
               <p className="text-sm text-muted-foreground">
                 Every invoice creation attempt — successes, 409 conflicts, and errors.
               </p>
@@ -226,7 +227,7 @@ export default function InvoiceAuditLogPage() {
             </TableHeader>
             <TableBody>
               {loading && rows.length === 0 ? (
-                <TableRow><TableCell colSpan={8} className="text-center py-8 text-muted-foreground">Loading...</TableCell></TableRow>
+                <TableRow><TableCell colSpan={8} className="p-0"><TableSkeleton rows={5} columns={6} /></TableCell></TableRow>
               ) : rows.length === 0 ? (
                 <TableRow><TableCell colSpan={8} className="text-center py-8 text-muted-foreground">No audit entries match the filter.</TableCell></TableRow>
               ) : rows.map(r => (

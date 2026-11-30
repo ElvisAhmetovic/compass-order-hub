@@ -218,7 +218,7 @@ const Inventory = () => {
           <Layout userRole={"admin"}>
             <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
               <div className="text-center">
-                <h1 className="text-xl">Loading inventory...</h1>
+                <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Loading inventory...</h1>
               </div>
             </div>
           </Layout>

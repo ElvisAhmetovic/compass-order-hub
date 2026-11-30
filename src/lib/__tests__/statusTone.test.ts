@@ -9,10 +9,15 @@ describe('statusTone', () => {
   });
   it('Given a waiting item, Then it is amber', () => {
     expect(statusTone('pending')).toBe('warning');
-    expect(statusTone('in-progress')).toBe('warning');
+    expect(statusTone('invoice sent')).toBe('warning');
+  });
+  it('Given an item being worked on, Then it is blue', () => {
+    expect(statusTone('in-progress')).toBe('info');
+    expect(statusTone('In Progress')).toBe('info');
   });
   it('Given an overdue or problem item, Then it is red', () => {
     expect(statusTone('overdue')).toBe('danger');
+    expect(statusTone('not_submitted')).toBe('danger');
   });
   it('Given a draft, cancelled or unknown item, Then it is grey', () => {
     expect(statusTone('draft')).toBe('neutral');

@@ -110,7 +110,7 @@ const UserManagement = () => {
             <div className="space-y-6">
               <div className="flex justify-between items-center">
                 <div>
-                  <h1 className="text-3xl font-bold tracking-tight">User Management</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">User Management</h1>
                   <p className="text-muted-foreground">
                     Manage users and their permissions
                   </p>

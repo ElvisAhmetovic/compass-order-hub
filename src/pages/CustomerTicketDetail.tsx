@@ -1,4 +1,6 @@
+import { StatusBadge, statusToneClass } from '@/components/layout/StatusBadge';
 import React, { useState, useEffect } from 'react';
+import { TableSkeleton } from '@/components/layout/TableSkeleton';
 import Layout from '@/components/layout/Layout';
 import Sidebar from '@/components/dashboard/Sidebar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -169,7 +171,7 @@ const CustomerTicketDetail = () => {
   };
 
   if (loading) {
-    return <Layout><div className="flex justify-center p-8">Loading...</div></Layout>;
+    return <Layout><div className="p-6"><TableSkeleton rows={6} columns={3} /></div></Layout>;
   }
 
   if (!ticket) {
@@ -194,7 +196,7 @@ const CustomerTicketDetail = () => {
           <Button variant="ghost" onClick={() => navigate('/customer-tickets')}>
             <ArrowLeft className="w-4 h-4 mr-2" /> Back
           </Button>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
+          <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground flex items-center gap-2">
             <Ticket className="w-6 h-6" />
             Ticket Details
           </h1>
@@ -209,9 +211,7 @@ const CustomerTicketDetail = () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>{ticket.subject}</CardTitle>
-            <Badge variant={statusColor(ticket.status) as any}>
-              {statusLabel(ticket.status)}
-            </Badge>
+            <StatusBadge status={ticket.status} label={statusLabel(ticket.status)} />
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

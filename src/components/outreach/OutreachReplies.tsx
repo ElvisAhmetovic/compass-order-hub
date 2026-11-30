@@ -1,3 +1,4 @@
+import { EmptyState } from '@/components/layout/EmptyState';
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
@@ -122,7 +123,7 @@ export default function OutreachReplies({ replies, drafts, q, onChanged }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  if (list.length === 0) return <p className="text-muted-foreground">No replies yet. Client replies to sent offers show up here.</p>;
+  if (list.length === 0) return <EmptyState title="No replies yet" description="Client replies to sent offers show up here." />;
   return (
     <div className="grid gap-2">
       <div className="flex flex-wrap items-center gap-3 text-sm">

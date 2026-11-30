@@ -274,7 +274,7 @@ const WeeklyReportPage = () => {
                 <Button variant="ghost" size="sm" onClick={() => navigate(`/social/${platformParam}`)} className="mb-2">
                   <ArrowLeft className="w-4 h-4 mr-1" /> Back to checklist
                 </Button>
-                <h1 className="text-3xl font-bold flex items-center gap-2">
+                <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground flex items-center gap-2">
                   <BarChart3 className="w-7 h-7 text-primary" />
                   {platformLabel} report
                 </h1>

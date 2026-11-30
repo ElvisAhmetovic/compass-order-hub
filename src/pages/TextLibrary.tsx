@@ -146,7 +146,7 @@ const TextLibrary = () => {
               /* ===== Category List View ===== */
               <>
                 <div className="flex items-center justify-between mb-6">
-                  <h1 className="text-2xl font-bold text-foreground">Text Library</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Text Library</h1>
                   <Dialog open={catDialogOpen} onOpenChange={setCatDialogOpen}>
                     <DialogTrigger asChild>
                       <Button><Plus className="h-4 w-4 mr-2" /> Add Category</Button>
@@ -223,7 +223,7 @@ const TextLibrary = () => {
                     <Button variant="ghost" size="icon" onClick={() => setSelectedCategoryId(null)}>
                       <ArrowLeft className="h-5 w-5" />
                     </Button>
-                    <h1 className="text-2xl font-bold text-foreground">{selectedCategoryName}</h1>
+                    <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">{selectedCategoryName}</h1>
                   </div>
                   <Dialog open={textDialogOpen} onOpenChange={setTextDialogOpen}>
                     <DialogTrigger asChild>

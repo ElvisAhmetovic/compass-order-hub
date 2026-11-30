@@ -222,6 +222,13 @@ html {
   html.workspace .ui-th { height: 2.75rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; background-color: hsl(var(--muted) / 0.6); }
   html.workspace .ui-tr:hover { background-color: hsl(var(--accent) / 0.55); }
   html.workspace .ui-dialog { border-radius: 1.25rem; box-shadow: var(--shadow-lg); }
+  html.workspace .ui-menu { border-radius: 0.75rem; border-color: hsl(var(--border) / 0.8); box-shadow: var(--shadow-lg); }
+  html.workspace .ui-tooltip { border-radius: 0.5rem; font-weight: 500; box-shadow: var(--shadow-sm); }
+  html.workspace .ui-check { border-radius: 0.3rem; border-color: hsl(var(--input)); }
+  html.workspace .ui-check[data-state="checked"] { border-color: hsl(var(--primary)); }
+  html.workspace .ui-switch:focus-visible, html.workspace .ui-check:focus-visible { box-shadow: 0 0 0 3px hsl(var(--ring) / 0.3); }
+  html.workspace .ui-dialog h2 { letter-spacing: -0.015em; }
+  html.workspace .ui-btn[data-size="icon"] { border-radius: 0.625rem; }
 
   /* Slim scrollbars — workspace only */
   html.workspace * { scrollbar-width: thin; scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent; }

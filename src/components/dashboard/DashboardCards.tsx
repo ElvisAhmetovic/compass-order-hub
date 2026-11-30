@@ -196,7 +196,7 @@ export const DashboardCards = ({ isYearlyPackages = false, statusFilter }: Dashb
       case "In Progress":
         return "text-info";
       case "Invoice Sent":
-        return "text-purple-500";
+        return "text-status-review";
       case "Invoice Paid":
         return "text-success";
       case "Complaint":
@@ -208,7 +208,7 @@ export const DashboardCards = ({ isYearlyPackages = false, statusFilter }: Dashb
       case "Deleted":
         return "text-muted-foreground";
       case "Review":
-        return "text-indigo-500";
+        return "text-primary";
       default:
         return "text-primary";
     }

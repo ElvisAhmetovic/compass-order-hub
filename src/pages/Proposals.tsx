@@ -238,7 +238,7 @@ const Proposals = () => {
       case "Expired":
         return "bg-muted text-foreground";
       case "Revised":
-        return "bg-purple-100 text-purple-800";
+        return "bg-status-review/10 text-status-review";
       default:
         return "bg-muted text-foreground";
     }
@@ -257,7 +257,7 @@ const Proposals = () => {
         <Layout userRole={user?.role || "user"}>
           <div className="container mx-auto py-8">
             <div className="flex justify-between items-center mb-6">
-              <h1 className="text-2xl font-bold">Proposals</h1>
+              <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Proposals</h1>
               <div className="flex gap-2">
                 <Button variant="outline" onClick={handleRefresh} disabled={loading}>
                   <RefreshCw size={16} className={loading ? "animate-spin" : ""} />

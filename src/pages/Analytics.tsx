@@ -78,7 +78,7 @@ const Analytics = () => {
           <Layout userRole={user?.role || "user"}>
             <div className="space-y-6">
               <div>
-                <h1 className="text-2xl font-bold tracking-tight">Analytics & Reports</h1>
+                <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Analytics & Reports</h1>
                 <p className="text-muted-foreground">Loading analytics data...</p>
               </div>
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -108,7 +108,7 @@ const Analytics = () => {
         <Layout userRole={user?.role || "user"}>
           <div className="space-y-6">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">Analytics & Reports</h1>
+              <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Analytics & Reports</h1>
               <p className="text-muted-foreground">
                 Real-time insights into your business performance
               </p>

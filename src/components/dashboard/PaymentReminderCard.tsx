@@ -53,13 +53,13 @@ export const PaymentReminderCard = () => {
 
   if (loading) {
     return (
-      <Card className="border shadow-sm border-warning/30 bg-amber-50/50 dark:bg-warning/20 dark:border-warning">
+      <Card className="border shadow-sm border-warning/30 bg-warning/10">
         <CardContent className="p-6">
           <div className="animate-pulse flex items-center gap-4">
-            <div className="h-10 w-10 bg-warning/20 dark:bg-warning/20 rounded-full"></div>
+            <div className="h-10 w-10 bg-warning/20 rounded-full"></div>
             <div className="flex-1">
-              <div className="h-4 bg-warning/20 dark:bg-warning/20 rounded w-32 mb-2"></div>
-              <div className="h-3 bg-warning/20 dark:bg-warning/20 rounded w-24"></div>
+              <div className="h-4 bg-warning/20 rounded w-32 mb-2"></div>
+              <div className="h-3 bg-warning/20 rounded w-24"></div>
             </div>
           </div>
         </CardContent>
@@ -74,7 +74,7 @@ export const PaymentReminderCard = () => {
   return (
     <>
       <Card 
-        className="border shadow-sm border-warning/30 bg-amber-50/50 dark:bg-warning/20 dark:border-warning cursor-pointer hover:bg-warning/50 dark:hover:bg-warning/30 transition-colors"
+        className="border shadow-sm border-warning/30 bg-warning/10 cursor-pointer hover:bg-warning/20 transition-colors"
         onClick={() => setModalOpen(true)}
       >
         <CardContent className="p-6">
@@ -83,15 +83,15 @@ export const PaymentReminderCard = () => {
               <Bell className="h-6 w-6 text-warning dark:text-warning" />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-lg text-warning-foreground dark:text-warning dark:text-amber-200">
+              <h3 className="font-semibold text-lg text-warning-foreground dark:text-warning">
                 Payment Reminders
               </h3>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-warning-foreground dark:text-warning dark:text-amber-300">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-warning-foreground dark:text-warning">
                 <span>
                   {stats.totalCount} {stats.totalCount === 1 ? 'order' : 'orders'} scheduled
                 </span>
                 {stats.dueTodayCount > 0 && (
-                  <span className="font-semibold text-warning-foreground dark:text-warning dark:text-amber-100 bg-warning/20 dark:bg-warning/20 px-2 py-0.5 rounded-full text-xs">
+                  <span className="font-semibold text-warning-foreground dark:text-warning bg-warning/20 px-2 py-0.5 rounded-full text-xs">
                     {stats.dueTodayCount} due today
                   </span>
                 )}

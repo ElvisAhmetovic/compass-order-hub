@@ -31,7 +31,7 @@ const Support = () => {
           <div className="space-y-6">
             <div className="flex justify-between items-center">
               <div>
-                <h1 className="text-2xl font-bold tracking-tight">Customer Support</h1>
+                <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Customer Support</h1>
                 <p className="text-muted-foreground">
                   {isAdmin 
                     ? "View and respond to customer inquiries"

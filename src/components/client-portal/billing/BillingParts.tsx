@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/layout/StatusBadge';
 import { logPortalActivity } from "@/services/portalActivity";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
@@ -54,10 +55,10 @@ export const OpenLinkRow = ({ link, showOrder = true }: { link: OrderLink; showO
 export const InvoiceStatusBadge = ({ inv }: { inv: Invoice }) => {
   const { t } = useLanguage();
   const st = invoiceStatus(inv, todayIso());
-  if (st === "paid") return <Badge className="bg-success text-success-foreground hover:bg-success">{t("billing.paid")}</Badge>;
-  if (st === "overdue") return <Badge variant="destructive">{t("invoices.overdue")}</Badge>;
-  if (st === "cancelled") return <Badge variant="outline">{t("invoices.cancelled")}</Badge>;
-  return <Badge className="bg-warning text-warning-foreground hover:bg-warning">{t("invoices.unpaid")}</Badge>;
+  if (st === "paid") return <StatusBadge status="paid" label={t("billing.paid")} />;
+  if (st === "overdue") return <StatusBadge status="overdue" label={t("invoices.overdue")} />;
+  if (st === "cancelled") return <StatusBadge status="cancelled" label={t("invoices.cancelled")} />;
+  return <StatusBadge status="unpaid" tone="warning" label={t("invoices.unpaid")} />;
 };
 
 export const InvoiceRow = ({ inv, showOrder = true }: { inv: Invoice; showOrder?: boolean }) => {

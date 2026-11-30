@@ -1,3 +1,4 @@
+import { StatusBadge, statusToneClass } from '@/components/layout/StatusBadge';
 
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -305,7 +306,7 @@ const TaskManager = ({ orderId }: TaskManagerProps) => {
                     <Badge className={getPriorityColor(task.priority)}>
                       {task.priority}
                     </Badge>
-                    <Badge className={getStatusColor(task.status)}>
+                    <Badge className={statusToneClass(task.status)}>
                       {task.status.replace('_', ' ')}
                     </Badge>
                   </div>

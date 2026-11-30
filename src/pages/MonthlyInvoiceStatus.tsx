@@ -220,7 +220,7 @@ const MonthlyInvoiceStatus: React.FC = () => {
               <div className="flex items-center gap-3">
                 <Receipt className="w-8 h-8 text-primary" />
                 <div>
-                  <h1 className="text-2xl font-bold">Monthly Invoice Status</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Monthly Invoice Status</h1>
                   <p className="text-sm text-muted-foreground">
                     Per-contract view of invoice creation and email delivery for the selected month.
                   </p>

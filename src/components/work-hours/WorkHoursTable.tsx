@@ -325,7 +325,7 @@ const WorkHoursTable = ({ userId, month, year }: WorkHoursTableProps) => {
                 isAbsent && 'bg-destructive/5 dark:bg-destructive/30',
                 isVacation && !isAbsent && 'bg-success/5 dark:bg-success/30',
                 isLocked && 'bg-success/5 dark:bg-success/30',
-                isMissed && 'bg-red-50/60 dark:bg-destructive/20',
+                isMissed && 'bg-destructive/10',
               )}>
                 <TableCell className="text-muted-foreground text-sm">{idx + 1}</TableCell>
                 <TableCell className="px-1">
@@ -441,7 +441,7 @@ const WorkHoursTable = ({ userId, month, year }: WorkHoursTableProps) => {
                     key={`note-${iso}-${entry.note ?? ''}`}
                     className={cn(
                       'h-8 text-sm',
-                      !fieldsDisabled && !isLocked && (entry.note || '').trim().length < 3 && 'border-warning focus-visible:ring-amber-400',
+                      !fieldsDisabled && !isLocked && (entry.note || '').trim().length < 3 && 'border-warning focus-visible:ring-warning',
                     )}
                     placeholder={isAbsent ? 'Reason for absence (e.g. VACATION, SICK)' : 'e.g. Edited 3 client videos, answered support tickets'}
                     defaultValue={entry.note || ''}

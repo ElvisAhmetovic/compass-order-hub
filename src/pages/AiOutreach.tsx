@@ -142,7 +142,7 @@ export default function AiOutreach() {
               <div className="flex items-center gap-3">
                 <Sparkles className="h-6 w-6 text-primary" />
                 <div>
-                  <h1 className="text-2xl font-bold">AI Outreach</h1>
+                  <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">AI Outreach</h1>
                   <p className="text-sm text-muted-foreground">
                     Offers for clients with no order or package in 3+ months. Runs automatically in the first week of each month. Nothing is sent without approval. Sent today: {sentToday}
                   </p>

@@ -70,8 +70,8 @@ const StatusChip = ({ status, locked }: { status: string; locked?: boolean }) =>
   const cls =
     status === 'submitted' ? 'bg-success text-white hover:bg-success' :
     status === 'admin_override' ? 'bg-warning text-white hover:bg-warning' :
-    status === 'not_submitted' ? 'bg-rose-600 text-white hover:bg-rose-600' :
-    status === 'not_worked' ? 'bg-slate-500 text-white hover:bg-slate-500' :
+    status === 'not_submitted' ? 'bg-destructive text-destructive-foreground hover:bg-destructive' :
+    status === 'not_worked' ? 'bg-muted text-muted-foreground hover:bg-muted' :
     status === 'missing' ? 'bg-zinc-300 text-zinc-800 hover:bg-zinc-300' :
     'bg-muted text-foreground';
   const label =
@@ -83,7 +83,7 @@ const StatusChip = ({ status, locked }: { status: string; locked?: boolean }) =>
   return (
     <span className="inline-flex items-center gap-1">
       <Badge className={cls}>{label}</Badge>
-      {locked && <Lock className="h-3.5 w-3.5 text-rose-600" />}
+      {locked && <Lock className="h-3.5 w-3.5 text-destructive" />}
     </span>
   );
 };
@@ -578,7 +578,7 @@ const WorkHoursAdmin = () => {
         <Layout userRole={user?.role as any}>
           <div className="max-w-2xl mx-auto py-12 text-center">
             <Shield className="h-12 w-12 mx-auto text-destructive" />
-            <h1 className="text-2xl font-bold mt-4">Access denied</h1>
+            <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground mt-4">Access denied</h1>
             <p className="text-muted-foreground mt-2">Only the super admin can access this page.</p>
           </div>
         </Layout>
@@ -598,7 +598,7 @@ const WorkHoursAdmin = () => {
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-3">
             <Shield className="h-6 w-6 text-primary" />
-            <h1 className="text-2xl font-bold">Work Hours — Admin</h1>
+            <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Work Hours — Admin</h1>
           </div>
 
           {/* KPI cards */}
@@ -851,7 +851,7 @@ const WorkHoursAdmin = () => {
                                 <Badge variant="outline">{total.toFixed(2)}h</Badge>
                                 <Badge variant="outline">{list.length} entries</Badge>
                                 <Badge variant="outline">{expected} expected</Badge>
-                                {missing > 0 && <Badge className="bg-rose-600 text-white">{missing} missing</Badge>}
+                                {missing > 0 && <Badge variant="destructive">{missing} missing</Badge>}
                               </summary>
                               <div className="overflow-auto">
                                 <table className="w-full text-sm">

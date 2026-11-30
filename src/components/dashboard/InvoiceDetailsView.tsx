@@ -37,7 +37,7 @@ const InvoiceDetailsView = ({ order }: InvoiceDetailsViewProps) => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h3 className="text-xl font-semibold">Invoice Details</h3>
-        <Badge className={isInvoicePaid ? "bg-success/10 text-success border border-success/30" : "bg-purple-100 text-purple-800 border border-purple-200"}>
+        <Badge className={isInvoicePaid ? "bg-success/10 text-success border border-success/30" : "bg-status-review/10 text-status-review border border-status-review/25"}>
           {order.status}
         </Badge>
       </div>

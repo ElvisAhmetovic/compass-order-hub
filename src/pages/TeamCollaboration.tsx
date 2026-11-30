@@ -40,7 +40,7 @@ const TeamCollaboration = () => {
             <SmartAlerts />
             
             <div>
-              <h1 className="text-3xl font-bold">Team Collaboration</h1>
+              <h1 className="text-2xl md:text-3xl font-bold font-heading tracking-tight text-foreground">Team Collaboration</h1>
               <p className="text-muted-foreground">
                 Manage internal communications, tasks, and schedule with your team
               </p>

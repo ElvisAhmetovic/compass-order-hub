@@ -10,5 +10,12 @@
 - [x] Dashboard: "Today" strip and quick actions
 - [x] CRM top bar with breadcrumbs, search and account on every team page
 - [x] Buttons, inputs, cards, tabs, tables, dialogs restyled (workspace only); status colours unified via tokens across CRM pages
-- [ ] Apply page header / status badges / empty states page by page (orders, invoices, clients, tickets, replies)
+- [x] Apply page header / status badges / empty states page by page (orders, invoices, clients, tickets, replies)
 - [ ] Portal pages: overview cards, phone card lists, chat-style support
+
+## Redesign QA sweep (approved 2026-11-30)
+- [x] Leftover fixed colours swapped for workspace/status colours (invoice preview kept, mirrors PDF)
+- [x] Same title style on every team page; loading placeholders; empty-state cards on main lists
+- [x] Tickets, support, tasks and portal invoice/support badges use shared status colours
+- [x] Menus, popovers, tooltips, tick boxes, switches restyled (workspace only)
+- [ ] Signed-in screenshot pass of every page in light/dark and phone width (needs a team login)

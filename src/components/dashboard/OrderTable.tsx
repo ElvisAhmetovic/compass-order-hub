@@ -1,3 +1,4 @@
+import { EmptyState } from '@/components/layout/EmptyState';
 
 import { useState, useEffect, useCallback } from "react";
 import {
@@ -271,13 +272,13 @@ const OrderTable = ({
 
     if (filteredOrders.length === 0) {
       return (
-        <div className="p-8 text-center min-h-[200px] flex flex-col items-center justify-center">
-          <p className="text-muted-foreground text-lg">No {isYearlyPackages ? 'yearly packages' : 'orders'} found.</p>
-          <p className="text-sm text-muted-foreground mt-1">
-            {isAdmin 
+        <div className="p-6">
+          <EmptyState
+            title={`No ${isYearlyPackages ? 'yearly packages' : 'orders'} found`}
+            description={isAdmin
               ? (statusFilter || Object.keys(searchFilters).length > 0 ? "Try changing your filters or create a new order." : "Start by creating your first order.")
               : "You have no orders assigned to you."}
-          </p>
+          />
         </div>
       );
     }
