@@ -2,8 +2,27 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
+export const SIDEBAR_CACHE_KEY = 'sidebar_hidden_items';
+
+export function readCachedHiddenItems(): string[] | null {
+  try {
+    const raw = localStorage.getItem(SIDEBAR_CACHE_KEY);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(items: string[]) {
+  try { localStorage.setItem(SIDEBAR_CACHE_KEY, JSON.stringify(items)); } catch { /* ignore */ }
+}
+
 export function useSidebarConfig() {
-  const [hiddenItems, setHiddenItems] = useState<string[]>([]);
+  const [cached] = useState<string[] | null>(() => readCachedHiddenItems());
+  const [hiddenItems, setHiddenItems] = useState<string[]>(cached ?? []);
+  const [loaded, setLoaded] = useState(false);
   const [configId, setConfigId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -16,8 +35,11 @@ export function useSidebarConfig() {
 
       if (!error && data) {
         setConfigId(data.id);
-        setHiddenItems((data.hidden_items as string[]) ?? []);
+        const items = (data.hidden_items as string[]) ?? [];
+        setHiddenItems(items);
+        writeCache(items);
       }
+      setLoaded(true);
     };
 
     fetchConfig();
@@ -31,6 +53,7 @@ export function useSidebarConfig() {
       }, (payload) => {
         const newItems = (payload.new as any).hidden_items as string[];
         setHiddenItems(newItems ?? []);
+        writeCache(newItems ?? []);
       })
       .subscribe();
 
@@ -46,6 +69,7 @@ export function useSidebarConfig() {
       : [...hiddenItems, label];
 
     setHiddenItems(next);
+    writeCache(next);
 
     await supabase
       .from('sidebar_config')
@@ -55,5 +79,7 @@ export function useSidebarConfig() {
 
   const isHidden = useCallback((label: string) => hiddenItems.includes(label), [hiddenItems]);
 
-  return { hiddenItems, toggleItem, isHidden };
+  const ready = loaded || cached !== null;
+
+  return { hiddenItems, toggleItem, isHidden, ready };
 }

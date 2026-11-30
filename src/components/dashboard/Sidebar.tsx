@@ -214,12 +214,14 @@ const Sidebar = () => {
     }
   ];
 
-  const { isHidden } = useSidebarConfig();
+  const { isHidden, ready: sidebarReady } = useSidebarConfig();
 
   // Filter sidebar items based on user role
   const roleFilteredItems = menuItems.filter(item => {
     if (!user || !user.role) return false;
     if (!isTeamRole(user.role)) return false;
+    // Until saved sidebar choices are known, show only entries that can't be hidden
+    if (!sidebarReady && !['Dashboard', 'Settings'].includes(item.label)) return false;
     return item.roles.includes(user.role);
   });
 
