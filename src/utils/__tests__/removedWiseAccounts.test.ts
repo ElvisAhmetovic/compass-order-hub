@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { safePaymentAccount, isRemovedAccount } from "../proposal/companyInfo";
 
-const REMOVED = ["BE75903030215751", "BE79967023897833"];
+const REMOVED = ["BE75903030215751", "BE79967023897833", "GB83TRWI60846467278739", "TRWIGB2LXXX"];
 const files = [
   "src/components/invoices/constants.ts",
   "src/components/invoices/InvoicePreview.tsx",

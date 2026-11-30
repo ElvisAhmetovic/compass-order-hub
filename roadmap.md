@@ -12,4 +12,4 @@
 - Given an identified client, when asked for their summary, then combine linked records and disclose missing/failed lookups.
 - Given overdue invoices, when reminders are proposed, then display recipients and send only after Confirm; skip paid/cancelled/paused/opted-out records.
 - Given an explicit list of order or invoice IDs, when a bulk status change is confirmed, then show each target and report each outcome without deleting records or changing Stripe payment state.
-- Given a valid client order, when ticket creation is confirmed, then create an open ticket using that order's contact details.
+- Given a valid client order, when ticket creation is confirmed, then create an open ticket using that order's contact details.- [x] Switch edge-function AI calls (admin-assistant, outreachDraft, outreach-spam-scan, service-insights, assistant-learn-replies) to lighter models

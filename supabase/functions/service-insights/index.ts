@@ -42,7 +42,7 @@ Deno.serve(async (req) => {
   let groups: { service: string; items: number[] }[];
   try {
     const res = await generateResponse({
-      model: "openai/gpt-6-astra", reasoning: { effort: "low" },
+      model: "openai/gpt-5.4-mini", reasoning: { effort: "low" },
       instructions: "Group these order descriptions of a digital marketing agency into 5-25 services. Use short English service names. Only use what the descriptions show; do not invent services. Every index belongs to exactly one group.",
       input: distinct.map((d, i) => `${i}: ${d}`).join("\n"),
       text: { format: { type: "json_schema", name: "groups", strict: true, schema: SCHEMA } },

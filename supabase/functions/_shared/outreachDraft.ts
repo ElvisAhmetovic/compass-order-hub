@@ -36,7 +36,7 @@ export async function generateDraft(email: string, os: OutreachOrder[], ourServi
   if (extra?.previous) input += `\n\nPrevious draft (rewrite it, do not repeat it word for word):\n${extra.previous}`;
   if (extra?.instruction) input += `\n\nReviewer's instruction for the rewrite (follow it unless it breaks the rules above): ${extra.instruction}`;
   const res = await generateResponse({
-    model: "openai/gpt-6-astra",
+    model: "openai/gpt-5.4-mini",
     reasoning: { effort: "low" },
     instructions: INSTRUCTIONS,
     input,

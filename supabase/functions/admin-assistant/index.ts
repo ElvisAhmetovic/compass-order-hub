@@ -170,7 +170,7 @@ Deno.serve(async (req) => {
   const kb = knowledgeBlock(kbRows ?? []);
   try {
     for (let step = 0; step < 8; step++) {
-      const res = await generateResponse({ model: "openai/gpt-6-astra", reasoning: { effort: "medium" }, instructions: INSTRUCTIONS(kb), input, tools: TOOLS } as never);
+      const res = await generateResponse({ model: "openai/gpt-5.4-mini", reasoning: { effort: "medium" }, instructions: INSTRUCTIONS(kb), input, tools: TOOLS } as never);
       // deno-lint-ignore no-explicit-any
       const output: any[] = (res as any).output ?? [];
       const calls = output.filter((o) => o.type === "function_call");
