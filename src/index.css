@@ -223,6 +223,18 @@ html {
   html.workspace .ui-tr:hover { background-color: hsl(var(--accent) / 0.55); }
   html.workspace .ui-dialog { border-radius: 1.25rem; box-shadow: var(--shadow-lg); }
 
+  /* Slim scrollbars — workspace only */
+  html.workspace * { scrollbar-width: thin; scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent; }
+  html.workspace *::-webkit-scrollbar { width: 8px; height: 8px; }
+  html.workspace *::-webkit-scrollbar-track { background: transparent; }
+  html.workspace *::-webkit-scrollbar-thumb { background-color: hsl(var(--muted-foreground) / 0.3); border-radius: 9999px; border: 2px solid transparent; background-clip: content-box; }
+  html.workspace *::-webkit-scrollbar-thumb:hover { background-color: hsl(var(--muted-foreground) / 0.55); }
+  html.workspace *::-webkit-scrollbar-corner { background: transparent; }
+  html.workspace .bg-sidebar, html.workspace .bg-sidebar * { scrollbar-color: hsl(var(--sidebar-foreground) / 0.2) transparent; }
+  html.workspace .bg-sidebar *::-webkit-scrollbar { width: 6px; }
+  html.workspace .bg-sidebar *::-webkit-scrollbar-thumb { background-color: hsl(var(--sidebar-foreground) / 0.18); }
+  html.workspace .bg-sidebar *::-webkit-scrollbar-thumb:hover { background-color: hsl(var(--sidebar-foreground) / 0.35); }
+
   /* Collapsible CRM sidebar */
   .sidebar-collapsed .sb-label, .sidebar-collapsed .sb-hide { display: none !important; }
   .sidebar-collapsed .sb-item { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
