@@ -195,19 +195,19 @@ const TaskManager = ({ orderId }: TaskManagerProps) => {
 
   const getStatusColor = (status: Task['status']) => {
     switch (status) {
-      case 'pending': return 'bg-yellow-100 text-yellow-800';
-      case 'in_progress': return 'bg-blue-100 text-blue-800';
-      case 'completed': return 'bg-green-100 text-green-800';
-      case 'cancelled': return 'bg-red-100 text-red-800';
+      case 'pending': return 'bg-warning/10 text-warning-foreground dark:text-warning';
+      case 'in_progress': return 'bg-info/10 text-info';
+      case 'completed': return 'bg-success/10 text-success';
+      case 'cancelled': return 'bg-destructive/10 text-destructive';
     }
   };
 
   const getPriorityColor = (priority: Task['priority']) => {
     switch (priority) {
-      case 'low': return 'bg-gray-100 text-gray-800';
-      case 'medium': return 'bg-orange-100 text-orange-800';
-      case 'high': return 'bg-red-100 text-red-800';
-      case 'urgent': return 'bg-red-200 text-red-900';
+      case 'low': return 'bg-muted text-foreground';
+      case 'medium': return 'bg-warning/10 text-warning-foreground dark:text-warning';
+      case 'high': return 'bg-destructive/10 text-destructive';
+      case 'urgent': return 'bg-destructive/20 text-destructive';
     }
   };
 

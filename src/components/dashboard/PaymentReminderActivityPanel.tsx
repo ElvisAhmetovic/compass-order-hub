@@ -21,26 +21,26 @@ const actionConfig = {
   created: {
     icon: Bell,
     label: 'created reminder',
-    color: 'text-green-600 dark:text-green-400',
-    bgColor: 'bg-green-100 dark:bg-green-900/30',
+    color: 'text-success dark:text-success',
+    bgColor: 'bg-success/10 dark:bg-success/30',
   },
   updated: {
     icon: Edit,
     label: 'updated reminder',
-    color: 'text-blue-600 dark:text-blue-400',
-    bgColor: 'bg-blue-100 dark:bg-blue-900/30',
+    color: 'text-info dark:text-info',
+    bgColor: 'bg-info/10 dark:bg-info/30',
   },
   cancelled: {
     icon: Ban,
     label: 'cancelled reminder',
-    color: 'text-red-600 dark:text-red-400',
-    bgColor: 'bg-red-100 dark:bg-red-900/30',
+    color: 'text-destructive dark:text-destructive',
+    bgColor: 'bg-destructive/10 dark:bg-destructive/30',
   },
   sent: {
     icon: Send,
     label: 'reminder sent',
-    color: 'text-amber-600 dark:text-amber-400',
-    bgColor: 'bg-amber-100 dark:bg-amber-900/30',
+    color: 'text-warning dark:text-warning',
+    bgColor: 'bg-warning/10 dark:bg-warning/30',
   },
 };
 

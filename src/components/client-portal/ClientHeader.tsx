@@ -1,7 +1,8 @@
 import { logPortalActivity } from "@/services/portalActivity";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
-import { LogOut, Building2 } from "lucide-react";
+import { LogOut } from "lucide-react";
+import { BrandMark } from "@/components/layout/BrandMark";
 import { DarkModeToggle } from "@/components/theme/DarkModeToggle";
 import ClientNotificationCenter from "@/components/client-portal/ClientNotificationCenter";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -18,7 +19,7 @@ const ClientHeader = () => {
   return (
     <header className="sticky top-0 z-30 h-14 md:h-16 border-b border-border bg-card/90 backdrop-blur px-3 md:px-6 flex items-center justify-between gap-2">
       <div className="flex items-center gap-2 md:gap-3 min-w-0 flex-1">
-        <span className="hidden sm:inline-flex items-center gap-2 font-heading font-bold text-foreground mr-2"><Building2 className="h-5 w-5 text-primary" />{t('nav.clientPortal')}</span>
+        <span className="hidden sm:inline-flex items-center gap-2 font-heading font-bold text-foreground mr-2"><BrandMark className="h-7 w-7" />{t('nav.clientPortal')}</span>
         <Avatar className="h-7 w-7 border border-border flex-shrink-0">
           <AvatarImage src={user?.avatar_url || undefined} alt="Profile" />
           <AvatarFallback className="text-[10px] font-semibold bg-primary/10 text-primary">

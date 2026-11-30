@@ -246,12 +246,12 @@ const SendInvoicePDFDialog: React.FC<SendInvoicePDFDialogProps> = ({
             />
           </div>
 
-          <div className="bg-blue-50 dark:bg-blue-950/30 rounded-lg p-3 text-sm">
-            <p className="text-blue-700 dark:text-blue-300">
+          <div className="bg-info/5 dark:bg-info/30 rounded-lg p-3 text-sm">
+            <p className="text-info dark:text-blue-300">
               <strong>Note:</strong> The invoice PDF ({invoice?.invoice_number}) will be attached automatically.
             </p>
             {stripeLink && (
-              <p className="mt-2 text-blue-700 dark:text-blue-300 break-all">
+              <p className="mt-2 text-info dark:text-blue-300 break-all">
                 A "{getStripeEmailCopy(messageTpl).label}" button will be added to this email, linking to: {stripeLink}
               </p>
             )}

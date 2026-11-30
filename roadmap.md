@@ -6,7 +6,9 @@
 - [x] CRM sidebar: grouped sections, refined look, search button
 - [x] Global search (Ctrl/⌘+K) for clients, orders, invoices
 - [x] Client portal: top navigation layout
-- [ ] CRM sidebar: collapse to icons only
-- [ ] Dashboard: "Today" strip and quick actions
+- [x] CRM sidebar: collapse to icons only, brand logo
+- [x] Dashboard: "Today" strip and quick actions
+- [x] CRM top bar with breadcrumbs, search and account on every team page
+- [x] Buttons, inputs, cards, tabs, tables, dialogs restyled (workspace only); status colours unified via tokens across CRM pages
 - [ ] Apply page header / status badges / empty states page by page (orders, invoices, clients, tickets, replies)
 - [ ] Portal pages: overview cards, phone card lists, chat-style support

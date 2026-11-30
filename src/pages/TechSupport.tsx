@@ -156,8 +156,8 @@ const TechSupport = () => {
         <div className="flex-1 flex flex-col p-6 space-y-6">
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Tech Support</h1>
-              <p className="text-gray-600 mt-2">Internal tech support tickets and issues</p>
+              <h1 className="text-3xl font-bold text-foreground">Tech Support</h1>
+              <p className="text-muted-foreground mt-2">Internal tech support tickets and issues</p>
             </div>
             <div className="flex gap-2">
               <Button 
@@ -181,7 +181,7 @@ const TechSupport = () => {
           <div className="grid gap-4">
             {tickets.length === 0 ? (
               <Card>
-                <CardContent className="p-6 text-center text-gray-500">
+                <CardContent className="p-6 text-center text-muted-foreground">
                   No tech support tickets found. Create your first ticket to get started.
                 </CardContent>
               </Card>
@@ -195,7 +195,7 @@ const TechSupport = () => {
                                    onClick={() => navigate(`/tech-support/${ticket.id}`)}>
                           {ticket.company_name}
                         </CardTitle>
-                        <div className="flex items-center gap-2 text-sm text-gray-500">
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <Calendar className="w-4 h-4" />
                           {formatDate(ticket.created_at)}
                           <span>•</span>
@@ -244,7 +244,7 @@ const TechSupport = () => {
                               <AlertDialogCancel>Cancel</AlertDialogCancel>
                               <AlertDialogAction 
                                 onClick={() => handleDeleteTicket(ticket.id)}
-                                className="bg-red-600 hover:bg-red-700"
+                                className="bg-destructive hover:bg-destructive"
                               >
                                 Delete Ticket
                               </AlertDialogAction>
@@ -257,16 +257,16 @@ const TechSupport = () => {
                   <CardContent>
                     <div className="space-y-4">
                       <div>
-                        <h4 className="font-medium text-gray-900 mb-2">Problem Description:</h4>
-                        <p className="text-gray-700">{ticket.problem_description}</p>
+                        <h4 className="font-medium text-foreground mb-2">Problem Description:</h4>
+                        <p className="text-muted-foreground">{ticket.problem_description}</p>
                       </div>
                       
                       <div>
-                        <h4 className="font-medium text-gray-900 mb-2">Action Needed:</h4>
-                        <p className="text-gray-700">{ticket.action_needed}</p>
+                        <h4 className="font-medium text-foreground mb-2">Action Needed:</h4>
+                        <p className="text-muted-foreground">{ticket.action_needed}</p>
                       </div>
 
-                      <div className="text-sm text-gray-500 italic">
+                      <div className="text-sm text-muted-foreground italic">
                         View full ticket details and attachments by clicking above
                       </div>
 

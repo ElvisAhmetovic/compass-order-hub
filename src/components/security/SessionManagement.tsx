@@ -249,7 +249,7 @@ export function SessionManagement() {
                       Last active: {new Date(session.last_active).toLocaleString()}
                     </p>
                     {session.is_current && (
-                      <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                      <span className="text-xs bg-success/10 text-success px-2 py-1 rounded">
                         Current Session
                       </span>
                     )}

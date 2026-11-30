@@ -46,11 +46,11 @@ const OUTCOME_OPTIONS: { value: InvoiceAuditOutcome | "all"; label: string }[] =
 
 function outcomeBadge(outcome: string) {
   const map: Record<string, string> = {
-    success: "bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/30",
-    conflict_409: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30",
-    validation_error: "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/30",
-    permission_denied: "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/30",
-    unknown_error: "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/30",
+    success: "bg-success/10 text-success dark:text-success border-success/30",
+    conflict_409: "bg-warning/10 text-warning-foreground dark:text-warning border-warning/30",
+    validation_error: "bg-warning/10 text-warning-foreground dark:text-warning border-warning/30",
+    permission_denied: "bg-destructive/10 text-destructive dark:text-destructive border-destructive/30",
+    unknown_error: "bg-destructive/10 text-destructive dark:text-destructive border-destructive/30",
   };
   return (
     <Badge variant="outline" className={map[outcome] || ""}>
@@ -243,7 +243,7 @@ export default function InvoiceAuditLogPage() {
                   <TableCell className="text-xs font-mono">{r.invoice_number || "—"}</TableCell>
                   <TableCell>{outcomeBadge(r.outcome)}</TableCell>
                   <TableCell className="text-xs text-muted-foreground">{r.source}</TableCell>
-                  <TableCell className="text-xs max-w-[220px] truncate text-red-600 dark:text-red-400">
+                  <TableCell className="text-xs max-w-[220px] truncate text-destructive dark:text-destructive">
                     {r.error_message || ""}
                   </TableCell>
                 </TableRow>

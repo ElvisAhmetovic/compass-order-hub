@@ -909,7 +909,7 @@ const InvoiceDetail = () => {
                         </div>
                         {!isNewInvoice && invoice && getPaidAmount(invoice) > 0 && (
                           <>
-                            <div className="flex justify-between text-green-600">
+                            <div className="flex justify-between text-success">
                               <span>Paid:</span>
                               <span>{formatCurrency(getPaidAmount(invoice), formData.currency)}</span>
                             </div>

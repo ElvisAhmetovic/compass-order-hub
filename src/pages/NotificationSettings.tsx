@@ -355,7 +355,7 @@ const NotificationSettings = () => {
                             </TableCell>
                             <TableCell>
                               {log.email_sent ? (
-                                <Badge variant="default" className="bg-green-500">
+                                <Badge variant="default" className="bg-success">
                                   ✓ Sent
                                 </Badge>
                               ) : (

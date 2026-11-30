@@ -80,7 +80,7 @@ export const FinanceSummaryCards = () => {
       title: "Invoiced this month",
       value: invoicedThisMonth,
       icon: <TrendingUp className="h-6 w-6" />,
-      colorClass: "text-green-600",
+      colorClass: "text-success",
       description: "Total value of invoices issued",
     },
   ];

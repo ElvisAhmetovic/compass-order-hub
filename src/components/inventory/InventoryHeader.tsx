@@ -41,7 +41,7 @@ const InventoryHeader = ({ onAddProduct, onImport, onDeleteAll }: InventoryHeade
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={onDeleteAll} className="bg-red-600 hover:bg-red-700">
+              <AlertDialogAction onClick={onDeleteAll} className="bg-destructive hover:bg-destructive">
                 Delete All
               </AlertDialogAction>
             </AlertDialogFooter>

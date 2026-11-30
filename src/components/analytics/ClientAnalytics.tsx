@@ -190,8 +190,8 @@ const ClientAnalytics = () => {
             <Card key={i}>
               <CardContent className="p-6">
                 <div className="animate-pulse">
-                  <div className="h-6 bg-gray-200 rounded mb-4"></div>
-                  <div className="h-[300px] bg-gray-200 rounded"></div>
+                  <div className="h-6 bg-muted rounded mb-4"></div>
+                  <div className="h-[300px] bg-muted rounded"></div>
                 </div>
               </CardContent>
             </Card>
@@ -221,7 +221,7 @@ const ClientAnalytics = () => {
                 <DialogHeader>
                   <DialogTitle>Edit Client Acquisition Data</DialogTitle>
                 </DialogHeader>
-                <div className="text-sm text-gray-500">
+                <div className="text-sm text-muted-foreground">
                   Client acquisition data is automatically calculated from your live orders data.
                   Manual editing will be available in a future update.
                 </div>
@@ -263,19 +263,19 @@ const ClientAnalytics = () => {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="text-center p-4 border rounded">
                       <div className="text-2xl font-bold">{clientMetrics.totalActive}</div>
-                      <p className="text-sm text-gray-500">Total Active Clients</p>
+                      <p className="text-sm text-muted-foreground">Total Active Clients</p>
                     </div>
                     <div className="text-center p-4 border rounded">
                       <div className="text-2xl font-bold">€{clientMetrics.avgOrderValue}</div>
-                      <p className="text-sm text-gray-500">Average Order Value</p>
+                      <p className="text-sm text-muted-foreground">Average Order Value</p>
                     </div>
                     <div className="text-center p-4 border rounded">
                       <div className="text-2xl font-bold">{clientMetrics.retentionRate}%</div>
-                      <p className="text-sm text-gray-500">Client Retention Rate</p>
+                      <p className="text-sm text-muted-foreground">Client Retention Rate</p>
                     </div>
                     <div className="text-center p-4 border rounded">
                       <div className="text-2xl font-bold">{clientMetrics.avgOrdersPerClient}</div>
-                      <p className="text-sm text-gray-500">Avg Orders per Client</p>
+                      <p className="text-sm text-muted-foreground">Avg Orders per Client</p>
                     </div>
                   </div>
                 </div>

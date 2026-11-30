@@ -71,7 +71,7 @@ export function GoogleSheetsSync() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
-        <FileSpreadsheet className="h-5 w-5 text-green-600" />
+        <FileSpreadsheet className="h-5 w-5 text-success" />
         <div>
           <h4 className="font-medium">Google Sheets Sync</h4>
           <p className="text-sm text-muted-foreground">
@@ -118,8 +118,8 @@ export function GoogleSheetsSync() {
           <div className="flex items-center gap-2 text-sm">
             {syncResult.success ? (
               <>
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span className="text-green-600">{syncResult.count} orders synced</span>
+                <CheckCircle className="h-4 w-4 text-success" />
+                <span className="text-success">{syncResult.count} orders synced</span>
               </>
             ) : (
               <>

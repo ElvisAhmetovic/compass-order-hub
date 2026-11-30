@@ -44,7 +44,7 @@ const InventoryTable = ({ filteredData, handleEditClick, handleDeleteClick }: In
       <div className="border rounded-md overflow-hidden">
         <Table>
           <TableHeader>
-            <TableRow className="bg-gray-50">
+            <TableRow className="bg-muted/50">
               <TableHead className="w-[80px]">No.</TableHead>
               <TableHead>Name</TableHead>
               <TableHead>Category</TableHead>
@@ -57,7 +57,7 @@ const InventoryTable = ({ filteredData, handleEditClick, handleDeleteClick }: In
           </TableHeader>
           <TableBody>
             {filteredData.map((item) => (
-              <TableRow key={item.id} className="hover:bg-gray-50">
+              <TableRow key={item.id} className="hover:bg-muted/50">
                 <TableCell>{item.id}</TableCell>
                 <TableCell>{item.name}</TableCell>
                 <TableCell>{item.category}</TableCell>
@@ -82,7 +82,7 @@ const InventoryTable = ({ filteredData, handleEditClick, handleDeleteClick }: In
                           size="sm"
                           onClick={() => setDeleteItemId(item.id)}
                         >
-                          <Trash2 className="h-4 w-4 text-red-500" />
+                          <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       </AlertDialogTrigger>
                       <AlertDialogContent>

@@ -173,7 +173,7 @@ export default function OutreachReplies({ replies, drafts, q, onChanged }: {
                     : <Badge variant="outline">Not linked to an offer</Badge>}
                   {r.source === "office" && <Badge variant="outline" className="ml-1">Office inbox</Badge>}
                   {spamReasons.has(r.id) && <Badge variant="destructive" className="ml-1">Spam · {spamReasons.get(r.id)}</Badge>}
-                  {reviewReasons.has(r.id) && <Badge className="ml-1 bg-amber-100 text-amber-900 hover:bg-amber-100 border-amber-300">Check manually · {reviewReasons.get(r.id)}</Badge>}
+                  {reviewReasons.has(r.id) && <Badge className="ml-1 bg-warning/10 text-warning-foreground dark:text-warning hover:bg-warning/10 border-warning/30">Check manually · {reviewReasons.get(r.id)}</Badge>}
                   {r.ticket_skip_reason === "newsletter" && <Badge variant="outline" className="ml-1">Newsletter / not a reply</Badge>}
                   {r.forwarded_to && <p className="text-xs text-muted-foreground mt-1">Forwarded to {r.forwarded_to}</p>}
                   {r.followup_status && <p className="text-xs text-muted-foreground mt-1">{followUpLabel(r)}</p>}

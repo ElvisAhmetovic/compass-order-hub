@@ -77,7 +77,7 @@ const OrderModal = ({ order: orderProp, open, onClose, userRole }: OrderModalPro
       "high": "bg-priority-high text-white",
       "urgent": "bg-priority-urgent text-white",
     };
-    return priorityClasses[priority.toLowerCase()] || "bg-gray-500 text-white";
+    return priorityClasses[priority.toLowerCase()] || "bg-status-cancelled text-white";
   };
 
   const formatPriorityDisplay = (priority: string) => {
@@ -120,7 +120,7 @@ const OrderModal = ({ order: orderProp, open, onClose, userRole }: OrderModalPro
               variant="outline" 
               size="icon" 
               onClick={() => setShowReminderModal(true)}
-              className={activeReminder ? "text-amber-500 border-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950" : ""}
+              className={activeReminder ? "text-warning border-warning hover:bg-warning/5 dark:hover:bg-warning/20" : ""}
               title={activeReminder ? "Edit reminder" : "Set payment reminder"}
             >
               <Bell className="h-4 w-4" />

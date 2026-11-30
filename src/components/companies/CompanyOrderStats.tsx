@@ -19,7 +19,7 @@ const CompanyOrderStats: React.FC<CompanyOrderStatsProps> = ({
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
       <Card className="p-4">
         <div className="flex items-center space-x-2">
-          <Building2 className="h-5 w-5 text-blue-500" />
+          <Building2 className="h-5 w-5 text-info" />
           <div>
             <p className="text-sm text-muted-foreground">Total Companies</p>
             <p className="text-2xl font-bold">{totalCompanies}</p>
@@ -29,7 +29,7 @@ const CompanyOrderStats: React.FC<CompanyOrderStatsProps> = ({
       
       <Card className="p-4">
         <div className="flex items-center space-x-2">
-          <ShoppingCart className="h-5 w-5 text-green-500" />
+          <ShoppingCart className="h-5 w-5 text-success" />
           <div>
             <p className="text-sm text-muted-foreground">Total Orders</p>
             <p className="text-2xl font-bold">{totalOrders}</p>

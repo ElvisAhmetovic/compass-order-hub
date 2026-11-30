@@ -18,8 +18,8 @@ interface Props {
 
 const priorityColor: Record<string, string> = {
   low: "bg-muted text-muted-foreground",
-  medium: "bg-blue-500/15 text-blue-600 dark:text-blue-400",
-  high: "bg-red-500/15 text-red-600 dark:text-red-400",
+  medium: "bg-info/15 text-info dark:text-info",
+  high: "bg-destructive/15 text-destructive dark:text-destructive",
 };
 
 const hasMetrics = (item: SocialChecklistItem) =>

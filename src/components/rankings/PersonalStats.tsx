@@ -54,13 +54,13 @@ export const PersonalStats = () => {
   const getRankChangeIcon = () => {
     switch (stats.rankChange) {
       case 'up':
-        return <TrendingUp className="h-4 w-4 text-green-500" />;
+        return <TrendingUp className="h-4 w-4 text-success" />;
       case 'down':
-        return <TrendingDown className="h-4 w-4 text-red-500" />;
+        return <TrendingDown className="h-4 w-4 text-destructive" />;
       case 'stable':
         return <Minus className="h-4 w-4 text-muted-foreground" />;
       case 'new':
-        return <Zap className="h-4 w-4 text-blue-500" />;
+        return <Zap className="h-4 w-4 text-info" />;
     }
   };
 
@@ -107,8 +107,8 @@ export const PersonalStats = () => {
         {/* Personal Best Day */}
         <div className="flex items-center justify-between p-4 rounded-lg border bg-card/50">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-full bg-orange-500/20">
-              <Calendar className="h-5 w-5 text-orange-500" />
+            <div className="p-2 rounded-full bg-warning/20">
+              <Calendar className="h-5 w-5 text-warning" />
             </div>
             <div>
               <p className="text-sm font-medium">Personal Best</p>
@@ -129,8 +129,8 @@ export const PersonalStats = () => {
         {/* Current Streak */}
         <div className="flex items-center justify-between p-4 rounded-lg border bg-card/50">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-full bg-red-500/20">
-              <Flame className="h-5 w-5 text-red-500" />
+            <div className="p-2 rounded-full bg-destructive/20">
+              <Flame className="h-5 w-5 text-destructive" />
             </div>
             <div>
               <p className="text-sm font-medium">Current Streak</p>
@@ -148,11 +148,11 @@ export const PersonalStats = () => {
         {/* Growth Percentage */}
         <div className="flex items-center justify-between p-4 rounded-lg border bg-card/50">
           <div className="flex items-center gap-3">
-            <div className={`p-2 rounded-full ${stats.growthPercentage >= 0 ? 'bg-green-500/20' : 'bg-red-500/20'}`}>
+            <div className={`p-2 rounded-full ${stats.growthPercentage >= 0 ? 'bg-success/20' : 'bg-destructive/20'}`}>
               {stats.growthPercentage >= 0 ? (
-                <TrendingUp className="h-5 w-5 text-green-500" />
+                <TrendingUp className="h-5 w-5 text-success" />
               ) : (
-                <TrendingDown className="h-5 w-5 text-red-500" />
+                <TrendingDown className="h-5 w-5 text-destructive" />
               )}
             </div>
             <div>
@@ -161,7 +161,7 @@ export const PersonalStats = () => {
             </div>
           </div>
           <div className="text-right">
-            <p className={`text-2xl font-bold ${stats.growthPercentage >= 0 ? 'text-green-500' : 'text-red-500'}`}>
+            <p className={`text-2xl font-bold ${stats.growthPercentage >= 0 ? 'text-success' : 'text-destructive'}`}>
               {stats.growthPercentage > 0 ? '+' : ''}{stats.growthPercentage}%
             </p>
           </div>

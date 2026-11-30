@@ -53,7 +53,7 @@ const InventoryFilters = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            <span className="absolute left-2 top-2 text-gray-400">
+            <span className="absolute left-2 top-2 text-muted-foreground">
               🔍
             </span>
           </div>
@@ -62,7 +62,7 @@ const InventoryFilters = ({
           <p className="text-sm font-medium mb-2">Date</p>
           <div className="relative">
             <Input placeholder="mm/dd/yyyy" />
-            <span className="absolute right-2 top-2 text-gray-400">
+            <span className="absolute right-2 top-2 text-muted-foreground">
               <Calendar className="h-4 w-4" />
             </span>
           </div>
@@ -83,7 +83,7 @@ const InventoryFilters = ({
         <div className="col-span-3 flex justify-end">
           <Button 
             variant="link" 
-            className="text-blue-600"
+            className="text-info"
             onClick={resetFilters}
           >
             Reset filters

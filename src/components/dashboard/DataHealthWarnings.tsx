@@ -119,7 +119,7 @@ export const DataHealthWarnings = () => {
   return (
     <Card className="border shadow-sm mb-6">
       <CardContent className="p-4">
-        <div className="flex items-center gap-2 mb-3 text-yellow-600">
+        <div className="flex items-center gap-2 mb-3 text-warning">
           <AlertTriangle className="h-4 w-4" />
           <span className="text-sm font-medium">Needs attention</span>
         </div>

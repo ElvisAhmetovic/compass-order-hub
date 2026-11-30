@@ -222,10 +222,10 @@ const ClientAccessSection = ({
 
   return (
     <>
-      <Card className="border-dashed border-amber-500/50 bg-amber-500/5">
+      <Card className="border-dashed border-warning/50 bg-warning/5">
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Shield className="h-4 w-4 text-amber-500" />
+            <Shield className="h-4 w-4 text-warning" />
             Client Access
             <Badge variant="outline" className="ml-auto text-xs font-normal">
               Admin Only

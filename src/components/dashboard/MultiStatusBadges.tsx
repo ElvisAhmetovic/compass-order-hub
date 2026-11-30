@@ -41,13 +41,13 @@ const MultiStatusBadges = ({ order, onRefresh, compact = false }: MultiStatusBad
       "Cancelled": "bg-status-cancelled text-white",
       "Deleted": "bg-status-deleted text-white",
       "Review": "bg-status-review text-white",
-      "Facebook": "bg-blue-600 text-white",
+      "Facebook": "bg-info text-white",
       "Instagram": "bg-pink-600 text-white",
-      "Trustpilot": "bg-green-600 text-white",
-      "Trustpilot Deletion": "bg-red-600 text-white",
-      "Google Deletion": "bg-orange-600 text-white",
+      "Trustpilot": "bg-success text-white",
+      "Trustpilot Deletion": "bg-destructive text-white",
+      "Google Deletion": "bg-warning text-white",
     };
-    return statusClasses[status] || "bg-gray-500 text-white";
+    return statusClasses[status] || "bg-status-cancelled text-white";
   };
 
   const activeStatuses = OrderService.getActiveStatuses(order);
@@ -115,7 +115,7 @@ const MultiStatusBadges = ({ order, onRefresh, compact = false }: MultiStatusBad
               <Button
                 variant="ghost"
                 size="sm"
-                className="ml-1 h-4 w-4 p-0 hover:bg-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                className="ml-1 h-4 w-4 p-0 hover:bg-destructive opacity-0 group-hover:opacity-100 transition-opacity"
                 onClick={() => openDialog(status, false)}
               >
                 <X className="h-3 w-3" />

@@ -174,21 +174,21 @@ const OrderActivityTimeline = ({ orderId }: OrderActivityTimelineProps) => {
   const getActivityColor = (action: string) => {
     switch (action.toLowerCase()) {
       case 'status change':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-info/10 text-info';
       case 'order created':
       case 'yearly package created':
-        return 'bg-green-100 text-green-800';
+        return 'bg-success/10 text-success';
       case 'order assigned':
       case 'order unassigned':
         return 'bg-purple-100 text-purple-800';
       case 'order updated':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-warning/10 text-warning-foreground dark:text-warning';
       case 'comment':
-        return 'bg-green-100 text-green-800';
+        return 'bg-success/10 text-success';
       case 'file upload':
         return 'bg-purple-100 text-purple-800';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-muted text-foreground';
     }
   };
 

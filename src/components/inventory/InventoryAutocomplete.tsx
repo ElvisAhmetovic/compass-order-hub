@@ -87,21 +87,21 @@ const InventoryAutocomplete: React.FC<InventoryAutocompleteProps> = ({
       {isOpen && filteredItems.length > 0 && (
         <div
           ref={dropdownRef}
-          className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-md shadow-lg max-h-60 overflow-y-auto"
+          className="absolute z-50 w-full mt-1 bg-white border border-border rounded-md shadow-lg max-h-60 overflow-y-auto"
         >
           {filteredItems.map((item) => (
             <Button
               key={item.id}
               variant="ghost"
-              className="w-full justify-start p-3 h-auto text-left hover:bg-gray-50"
+              className="w-full justify-start p-3 h-auto text-left hover:bg-muted/50"
               onClick={() => handleItemSelect(item)}
             >
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between">
                   <span className="font-medium text-sm truncate">{item.name}</span>
-                  <span className="text-sm text-gray-600 ml-2">{item.price}</span>
+                  <span className="text-sm text-muted-foreground ml-2">{item.price}</span>
                 </div>
-                <div className="flex items-center text-xs text-gray-500 mt-1">
+                <div className="flex items-center text-xs text-muted-foreground mt-1">
                   <span className="truncate">ID: {item.id}</span>
                   {item.category && (
                     <>

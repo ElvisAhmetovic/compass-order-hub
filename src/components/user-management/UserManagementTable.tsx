@@ -155,7 +155,7 @@ export function UserManagementTable({ users, setUsers, onReload }: UserManagemen
                 <TableCell className="capitalize">
                   {user.role}
                   {user.email === "luciferbebistar@gmail.com" && (
-                    <span className="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">
+                    <span className="ml-2 text-xs bg-warning/10 text-warning-foreground dark:text-warning px-2 py-1 rounded">
                       Main Admin
                     </span>
                   )}

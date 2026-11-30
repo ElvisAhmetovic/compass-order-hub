@@ -360,12 +360,12 @@ const Invoices = () => {
   const getStatusIcon = (status: string) => {
     switch (status) {
       case "paid":
-        return <CheckCircle2 size={14} className="mr-1.5 text-green-600" />;
+        return <CheckCircle2 size={14} className="mr-1.5 text-success" />;
       case "cancelled":
       case "refunded":
-        return <XCircle size={14} className="mr-1.5 text-red-600" />;
+        return <XCircle size={14} className="mr-1.5 text-destructive" />;
       case "sent":
-        return <Send size={14} className="mr-1.5 text-blue-600" />;
+        return <Send size={14} className="mr-1.5 text-info" />;
       default:
         return null;
     }
@@ -374,20 +374,20 @@ const Invoices = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "draft":
-        return "bg-yellow-100 text-yellow-800";
+        return "bg-warning/10 text-warning-foreground dark:text-warning";
       case "sent":
-        return "bg-blue-100 text-blue-800";
+        return "bg-info/10 text-info";
       case "paid":
-        return "bg-green-100 text-green-800";
+        return "bg-success/10 text-success";
       case "partially_paid":
-        return "bg-orange-100 text-orange-800";
+        return "bg-warning/10 text-warning-foreground dark:text-warning";
       case "overdue":
-        return "bg-red-100 text-red-800";
+        return "bg-destructive/10 text-destructive";
       case "cancelled":
       case "refunded":
-        return "bg-gray-100 text-gray-800";
+        return "bg-muted text-foreground";
       default:
-        return "bg-gray-100 text-gray-800";
+        return "bg-muted text-foreground";
     }
   };
 
@@ -674,7 +674,7 @@ const Invoices = () => {
                   {canViewFinanceTotals(user?.email) && (<>
                   <Card>
                     <CardHeader className="pb-2">
-                      <CardTitle className="text-sm font-medium text-gray-600">Total Outstanding</CardTitle>
+                      <CardTitle className="text-sm font-medium text-muted-foreground">Total Outstanding</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="text-2xl font-bold">€{totalOutstanding.toFixed(2)}</div>
@@ -684,7 +684,7 @@ const Invoices = () => {
                   <Card>
                     <CardHeader className="pb-2">
                       <div className="flex items-center justify-between gap-2">
-                        <CardTitle className="text-sm font-medium text-gray-600">Paid</CardTitle>
+                        <CardTitle className="text-sm font-medium text-muted-foreground">Paid</CardTitle>
                         <Select value={selectedPaidMonth} onValueChange={handlePaidMonthChange}>
                           <SelectTrigger className="h-7 w-[150px] text-xs">
                             <SelectValue />
@@ -698,14 +698,14 @@ const Invoices = () => {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <div className="text-2xl font-bold text-green-600">€{totalPaidThisMonth.toFixed(2)}</div>
+                      <div className="text-2xl font-bold text-success">€{totalPaidThisMonth.toFixed(2)}</div>
                     </CardContent>
                   </Card>
                   </>)}
                   
                   <Card>
                     <CardHeader className="pb-2">
-                      <CardTitle className="text-sm font-medium text-gray-600">Total Invoices</CardTitle>
+                      <CardTitle className="text-sm font-medium text-muted-foreground">Total Invoices</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="text-2xl font-bold">{invoices.length}</div>
@@ -900,7 +900,7 @@ const Invoices = () => {
                             <TableRow key={invoice.id}>
                               <TableCell>
                                 <div className="flex items-center gap-2">
-                                  <Receipt size={16} className="text-gray-400" />
+                                  <Receipt size={16} className="text-muted-foreground" />
                                   <a 
                                     href={`/invoices/${invoice.id}`}
                                     className="text-primary hover:underline"
@@ -916,9 +916,9 @@ const Invoices = () => {
                               <TableCell>
                                 <div>
                                   <div className="font-medium">{invoice.bill_to_name || invoice.client?.name}</div>
-                                  <div className="text-sm text-gray-500">{invoice.bill_to_email || invoice.client?.email}</div>
+                                  <div className="text-sm text-muted-foreground">{invoice.bill_to_email || invoice.client?.email}</div>
                                   {(invoice as any).order?.created_at && (
-                                    <div className="text-xs text-gray-500">
+                                    <div className="text-xs text-muted-foreground">
                                       Order {new Date((invoice as any).order.created_at).toLocaleDateString()}
                                       {(invoice as any).order?.assigned_to_name ? ` • ${(invoice as any).order.assigned_to_name}` : ''}
                                     </div>
@@ -927,7 +927,7 @@ const Invoices = () => {
                               </TableCell>
                               <TableCell>
                                 <div>{new Date(invoice.issue_date).toLocaleDateString()}</div>
-                                <div className="text-xs text-gray-500">
+                                <div className="text-xs text-muted-foreground">
                                   Created {new Date(invoice.created_at).toLocaleDateString()} {new Date(invoice.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                 </div>
                               </TableCell>
@@ -1039,7 +1039,7 @@ const Invoices = () => {
                                               <Button
                                                 variant="ghost"
                                                 size="icon"
-                                                className="text-green-600 hover:text-green-700 hover:bg-green-50"
+                                                className="text-success hover:text-success hover:bg-success/5"
                                                 title="Confirm Payment Received"
                                               >
                                                 <CheckCircle2 size={16} />
@@ -1059,7 +1059,7 @@ const Invoices = () => {
                                         <AlertDialogFooter>
                                           <AlertDialogCancel>Cancel</AlertDialogCancel>
                                           <AlertDialogAction
-                                            className="bg-green-600 hover:bg-green-700"
+                                            className="bg-success hover:bg-success"
                                             onClick={async () => {
                                               await handleUpdateStatus(invoice.id, 'paid');
                                               supabase.functions.invoke('send-payment-confirmation', {

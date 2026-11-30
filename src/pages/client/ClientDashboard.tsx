@@ -83,10 +83,10 @@ const ClientDashboard = () => {
   }
 
   const statCards = [
-    { title: t('dashboard.totalOrders'), value: stats?.total || 0, icon: Package, color: "text-blue-500", bgColor: "bg-blue-500/10" },
-    { title: t('dashboard.inProgress'), value: stats?.inProgress || 0, icon: Clock, color: "text-yellow-500", bgColor: "bg-yellow-500/10" },
-    { title: t('dashboard.invoiceSent'), value: stats?.invoiceSent || 0, icon: FileText, color: "text-orange-500", bgColor: "bg-orange-500/10" },
-    { title: t('dashboard.completed'), value: stats?.resolved || 0, icon: CheckCircle, color: "text-green-500", bgColor: "bg-green-500/10" },
+    { title: t('dashboard.totalOrders'), value: stats?.total || 0, icon: Package, color: "text-info", bgColor: "bg-info/10" },
+    { title: t('dashboard.inProgress'), value: stats?.inProgress || 0, icon: Clock, color: "text-warning", bgColor: "bg-warning/10" },
+    { title: t('dashboard.invoiceSent'), value: stats?.invoiceSent || 0, icon: FileText, color: "text-warning", bgColor: "bg-warning/10" },
+    { title: t('dashboard.completed'), value: stats?.resolved || 0, icon: CheckCircle, color: "text-success", bgColor: "bg-success/10" },
   ];
 
   return (

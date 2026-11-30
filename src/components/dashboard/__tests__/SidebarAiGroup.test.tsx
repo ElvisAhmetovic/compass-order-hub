@@ -9,7 +9,7 @@ vi.mock("@/context/AuthContext", () => ({
   useAuth: () => ({ user: { id: "u1", email: "tester@example.com", role: mockRole } }),
 }));
 vi.mock("@/hooks/useSidebarConfig", () => ({
-  useSidebarConfig: () => ({ isHidden: (l: string) => mockHidden.includes(l) }),
+  useSidebarConfig: () => ({ isHidden: (l: string) => mockHidden.includes(l), ready: true }),
 }));
 vi.mock("@/services/workHoursV2Service", () => ({
   isSuperAdminEmail: () => false,
@@ -94,5 +94,17 @@ describe("Sidebar AI group", () => {
     const more = screen.getByTestId("sidebar-more");
     fireEvent.click(within(more).getByRole("button", { name: /More/ }));
     expect(within(more).getByTestId("sidebar-ai-group")).toBeInTheDocument();
+  });
+});
+
+describe("Sidebar collapse", () => {
+  it("Given the collapse button is clicked, Then the sidebar shrinks to icons and remembers it", () => {
+    localStorage.removeItem("sidebar_collapsed");
+    renderAt("/dashboard");
+    const aside = screen.getByTestId("crm-sidebar");
+    expect(aside.getAttribute("data-collapsed")).toBe("false");
+    fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }));
+    expect(aside.getAttribute("data-collapsed")).toBe("true");
+    expect(localStorage.getItem("sidebar_collapsed")).toBe("1");
   });
 });

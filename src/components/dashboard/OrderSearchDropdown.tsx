@@ -184,7 +184,7 @@ const OrderSearchDropdown = ({ onOrderSelect, className }: OrderSearchDropdownPr
                             {item.company_name}
                           </h4>
                           {item._source === "offer" ? (
-                            <Badge variant="outline" className="text-xs bg-amber-50 text-amber-700 border-amber-200">
+                            <Badge variant="outline" className="text-xs bg-warning/5 text-warning-foreground dark:text-warning border-warning/30">
                               From Offer
                             </Badge>
                           ) : (
@@ -196,7 +196,7 @@ const OrderSearchDropdown = ({ onOrderSelect, className }: OrderSearchDropdownPr
                                 {item.priority || "medium"}
                               </Badge>
                               {item.is_yearly_package && (
-                                <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                                <Badge variant="outline" className="text-xs bg-info/5 text-info border-info/30">
                                   Yearly Package
                                 </Badge>
                               )}

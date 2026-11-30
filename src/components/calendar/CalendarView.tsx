@@ -110,10 +110,10 @@ const CalendarView = ({ orderId }: CalendarViewProps) => {
 
   const getEventTypeColor = (type: CalendarEvent['type']) => {
     switch (type) {
-      case 'appointment': return 'bg-blue-100 text-blue-800';
-      case 'deadline': return 'bg-red-100 text-red-800';
-      case 'meeting': return 'bg-green-100 text-green-800';
-      case 'reminder': return 'bg-yellow-100 text-yellow-800';
+      case 'appointment': return 'bg-info/10 text-info';
+      case 'deadline': return 'bg-destructive/10 text-destructive';
+      case 'meeting': return 'bg-success/10 text-success';
+      case 'reminder': return 'bg-warning/10 text-warning-foreground dark:text-warning';
     }
   };
 

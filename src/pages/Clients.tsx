@@ -189,7 +189,7 @@ const Clients = () => {
                         <TableRow key={client.id}>
                           <TableCell>
                             <div className="flex items-center gap-2">
-                              <Users size={16} className="text-gray-400" />
+                              <Users size={16} className="text-muted-foreground" />
                               <Link to={`/clients/${client.id}`} className="font-medium hover:underline text-primary">{client.name}</Link>
                               {client.auto_reminders_enabled === false && (
                                 <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">

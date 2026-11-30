@@ -290,7 +290,7 @@ const CreateClientPortalModal = ({ open, onOpenChange, entity, onSuccess }: Crea
           )}
 
           {existingUserId && !checking && (
-            <Alert className={alreadyLinked ? "border-green-500 bg-green-500/10" : "border-blue-500 bg-blue-500/10"}>
+            <Alert className={alreadyLinked ? "border-success bg-success/10" : "border-info bg-info/10"}>
               <UserCheck className="h-4 w-4" />
               <AlertDescription>
                 {alreadyLinked
@@ -329,7 +329,7 @@ const CreateClientPortalModal = ({ open, onOpenChange, entity, onSuccess }: Crea
               <div className="flex gap-2">
                 <Input id="portal-password" value={password} readOnly className="font-mono text-sm" />
                 <Button variant="outline" size="icon" onClick={handleCopyPassword}>
-                  {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
+                  {copied ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
                 </Button>
                 <Button variant="outline" size="icon" onClick={() => setPassword(generateSecurePassword())}>
                   <RefreshCw className="h-4 w-4" />

@@ -53,9 +53,9 @@ const ImportDialog = ({
               accept=".csv" 
               onChange={handleFileChange}
             />
-            <div className="text-sm text-gray-500 mt-2 space-y-1">
+            <div className="text-sm text-muted-foreground mt-2 space-y-1">
               <p>CSV format example:</p>
-              <pre className="bg-gray-100 p-2 rounded text-xs">
+              <pre className="bg-muted p-2 rounded text-xs">
                 Name,Category,Description,Stock,Unit,Price,Buying Price{'\n'}
                 Product A,Article,Description here,10,Stk,EUR25.00,EUR15.00
               </pre>

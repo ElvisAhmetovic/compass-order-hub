@@ -9,7 +9,7 @@ const TicketSubmitted = () => {
 
   const config = {
     success: {
-      icon: <CheckCircle2 className="h-16 w-16 text-green-500" />,
+      icon: <CheckCircle2 className="h-16 w-16 text-success" />,
       title: "Ticket Submitted Successfully",
       message: company
         ? `Your support request for ${decodeURIComponent(company)} has been received.`

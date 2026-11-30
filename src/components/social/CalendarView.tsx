@@ -43,8 +43,8 @@ interface Props {
 
 const priorityDot: Record<string, string> = {
   low: "bg-muted-foreground",
-  medium: "bg-blue-500",
-  high: "bg-red-500",
+  medium: "bg-info",
+  high: "bg-destructive",
 };
 
 const fmt = (d: Date) => format(d, "yyyy-MM-dd");

@@ -181,9 +181,9 @@ const ClientSupport = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "open":
-        return <Badge className="bg-blue-500 hover:bg-blue-600">{t('support.statusOpen')}</Badge>;
+        return <Badge className="bg-info hover:bg-info">{t('support.statusOpen')}</Badge>;
       case "in_progress":
-        return <Badge className="bg-amber-500 hover:bg-amber-600">{t('support.statusInProgress')}</Badge>;
+        return <Badge className="bg-warning hover:bg-warning">{t('support.statusInProgress')}</Badge>;
       case "closed":
         return <Badge variant="secondary">{t('support.statusClosed')}</Badge>;
       default:
@@ -332,12 +332,12 @@ const ClientSupport = () => {
                     </div>
                     {inquiry.unread_count > 0 && (
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs text-red-500 font-medium">
+                        <span className="text-xs text-destructive font-medium">
                           {inquiry.unread_count} {t('support.new')}
                         </span>
                         <span className="relative flex h-2.5 w-2.5">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-                          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-destructive opacity-75" />
+                          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-destructive" />
                         </span>
                       </div>
                     )}

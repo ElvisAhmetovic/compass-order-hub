@@ -46,15 +46,15 @@ export const ActivityFeed = () => {
   const getActivityIcon = (type: string) => {
     switch (type) {
       case 'achievement_unlocked':
-        return <Trophy className="h-4 w-4 text-yellow-500" />;
+        return <Trophy className="h-4 w-4 text-warning" />;
       case 'streak_milestone':
-        return <Flame className="h-4 w-4 text-orange-500" />;
+        return <Flame className="h-4 w-4 text-warning" />;
       case 'rank_change':
-        return <TrendingUp className="h-4 w-4 text-blue-500" />;
+        return <TrendingUp className="h-4 w-4 text-info" />;
       case 'milestone_reached':
         return <Target className="h-4 w-4 text-purple-500" />;
       case 'order_created':
-        return <Plus className="h-4 w-4 text-green-500" />;
+        return <Plus className="h-4 w-4 text-success" />;
       default:
         return <Trophy className="h-4 w-4" />;
     }
@@ -63,15 +63,15 @@ export const ActivityFeed = () => {
   const getActivityColor = (type: string) => {
     switch (type) {
       case 'achievement_unlocked':
-        return 'bg-yellow-500/10 border-yellow-500/30';
+        return 'bg-warning/10 border-warning/30';
       case 'streak_milestone':
-        return 'bg-orange-500/10 border-orange-500/30';
+        return 'bg-warning/10 border-warning/30';
       case 'rank_change':
-        return 'bg-blue-500/10 border-blue-500/30';
+        return 'bg-info/10 border-info/30';
       case 'milestone_reached':
         return 'bg-purple-500/10 border-purple-500/30';
       case 'order_created':
-        return 'bg-green-500/10 border-green-500/30';
+        return 'bg-success/10 border-success/30';
       default:
         return 'bg-muted';
     }

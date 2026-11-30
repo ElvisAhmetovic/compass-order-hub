@@ -16,7 +16,7 @@ const Layout = ({ children, userRole = "admin" }: LayoutProps) => {
       <GlobalNotifications />
       <WorkBreakBanner />
       <Header userRole={userRole} />
-      <main className="px-4 py-8 max-w-full">
+      <main className="px-4 md:px-6 py-6 max-w-full">
         {children}
       </main>
       <Toaster />

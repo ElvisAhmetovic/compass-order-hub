@@ -20,9 +20,9 @@ export const AchievementBadge = ({
   };
 
   const tierColors: Record<AchievementTier, string> = {
-    bronze: 'bg-amber-600/20 border-amber-600/50 text-amber-600',
-    silver: 'bg-gray-400/20 border-gray-400/50 text-gray-400',
-    gold: 'bg-yellow-500/20 border-yellow-500/50 text-yellow-500',
+    bronze: 'bg-warning/20 border-warning/50 text-warning',
+    silver: 'bg-gray-400/20 border-gray-400/50 text-muted-foreground',
+    gold: 'bg-warning/20 border-warning/50 text-warning',
     platinum: 'bg-purple-500/20 border-purple-500/50 text-purple-500',
   };
 

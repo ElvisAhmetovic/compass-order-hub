@@ -11,10 +11,10 @@ interface EditModeHeaderProps {
 
 const EditModeHeader = ({ isSaving, hasErrors, onSave, onCancel }: EditModeHeaderProps) => {
   return (
-    <div className="flex items-center gap-2 mb-4 p-3 bg-blue-50 rounded-lg">
+    <div className="flex items-center gap-2 mb-4 p-3 bg-info/5 rounded-lg">
       <div className="flex-1">
-        <p className="text-sm font-medium text-blue-800">Editing Mode</p>
-        <p className="text-sm text-blue-600">
+        <p className="text-sm font-medium text-info">Editing Mode</p>
+        <p className="text-sm text-info">
           {hasErrors 
             ? "Please fix the company name before saving" 
             : "Make your changes and click Save to update the order"

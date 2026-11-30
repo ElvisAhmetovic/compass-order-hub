@@ -33,6 +33,17 @@ html {
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 210 40% 98%;
+    --status-created: 217 91% 60%;
+    --status-inprogress: 258 90% 66%;
+    --status-complaint: 0 84% 60%;
+    --status-invoicesent: 38 92% 50%;
+    --status-invoicepaid: 160 84% 39%;
+    --status-resolved: 161 94% 30%;
+    --status-cancelled: 220 9% 46%;
+    --status-deleted: 215 28% 17%;
+    --status-review: 199 89% 48%;
+    --info: 217 91% 55%;
+    --info-foreground: 0 0% 100%;
     --success: 142 64% 34%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 50%;
@@ -125,6 +136,17 @@ html {
     --muted-foreground: 220 12% 44%;
     --accent: 224 80% 95%;
     --accent-foreground: 224 76% 38%;
+    --status-created: 224 76% 52%;
+    --status-inprogress: 199 80% 42%;
+    --status-complaint: 0 74% 52%;
+    --status-invoicesent: 34 90% 46%;
+    --status-invoicepaid: 152 60% 36%;
+    --status-resolved: 158 58% 30%;
+    --status-cancelled: 220 10% 56%;
+    --status-deleted: 222 18% 32%;
+    --status-review: 262 52% 56%;
+    --info: 224 76% 48%;
+    --info-foreground: 0 0% 100%;
     --success: 152 60% 36%;
     --warning: 36 92% 50%;
     --destructive: 0 74% 52%;
@@ -177,6 +199,34 @@ html {
     letter-spacing: -0.015em;
   }
   html.workspace [class~="rounded-lg"].border.bg-card { box-shadow: var(--shadow-sm); }
+
+  /* Shared controls — workspace only, the public site keeps the stock look */
+  html.workspace h3 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.01em; }
+  html.workspace td, html.workspace .tabular-nums-ws { font-variant-numeric: tabular-nums; }
+  html.workspace .ui-btn { border-radius: 0.625rem; font-weight: 600; transition: background-color .15s, box-shadow .15s, transform .1s, color .15s; }
+  html.workspace .ui-btn:active:not(:disabled) { transform: translateY(1px); }
+  html.workspace .ui-btn[data-variant="default"] { box-shadow: 0 1px 2px hsl(var(--primary) / 0.25), inset 0 1px 0 hsl(0 0% 100% / 0.12); }
+  html.workspace .ui-btn[data-variant="default"]:hover:not(:disabled) { box-shadow: 0 4px 12px -2px hsl(var(--primary) / 0.35); }
+  html.workspace .ui-btn[data-variant="destructive"] { box-shadow: 0 1px 2px hsl(var(--destructive) / 0.25); }
+  html.workspace .ui-btn[data-variant="outline"] { background-color: hsl(var(--card)); box-shadow: var(--shadow-sm); }
+  html.workspace .ui-btn[data-variant="outline"]:hover:not(:disabled) { border-color: hsl(var(--primary) / 0.35); }
+  html.workspace .ui-btn:focus-visible { box-shadow: 0 0 0 3px hsl(var(--ring) / 0.35); }
+  html.workspace .ui-badge { font-weight: 600; letter-spacing: 0.01em; }
+  html.workspace .ui-input { border-radius: 0.625rem; background-color: hsl(var(--card)); transition: border-color .15s, box-shadow .15s; }
+  html.workspace .ui-input:hover:not(:disabled) { border-color: hsl(var(--primary) / 0.35); }
+  html.workspace .ui-input:focus, html.workspace .ui-input:focus-visible { border-color: hsl(var(--ring)); box-shadow: 0 0 0 3px hsl(var(--ring) / 0.18); --tw-ring-shadow: 0 0 #0000; --tw-ring-offset-shadow: 0 0 #0000; }
+  html.workspace .ui-card { border-radius: 1rem; border-color: hsl(var(--border) / 0.8); box-shadow: var(--shadow-sm); }
+  html.workspace .ui-tabs { border-radius: 0.75rem; background-color: hsl(var(--muted)); }
+  html.workspace .ui-tab { border-radius: 0.5rem; }
+  html.workspace .ui-tab[data-state="active"] { box-shadow: var(--shadow-sm); color: hsl(var(--primary)); background-color: hsl(var(--card)); }
+  html.workspace .ui-th { height: 2.75rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; background-color: hsl(var(--muted) / 0.6); }
+  html.workspace .ui-tr:hover { background-color: hsl(var(--accent) / 0.55); }
+  html.workspace .ui-dialog { border-radius: 1.25rem; box-shadow: var(--shadow-lg); }
+
+  /* Collapsible CRM sidebar */
+  .sidebar-collapsed .sb-label, .sidebar-collapsed .sb-hide { display: none !important; }
+  .sidebar-collapsed .sb-item { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
+  .sidebar-collapsed .sb-item svg { margin-right: 0 !important; }
 }
 
 @layer base {

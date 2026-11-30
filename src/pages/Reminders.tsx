@@ -257,9 +257,9 @@ const Reminders = () => {
   const statusBadge = (status: string) => {
     switch (status) {
       case 'scheduled':
-        return <Badge variant="outline" className="text-amber-600 border-amber-300 bg-amber-50"><Clock className="w-3 h-3 mr-1" />Scheduled</Badge>;
+        return <Badge variant="outline" className="text-warning border-warning/30 bg-warning/5"><Clock className="w-3 h-3 mr-1" />Scheduled</Badge>;
       case 'sent':
-        return <Badge variant="outline" className="text-green-600 border-green-300 bg-green-50"><CheckCircle className="w-3 h-3 mr-1" />Sent</Badge>;
+        return <Badge variant="outline" className="text-success border-success/30 bg-success/5"><CheckCircle className="w-3 h-3 mr-1" />Sent</Badge>;
       case 'failed':
         return <Badge variant="destructive"><XCircle className="w-3 h-3 mr-1" />Failed</Badge>;
       default:
@@ -413,12 +413,12 @@ const Reminders = () => {
           {scheduledReminders.length > 0 && (
             <div className="space-y-3">
               <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-                <Clock className="w-5 h-5 text-amber-500" />
+                <Clock className="w-5 h-5 text-warning" />
                 Scheduled ({scheduledReminders.length})
               </h2>
               <div className="grid gap-3">
                 {scheduledReminders.map(r => (
-                  <Card key={r.id} className="border-amber-200">
+                  <Card key={r.id} className="border-warning/30">
                     <CardContent className="p-4">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1 min-w-0 space-y-1">
@@ -453,7 +453,7 @@ const Reminders = () => {
           {pastReminders.length > 0 && (
             <div className="space-y-3">
               <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-                <CheckCircle className="w-5 h-5 text-green-500" />
+                <CheckCircle className="w-5 h-5 text-success" />
                 Past Reminders ({pastReminders.length})
               </h2>
               <div className="grid gap-3">

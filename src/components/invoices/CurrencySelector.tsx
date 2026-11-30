@@ -40,7 +40,7 @@ const CurrencySelector = ({ value, onValueChange, disabled }: CurrencySelectorPr
             <div className="flex items-center gap-2">
               <span className="font-medium">{currency.symbol}</span>
               <span>{currency.code}</span>
-              <span className="text-gray-500">- {currency.name}</span>
+              <span className="text-muted-foreground">- {currency.name}</span>
             </div>
           </SelectItem>
         ))}

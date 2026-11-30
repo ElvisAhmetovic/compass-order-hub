@@ -1,3 +1,5 @@
+import { TodayStrip } from '@/components/dashboard/TodayStrip';
+import { isTeamRole } from '@/components/auth/teamAccess';
 import { useState, useEffect } from "react";
 import Layout from "@/components/layout/Layout";
 import OrderTable from "@/components/dashboard/OrderTable";
@@ -288,7 +290,7 @@ const Dashboard = () => {
                   {dueCount > 0 && (
                     <Badge 
                       variant="destructive" 
-                      className="absolute -top-2 -right-2 h-5 min-w-5 px-1.5 text-xs animate-pulse bg-amber-500 hover:bg-amber-500"
+                      className="absolute -top-2 -right-2 h-5 min-w-5 px-1.5 text-xs animate-pulse bg-warning hover:bg-warning"
                     >
                       {dueCount > 9 ? '9+' : dueCount}
                     </Badge>
@@ -296,17 +298,21 @@ const Dashboard = () => {
                 </Button>
               )}
             </div>
+
+            {isDashboardHome && isTeamRole(userRole) && (
+              <TodayStrip onCreateOrder={isAdmin ? () => setCreateModalOpen(true) : undefined} />
+            )}
             
             
             {/* Migration button for admins if localStorage data exists */}
             {isAdmin && showMigrationButton && (
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <div className="bg-info/5 border border-info/30 rounded-lg p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-sm font-medium text-blue-800">
+                    <h3 className="text-sm font-medium text-info">
                       LocalStorage Data Detected
                     </h3>
-                    <p className="text-sm text-blue-600 mt-1">
+                    <p className="text-sm text-info mt-1">
                       Migrate your existing orders and companies to Supabase for better performance and reliability.
                     </p>
                   </div>

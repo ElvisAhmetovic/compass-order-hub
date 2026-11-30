@@ -108,7 +108,7 @@ export const TeamChallenge = () => {
             {completedChallenges.map((progress) => (
               <div
                 key={progress.challenge.id}
-                className="p-4 rounded-lg border bg-green-500/5 border-green-500/20"
+                className="p-4 rounded-lg border bg-success/5 border-success/20"
               >
                 <ChallengeProgress progress={progress} />
               </div>

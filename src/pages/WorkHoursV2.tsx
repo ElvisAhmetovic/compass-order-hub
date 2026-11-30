@@ -19,7 +19,7 @@ const StatusBadge = ({ row }: { row: WorkHourV2 }) => {
   if (row.status === 'admin_override') return <Badge className="bg-purple-600">Admin Override</Badge>;
   if (row.locked && row.status === 'not_submitted') return <Badge variant="destructive">Missed</Badge>;
   if (row.locked) return <Badge variant="secondary"><Lock className="h-3 w-3 mr-1" />Locked</Badge>;
-  if (row.status === 'submitted') return <Badge className="bg-green-600">Submitted</Badge>;
+  if (row.status === 'submitted') return <Badge className="bg-success">Submitted</Badge>;
   return <Badge variant="outline">{row.status}</Badge>;
 };
 

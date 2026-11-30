@@ -200,7 +200,7 @@ const Inventory = () => {
           <Layout userRole={"user"}>
             <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
               <div className="text-center">
-                <h1 className="text-2xl font-bold text-red-600">Access Denied</h1>
+                <h1 className="text-2xl font-bold text-destructive">Access Denied</h1>
                 <p className="mt-2">You don't have permission to access this page.</p>
               </div>
             </div>
@@ -244,7 +244,7 @@ const Inventory = () => {
             <div className="flex justify-end">
               <button
                 onClick={handleImportProductData}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium"
+                className="bg-info hover:bg-info text-white px-4 py-2 rounded-md text-sm font-medium"
               >
                 Import AB Media Team Products
               </button>

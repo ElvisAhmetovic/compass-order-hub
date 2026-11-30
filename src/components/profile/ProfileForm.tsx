@@ -186,7 +186,7 @@ export function ProfileForm() {
             
             <div>
               <FormLabel>Email (read-only)</FormLabel>
-              <Input value={user.email} disabled className="bg-gray-100" />
+              <Input value={user.email} disabled className="bg-muted" />
             </div>
             
             <Button type="submit" disabled={isProfileLoading}>

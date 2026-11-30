@@ -28,10 +28,10 @@ export const StreakIndicator = ({
 
   const getStreakColor = (streak: number) => {
     if (streak >= 30) return 'text-purple-500';
-    if (streak >= 14) return 'text-orange-500';
-    if (streak >= 7) return 'text-red-500';
-    if (streak >= 3) return 'text-yellow-500';
-    return 'text-orange-400';
+    if (streak >= 14) return 'text-warning';
+    if (streak >= 7) return 'text-destructive';
+    if (streak >= 3) return 'text-warning';
+    return 'text-warning';
   };
 
   const getStreakAnimation = (streak: number) => {
@@ -75,7 +75,7 @@ export const StreakIndicator = ({
               </p>
             )}
             {currentStreak === longestStreak && longestStreak > 3 && (
-              <p className="text-xs text-green-500 font-semibold">
+              <p className="text-xs text-success font-semibold">
                 🎯 New personal record!
               </p>
             )}

@@ -212,12 +212,12 @@ const CreateTechSupportModal = ({ isOpen, onClose, onSuccess }: CreateTechSuppor
             </div>
           </div>
 
-          <div className="bg-blue-50 p-4 rounded-lg">
-            <h4 className="font-medium text-blue-900 mb-2">Email Notifications</h4>
-            <p className="text-sm text-blue-700 mb-2">
+          <div className="bg-info/5 p-4 rounded-lg">
+            <h4 className="font-medium text-info mb-2">Email Notifications</h4>
+            <p className="text-sm text-info mb-2">
               This tech support ticket will automatically send notifications to:
             </p>
-            <div className="text-sm text-blue-600 space-y-1">
+            <div className="text-sm text-info space-y-1">
               {NOTIFICATION_EMAIL_LIST.map((email, index) => (
                 <div key={index}>• {email}</div>
               ))}

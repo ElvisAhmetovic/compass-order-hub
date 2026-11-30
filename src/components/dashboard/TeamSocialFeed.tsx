@@ -130,10 +130,10 @@ const TeamSocialFeed = () => {
 
   const getTypeColor = (type: SocialPost['type']) => {
     switch (type) {
-      case 'announcement': return 'bg-blue-100 text-blue-800';
-      case 'achievement': return 'bg-green-100 text-green-800';
+      case 'announcement': return 'bg-info/10 text-info';
+      case 'achievement': return 'bg-success/10 text-success';
       case 'celebration': return 'bg-purple-100 text-purple-800';
-      default: return 'bg-gray-100 text-gray-800';
+      default: return 'bg-muted text-foreground';
     }
   };
 
@@ -148,9 +148,9 @@ const TeamSocialFeed = () => {
 
   const getRoleBadgeColor = (role: string) => {
     switch (role) {
-      case 'admin': return 'bg-red-100 text-red-800';
-      case 'agent': return 'bg-blue-100 text-blue-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'admin': return 'bg-destructive/10 text-destructive';
+      case 'agent': return 'bg-info/10 text-info';
+      default: return 'bg-muted text-foreground';
     }
   };
 
@@ -232,7 +232,7 @@ const TeamSocialFeed = () => {
                     variant="ghost"
                     size="sm"
                     onClick={() => toggleLike(post.id)}
-                    className={post.likes.includes(user?.id || '') ? 'text-red-500' : ''}
+                    className={post.likes.includes(user?.id || '') ? 'text-destructive' : ''}
                   >
                     <Heart className={`h-4 w-4 mr-1 ${post.likes.includes(user?.id || '') ? 'fill-current' : ''}`} />
                     {post.likes.length}

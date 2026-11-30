@@ -255,22 +255,22 @@ const MonthlyInvoiceStatus: React.FC = () => {
               </Card>
               <Card className="p-4">
                 <div className="text-sm text-muted-foreground">Invoice created</div>
-                <div className="text-2xl font-bold text-emerald-600">{stats.withInvoice}</div>
+                <div className="text-2xl font-bold text-success">{stats.withInvoice}</div>
               </Card>
               <Card className="p-4">
                 <div className="text-sm text-muted-foreground">Email sent</div>
-                <div className="text-2xl font-bold text-emerald-600">{stats.emailSent}</div>
+                <div className="text-2xl font-bold text-success">{stats.emailSent}</div>
               </Card>
               <Card className="p-4">
                 <div className="text-sm text-muted-foreground">Missing</div>
-                <div className={`text-2xl font-bold ${stats.missing > 0 ? "text-destructive" : "text-emerald-600"}`}>
+                <div className={`text-2xl font-bold ${stats.missing > 0 ? "text-destructive" : "text-success"}`}>
                   {stats.missing}
                 </div>
               </Card>
             </div>
 
             {!loading && stats.missing === 0 && stats.total > 0 && (
-              <Card className="p-4 bg-emerald-50 border-emerald-200 text-emerald-900 flex items-center gap-2">
+              <Card className="p-4 bg-success/5 border-success/30 text-success flex items-center gap-2">
                 <Check className="w-5 h-5" />
                 All contracts billed and emails delivered for {selectedMonth}.
               </Card>
@@ -299,9 +299,9 @@ const MonthlyInvoiceStatus: React.FC = () => {
                   )}
                   {!loading && rows.map((r) => {
                     const tint = !r.invoiceId
-                      ? "bg-red-50 hover:bg-red-100"
+                      ? "bg-destructive/5 hover:bg-destructive/10"
                       : !r.emailSent
-                        ? "bg-amber-50 hover:bg-amber-100"
+                        ? "bg-warning/5 hover:bg-warning/10"
                         : "";
                     return (
                       <TableRow key={r.contractId} className={tint}>
@@ -319,14 +319,14 @@ const MonthlyInvoiceStatus: React.FC = () => {
                         </TableCell>
                         <TableCell className="text-center">
                           {r.invoiceId ? (
-                            <Check className="w-4 h-4 text-emerald-600 inline" />
+                            <Check className="w-4 h-4 text-success inline" />
                           ) : (
                             <Minus className="w-4 h-4 text-destructive inline" />
                           )}
                         </TableCell>
                         <TableCell className="text-center">
                           {r.emailSent ? (
-                            <Check className="w-4 h-4 text-emerald-600 inline" />
+                            <Check className="w-4 h-4 text-success inline" />
                           ) : (
                             <Minus className="w-4 h-4 text-destructive inline" />
                           )}

@@ -322,10 +322,10 @@ const WorkHoursTable = ({ userId, month, year }: WorkHoursTableProps) => {
 
             return (
               <TableRow key={iso} className={cn(
-                isAbsent && 'bg-red-50 dark:bg-red-950/30',
-                isVacation && !isAbsent && 'bg-green-50 dark:bg-green-950/30',
-                isLocked && 'bg-emerald-50 dark:bg-emerald-950/30',
-                isMissed && 'bg-red-50/60 dark:bg-red-950/20',
+                isAbsent && 'bg-destructive/5 dark:bg-destructive/30',
+                isVacation && !isAbsent && 'bg-success/5 dark:bg-success/30',
+                isLocked && 'bg-success/5 dark:bg-success/30',
+                isMissed && 'bg-red-50/60 dark:bg-destructive/20',
               )}>
                 <TableCell className="text-muted-foreground text-sm">{idx + 1}</TableCell>
                 <TableCell className="px-1">
@@ -335,7 +335,7 @@ const WorkHoursTable = ({ userId, month, year }: WorkHoursTableProps) => {
                     </span>
                   ) : isLocked ? (
                     <div className="flex items-center gap-1">
-                      <span title={`Locked: ${v2?.locked_reason || ''}`} className="inline-flex items-center text-emerald-700 dark:text-emerald-400">
+                      <span title={`Locked: ${v2?.locked_reason || ''}`} className="inline-flex items-center text-success dark:text-success">
                         <CheckCircle2 className="h-4 w-4" />
                         <Lock className="h-3 w-3 ml-0.5" />
                       </span>
@@ -344,7 +344,7 @@ const WorkHoursTable = ({ userId, month, year }: WorkHoursTableProps) => {
                           type="button"
                           disabled={busy}
                           onClick={() => handleUnlockDay(iso)}
-                          className="rounded-md p-1 text-amber-600 hover:bg-amber-100 dark:text-amber-400 dark:hover:bg-amber-900/30 disabled:opacity-50"
+                          className="rounded-md p-1 text-warning hover:bg-warning/10 dark:text-warning dark:hover:bg-warning/30 disabled:opacity-50"
                           title="Admin unlock"
                         >
                           <Unlock className="h-4 w-4" />
@@ -359,7 +359,7 @@ const WorkHoursTable = ({ userId, month, year }: WorkHoursTableProps) => {
                       className={cn(
                         'rounded-md p-1 transition-colors disabled:opacity-50',
                         isSubmitted
-                          ? 'text-emerald-600 hover:bg-emerald-100 dark:text-emerald-400 dark:hover:bg-emerald-900/30'
+                          ? 'text-success hover:bg-success/10 dark:text-success dark:hover:bg-success/30'
                           : 'text-muted-foreground hover:bg-accent'
                       )}
                       title={iso === today || isSuper ? 'Submit & lock day' : 'Only today can be submitted'}
@@ -377,7 +377,7 @@ const WorkHoursTable = ({ userId, month, year }: WorkHoursTableProps) => {
                       'rounded-md p-1 transition-colors',
                       isAbsent
                         ? 'text-destructive hover:bg-destructive/10'
-                        : 'text-green-600 hover:bg-green-100 dark:text-green-400 dark:hover:bg-green-900/30',
+                        : 'text-success hover:bg-success/10 dark:text-success dark:hover:bg-success/30',
                       fieldsDisabled && 'opacity-50 cursor-not-allowed hover:bg-transparent dark:hover:bg-transparent'
                     )}
                     title={fieldsDisabled ? lockedTitle : (isAbsent ? 'Mark as present' : 'Mark as absent')}
@@ -441,7 +441,7 @@ const WorkHoursTable = ({ userId, month, year }: WorkHoursTableProps) => {
                     key={`note-${iso}-${entry.note ?? ''}`}
                     className={cn(
                       'h-8 text-sm',
-                      !fieldsDisabled && !isLocked && (entry.note || '').trim().length < 3 && 'border-amber-400 focus-visible:ring-amber-400',
+                      !fieldsDisabled && !isLocked && (entry.note || '').trim().length < 3 && 'border-warning focus-visible:ring-amber-400',
                     )}
                     placeholder={isAbsent ? 'Reason for absence (e.g. VACATION, SICK)' : 'e.g. Edited 3 client videos, answered support tickets'}
                     defaultValue={entry.note || ''}

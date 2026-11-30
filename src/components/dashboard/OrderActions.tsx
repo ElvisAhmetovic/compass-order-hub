@@ -45,7 +45,7 @@ const OrderActions = ({ order, onOrderView, onRefresh }: OrderActionsProps) => {
       <Button 
         variant="ghost" 
         size="icon" 
-        className="h-8 w-8 text-amber-500" 
+        className="h-8 w-8 text-warning" 
         onClick={() => {
           toast({
             title: "Access Restricted",
@@ -537,7 +537,7 @@ const OrderActions = ({ order, onOrderView, onRefresh }: OrderActionsProps) => {
             <DropdownMenuSeparator />
             <DropdownMenuItem 
               onClick={handleDeleteOrder}
-              className="text-red-600 focus:bg-red-50 focus:text-red-600"
+              className="text-destructive focus:bg-destructive/5 focus:text-destructive"
             >
               Delete Order
             </DropdownMenuItem>

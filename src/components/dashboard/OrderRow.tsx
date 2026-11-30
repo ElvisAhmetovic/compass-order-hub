@@ -96,7 +96,7 @@ const OrderRow = ({
       "Deleted": "bg-status-deleted text-white",
       "Review": "bg-status-review text-white",
     };
-    return statusClasses[status] || "bg-gray-500 text-white";
+    return statusClasses[status] || "bg-status-cancelled text-white";
   };
 
   const getPriorityColor = (priority: string) => {
@@ -546,7 +546,7 @@ const OrderRow = ({
               <TooltipTrigger asChild>
                 <span className="flex-shrink-0 mt-0.5">
                   {order.client_id ? (
-                    <UserCheck className="h-4 w-4 text-green-500" />
+                    <UserCheck className="h-4 w-4 text-success" />
                   ) : (
                     <UserX className="h-4 w-4 text-muted-foreground/50" />
                   )}
@@ -662,7 +662,7 @@ const OrderRow = ({
               e.stopPropagation();
               setShowReminderModal(true);
             }}
-            className={`h-8 px-2 w-full ${activeReminder ? "bg-amber-500 hover:bg-amber-600 text-white" : ""}`}
+            className={`h-8 px-2 w-full ${activeReminder ? "bg-warning hover:bg-warning text-white" : ""}`}
           >
             <Bell className="h-4 w-4 mr-1" />
             {activeReminder ? "Reminder Set" : "Reminder"}
@@ -676,7 +676,7 @@ const OrderRow = ({
               e.stopPropagation();
               setShowClientReminderModal(true);
             }}
-            className={`h-8 px-2 w-full ${!order.contact_email ? "border-amber-500 text-amber-600" : "border-blue-500 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950"}`}
+            className={`h-8 px-2 w-full ${!order.contact_email ? "border-warning text-warning" : "border-info text-info hover:bg-info/5 dark:hover:bg-info/20"}`}
             title={!order.contact_email ? "No client email on this order" : "Send reminder to client"}
           >
             {!order.contact_email ? (
@@ -711,7 +711,7 @@ const OrderRow = ({
               setShowPortalModal(true);
             }}
             title={portalStatus === "none" ? "Create portal access" : "Resend login details"}
-            className={`h-8 px-2 w-full ${portalStatus === "active" ? "border-green-500 text-green-600 hover:bg-green-50 dark:hover:bg-green-950" : portalStatus === "invited" ? "border-amber-500 text-amber-600" : ""}`}
+            className={`h-8 px-2 w-full ${portalStatus === "active" ? "border-success text-success hover:bg-success/5 dark:hover:bg-success/20" : portalStatus === "invited" ? "border-warning text-warning" : ""}`}
           >
             <KeyRound className="h-4 w-4 mr-1" />
             {PORTAL_LABEL[portalStatus]}

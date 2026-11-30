@@ -100,11 +100,11 @@ const MonthlyPackages: React.FC = () => {
               </div>
               <div className="bg-card border rounded-lg p-4">
                 <p className="text-sm text-muted-foreground">Paid Installments</p>
-                <p className="text-2xl font-bold text-green-600">{totalPaid}</p>
+                <p className="text-2xl font-bold text-success">{totalPaid}</p>
               </div>
               <div className="bg-card border rounded-lg p-4">
                 <p className="text-sm text-muted-foreground">Open Installments</p>
-                <p className="text-2xl font-bold text-red-600">{totalUnpaid}</p>
+                <p className="text-2xl font-bold text-destructive">{totalUnpaid}</p>
               </div>
               {canViewFinanceTotals(user?.email) && (
               <div className="bg-card border rounded-lg p-4">

@@ -252,7 +252,7 @@ const RegisterForm = () => {
             Already have an account?{" "}
             <a
               href="/login"
-              className="text-blue-600 hover:text-blue-800 hover:underline"
+              className="text-info hover:text-info hover:underline"
               onClick={(e) => {
                 e.preventDefault();
                 navigate("/login");

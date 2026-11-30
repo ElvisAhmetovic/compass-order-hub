@@ -942,7 +942,7 @@ const ProposalDetail = () => {
                     <div className="space-y-4">
                       <div>
                         <Label>Logo Preview</Label>
-                        <div className="mt-2 p-4 border rounded-lg bg-gray-50">
+                        <div className="mt-2 p-4 border rounded-lg bg-muted/50">
                           <img
                             src={proposalData.logo}
                             alt="Company Logo"

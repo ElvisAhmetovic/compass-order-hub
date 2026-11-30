@@ -51,7 +51,7 @@ const EditItemDialog = ({
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="item-name">
-                  Product name <span className="text-blue-500">*</span>
+                  Product name <span className="text-info">*</span>
                 </Label>
                 <Input 
                   id="item-name" 
@@ -196,7 +196,7 @@ const EditItemDialog = ({
                   <div className="space-y-2">
                     <Label htmlFor="internal-note">
                       Internal note
-                      <span className="ml-1 inline-flex items-center justify-center rounded-full border border-gray-200 w-5 h-5 text-xs">?</span>
+                      <span className="ml-1 inline-flex items-center justify-center rounded-full border border-border w-5 h-5 text-xs">?</span>
                     </Label>
                     <Textarea 
                       id="internal-note" 

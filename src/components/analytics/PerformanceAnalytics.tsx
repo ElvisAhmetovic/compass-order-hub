@@ -201,8 +201,8 @@ const PerformanceAnalytics = () => {
             <Card key={i}>
               <CardContent className="p-6">
                 <div className="animate-pulse">
-                  <div className="h-6 bg-gray-200 rounded mb-2"></div>
-                  <div className="h-[300px] bg-gray-200 rounded"></div>
+                  <div className="h-6 bg-muted rounded mb-2"></div>
+                  <div className="h-[300px] bg-muted rounded"></div>
                 </div>
               </CardContent>
             </Card>
@@ -211,10 +211,10 @@ const PerformanceAnalytics = () => {
         <Card>
           <CardContent className="p-6">
             <div className="animate-pulse">
-              <div className="h-6 bg-gray-200 rounded mb-4"></div>
+              <div className="h-6 bg-muted rounded mb-4"></div>
               <div className="space-y-2">
                 {[...Array(5)].map((_, i) => (
-                  <div key={i} className="h-4 bg-gray-200 rounded"></div>
+                  <div key={i} className="h-4 bg-muted rounded"></div>
                 ))}
               </div>
             </div>

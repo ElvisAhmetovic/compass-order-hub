@@ -142,7 +142,7 @@ export function AssignOrdersModal({ user, open, onClose }: AssignOrdersModalProp
       "Deleted": "bg-status-deleted text-white",
       "Review": "bg-status-review text-white",
     };
-    return statusClasses[status as keyof typeof statusClasses] || "bg-gray-500 text-white";
+    return statusClasses[status as keyof typeof statusClasses] || "bg-status-cancelled text-white";
   };
   
   return (

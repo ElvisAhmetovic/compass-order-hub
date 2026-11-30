@@ -565,9 +565,9 @@ const InternalChat = ({ orderId, channelId }: InternalChatProps) => {
 
   const getRoleBadgeColor = (role: string) => {
     switch (role) {
-      case 'admin': return 'bg-red-100 text-red-800';
-      case 'agent': return 'bg-blue-100 text-blue-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'admin': return 'bg-destructive/10 text-destructive';
+      case 'agent': return 'bg-info/10 text-info';
+      default: return 'bg-muted text-foreground';
     }
   };
 
@@ -642,7 +642,7 @@ const InternalChat = ({ orderId, channelId }: InternalChatProps) => {
                       </Select>
                       <span className="text-sm">messages</span>
                     </div>
-                    <div className="text-xs text-muted-foreground bg-gray-50 p-2 rounded">
+                    <div className="text-xs text-muted-foreground bg-muted/50 p-2 rounded">
                       Current messages in channel: {messages.length}
                     </div>
                   </AlertDialogDescription>
@@ -651,7 +651,7 @@ const InternalChat = ({ orderId, channelId }: InternalChatProps) => {
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
                   <AlertDialogAction 
                     onClick={() => purgeMessages(parseInt(purgeCount))}
-                    className="bg-red-600 hover:bg-red-700"
+                    className="bg-destructive hover:bg-destructive"
                     disabled={isPurging}
                   >
                     {isPurging ? 'Purging...' : `Purge ${purgeCount} Messages`}
@@ -737,13 +737,13 @@ const InternalChat = ({ orderId, channelId }: InternalChatProps) => {
             {activeChannelData.description} 
             {activeChannelData.type === 'private' && ` • ${activeChannelData.participants?.length || 0} participants`}
             {soundEnabled && <span className="ml-2">🔊 Notifications On</span>}
-            <span className="ml-2 text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+            <span className="ml-2 text-xs bg-success/10 text-success px-2 py-1 rounded">
               🔔 Real-time active
             </span>
-            {isSending && <span className="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">
+            {isSending && <span className="ml-2 text-xs bg-info/10 text-info px-2 py-1 rounded">
               📤 Sending...
             </span>}
-            {isPurging && <span className="ml-2 text-xs bg-red-100 text-red-800 px-2 py-1 rounded">
+            {isPurging && <span className="ml-2 text-xs bg-destructive/10 text-destructive px-2 py-1 rounded">
               🗑️ Purging...
             </span>}
           </p>

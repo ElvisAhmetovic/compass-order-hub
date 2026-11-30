@@ -194,19 +194,19 @@ export const DashboardCards = ({ isYearlyPackages = false, statusFilter }: Dashb
   const getColorClass = (status: OrderStatus): string => {
     switch (status) {
       case "In Progress":
-        return "text-blue-500";
+        return "text-info";
       case "Invoice Sent":
         return "text-purple-500";
       case "Invoice Paid":
-        return "text-green-500";
+        return "text-success";
       case "Complaint":
-        return "text-amber-500";
+        return "text-warning";
       case "Resolved":
-        return "text-green-600";
+        return "text-success";
       case "Cancelled":
-        return "text-red-500";
+        return "text-destructive";
       case "Deleted":
-        return "text-gray-500";
+        return "text-muted-foreground";
       case "Review":
         return "text-indigo-500";
       default:
@@ -233,9 +233,9 @@ export const DashboardCards = ({ isYearlyPackages = false, statusFilter }: Dashb
           <Card key={i} className="border shadow-sm">
             <CardContent className="p-6">
               <div className="animate-pulse">
-                <div className="h-6 w-6 bg-gray-200 rounded mb-2"></div>
-                <div className="h-4 bg-gray-200 rounded mb-1"></div>
-                <div className="h-3 bg-gray-200 rounded"></div>
+                <div className="h-6 w-6 bg-muted rounded mb-2"></div>
+                <div className="h-4 bg-muted rounded mb-1"></div>
+                <div className="h-3 bg-muted rounded"></div>
               </div>
             </CardContent>
           </Card>

@@ -288,13 +288,13 @@ export const InquiryDetail = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "open":
-        return "bg-yellow-500";
+        return "bg-warning";
       case "replied":
-        return "bg-blue-500";
+        return "bg-info";
       case "closed":
-        return "bg-green-500";
+        return "bg-success";
       default:
-        return "bg-gray-500";
+        return "bg-status-cancelled";
     }
   };
   
@@ -393,10 +393,10 @@ export const InquiryDetail = () => {
                       {reply.user_name}
                     </CardTitle>
                     {reply.user_role === "admin" && (
-                      <Badge className="bg-blue-500">Admin</Badge>
+                      <Badge className="bg-info">Admin</Badge>
                     )}
                     {reply.isUnread && (
-                      <Badge className="bg-red-500 text-white text-[10px] px-1.5 py-0.5">
+                      <Badge className="bg-destructive text-white text-[10px] px-1.5 py-0.5">
                         NEW
                       </Badge>
                     )}

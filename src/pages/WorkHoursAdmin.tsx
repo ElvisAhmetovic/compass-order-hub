@@ -68,8 +68,8 @@ const STATUS_LABEL: Record<string, string> = {
 
 const StatusChip = ({ status, locked }: { status: string; locked?: boolean }) => {
   const cls =
-    status === 'submitted' ? 'bg-emerald-600 text-white hover:bg-emerald-600' :
-    status === 'admin_override' ? 'bg-amber-500 text-white hover:bg-amber-500' :
+    status === 'submitted' ? 'bg-success text-white hover:bg-success' :
+    status === 'admin_override' ? 'bg-warning text-white hover:bg-warning' :
     status === 'not_submitted' ? 'bg-rose-600 text-white hover:bg-rose-600' :
     status === 'not_worked' ? 'bg-slate-500 text-white hover:bg-slate-500' :
     status === 'missing' ? 'bg-zinc-300 text-zinc-800 hover:bg-zinc-300' :

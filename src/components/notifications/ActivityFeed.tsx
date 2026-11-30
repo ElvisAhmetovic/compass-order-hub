@@ -152,13 +152,13 @@ const ActivityFeed = () => {
     switch (type) {
       case 'order_update':
       case 'status_change':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-info/10 text-info';
       case 'task_created':
-        return 'bg-green-100 text-green-800';
+        return 'bg-success/10 text-success';
       case 'message_sent':
         return 'bg-purple-100 text-purple-800';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-muted text-foreground';
     }
   };
 

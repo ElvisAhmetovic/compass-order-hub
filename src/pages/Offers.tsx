@@ -602,7 +602,7 @@ const Offers = () => {
                                 <Eye className="h-4 w-4 mr-1" /> View
                               </Button>
                               {offer.status !== "confirmed" && (
-                                <Button variant="ghost" size="sm" className="text-green-600 hover:text-green-700" onClick={() => setConfirmOffer(offer)}>
+                                <Button variant="ghost" size="sm" className="text-success hover:text-success" onClick={() => setConfirmOffer(offer)}>
                                   <CheckCircle2 className="h-4 w-4 mr-1" /> Confirm
                                 </Button>
                               )}
@@ -653,7 +653,7 @@ const Offers = () => {
                       </Button>
                     </div>
                     <div className="flex gap-2">
-                      <Button type="button" size="sm" variant="outline" asChild className="h-8 flex-1 text-green-700 border-green-300 hover:bg-green-50">
+                      <Button type="button" size="sm" variant="outline" asChild className="h-8 flex-1 text-success border-success/30 hover:bg-success/5">
                         <a href={waUrl} target="_blank" rel="noopener noreferrer">
                           <MessageCircle className="h-3.5 w-3.5 mr-1" /> WhatsApp
                         </a>
@@ -764,7 +764,7 @@ const Offers = () => {
                         <Button
                           size="sm"
                           variant="outline"
-                          className="border-green-600 text-green-600 hover:bg-green-50"
+                          className="border-success text-success hover:bg-success/5"
                           onClick={() => { setConfirmOffer(selectedOffer); }}
                           disabled={confirmingOffer === selectedOffer.id}
                         >
@@ -840,7 +840,7 @@ const Offers = () => {
                     Cancel
                   </Button>
                   <Button
-                    className="bg-green-600 text-white hover:bg-green-700"
+                    className="bg-success text-white hover:bg-success"
                     onClick={handleConfirmForClient}
                     disabled={confirmingOffer === confirmOffer?.id}
                   >

@@ -215,11 +215,11 @@ const Proposals = () => {
   const getStatusIcon = (status: string) => {
     switch (status) {
       case "Accepted":
-        return <CheckCircle2 size={14} className="mr-1.5 text-green-600" />;
+        return <CheckCircle2 size={14} className="mr-1.5 text-success" />;
       case "Rejected":
-        return <XCircle size={14} className="mr-1.5 text-red-600" />;
+        return <XCircle size={14} className="mr-1.5 text-destructive" />;
       case "Sent":
-        return <Send size={14} className="mr-1.5 text-blue-600" />;
+        return <Send size={14} className="mr-1.5 text-info" />;
       default:
         return null;
     }
@@ -228,19 +228,19 @@ const Proposals = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "Draft":
-        return "bg-yellow-100 text-yellow-800";
+        return "bg-warning/10 text-warning-foreground dark:text-warning";
       case "Sent":
-        return "bg-blue-100 text-blue-800";
+        return "bg-info/10 text-info";
       case "Accepted":
-        return "bg-green-100 text-green-800";
+        return "bg-success/10 text-success";
       case "Rejected":
-        return "bg-red-100 text-red-800";
+        return "bg-destructive/10 text-destructive";
       case "Expired":
-        return "bg-gray-100 text-gray-800";
+        return "bg-muted text-foreground";
       case "Revised":
         return "bg-purple-100 text-purple-800";
       default:
-        return "bg-gray-100 text-gray-800";
+        return "bg-muted text-foreground";
     }
   };
 
@@ -310,7 +310,7 @@ const Proposals = () => {
                         <TableRow key={proposal.id}>
                           <TableCell>
                             <div className="flex items-center gap-2">
-                              <File size={16} className="text-gray-400" />
+                              <File size={16} className="text-muted-foreground" />
                               <a 
                                 href={`/proposals/${proposal.id}`}
                                 className="text-primary hover:underline"

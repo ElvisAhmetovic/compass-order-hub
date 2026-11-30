@@ -20,11 +20,11 @@ export const ChallengeProgress = ({ progress }: ChallengeProgressProps) => {
   };
 
   const getProgressColor = () => {
-    if (progress.isCompleted) return 'bg-green-500';
-    if (progress.percentage >= 75) return 'bg-blue-500';
-    if (progress.percentage >= 50) return 'bg-yellow-500';
-    if (progress.percentage >= 25) return 'bg-orange-500';
-    return 'bg-red-500';
+    if (progress.isCompleted) return 'bg-success';
+    if (progress.percentage >= 75) return 'bg-info';
+    if (progress.percentage >= 50) return 'bg-warning';
+    if (progress.percentage >= 25) return 'bg-warning';
+    return 'bg-destructive';
   };
 
   return (
@@ -35,7 +35,7 @@ export const ChallengeProgress = ({ progress }: ChallengeProgressProps) => {
             <span className="text-lg">{getPeriodIcon()}</span>
             <h4 className="font-semibold text-sm">{progress.challenge.name}</h4>
             {progress.isCompleted && (
-              <CheckCircle2 className="h-4 w-4 text-green-500" />
+              <CheckCircle2 className="h-4 w-4 text-success" />
             )}
           </div>
           <p className="text-xs text-muted-foreground">{progress.challenge.description}</p>
@@ -72,8 +72,8 @@ export const ChallengeProgress = ({ progress }: ChallengeProgressProps) => {
       </div>
 
       {progress.isCompleted && (
-        <div className="text-center py-2 bg-green-500/10 rounded-lg border border-green-500/30 animate-scale-in">
-          <p className="text-sm font-semibold text-green-600 dark:text-green-400">
+        <div className="text-center py-2 bg-success/10 rounded-lg border border-success/30 animate-scale-in">
+          <p className="text-sm font-semibold text-success dark:text-success">
             🎉 Challenge Completed!
           </p>
         </div>

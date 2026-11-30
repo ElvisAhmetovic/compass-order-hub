@@ -86,9 +86,9 @@ const Analytics = () => {
                   <Card key={i}>
                     <CardContent className="p-6">
                       <div className="animate-pulse">
-                        <div className="h-6 w-6 bg-gray-200 rounded mb-2"></div>
-                        <div className="h-4 bg-gray-200 rounded mb-1"></div>
-                        <div className="h-3 bg-gray-200 rounded"></div>
+                        <div className="h-6 w-6 bg-muted rounded mb-2"></div>
+                        <div className="h-4 bg-muted rounded mb-1"></div>
+                        <div className="h-3 bg-muted rounded"></div>
                       </div>
                     </CardContent>
                   </Card>

@@ -127,7 +127,7 @@ const PaymentRemindersSentTab = ({ orderId }: PaymentRemindersSentTabProps) => {
             {/* Header row */}
             <div className="flex items-start justify-between gap-2 mb-2">
               <div className="flex items-center gap-2 text-sm">
-                <Bell className="h-4 w-4 text-amber-500 shrink-0" />
+                <Bell className="h-4 w-4 text-warning shrink-0" />
                 <span className="font-medium">{formatDate(log.created_at)}</span>
                 <span className="text-muted-foreground">·</span>
                 <span className="text-muted-foreground">{relativeTime}</span>

@@ -128,9 +128,9 @@ const ClientSupportDetail = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "open":
-        return <Badge className="bg-blue-500 hover:bg-blue-600">{t('support.statusOpen')}</Badge>;
+        return <Badge className="bg-info hover:bg-info">{t('support.statusOpen')}</Badge>;
       case "in_progress":
-        return <Badge className="bg-amber-500 hover:bg-amber-600">{t('support.statusInProgress')}</Badge>;
+        return <Badge className="bg-warning hover:bg-warning">{t('support.statusInProgress')}</Badge>;
       case "closed":
         return <Badge variant="secondary">{t('support.statusClosed')}</Badge>;
       default:
@@ -224,17 +224,17 @@ const ClientSupportDetail = () => {
               return (
                 <Card
                   key={reply.id}
-                  className={isSupport ? "border-green-500/20 bg-green-500/5" : ""}
+                  className={isSupport ? "border-success/20 bg-success/5" : ""}
                 >
                   <CardHeader className="pb-3">
                     <div className="flex items-center gap-3">
                       <div
                         className={`h-10 w-10 rounded-full flex items-center justify-center ${
-                          isSupport ? "bg-green-500/10" : "bg-primary/10"
+                          isSupport ? "bg-success/10" : "bg-primary/10"
                         }`}
                       >
                         <User
-                          className={`h-5 w-5 ${isSupport ? "text-green-600" : "text-primary"}`}
+                          className={`h-5 w-5 ${isSupport ? "text-success" : "text-primary"}`}
                         />
                       </div>
                       <div>
@@ -246,7 +246,7 @@ const ClientSupportDetail = () => {
                             </Badge>
                           )}
                           {reply.isUnread && (
-                            <Badge className="bg-red-500 text-white text-[10px] px-1.5 py-0.5">
+                            <Badge className="bg-destructive text-white text-[10px] px-1.5 py-0.5">
                               NEW
                             </Badge>
                           )}

@@ -319,7 +319,7 @@ const SendClientReminderModal = ({ open, onOpenChange, order, onEmailSent }: Sen
                 </SelectContent>
               </Select>
               {selectedTemplate && !hasTranslations && (
-                <p className="text-xs text-amber-600 dark:text-amber-400">
+                <p className="text-xs text-warning dark:text-warning">
                   Custom templates use original content (no translation)
                 </p>
               )}
@@ -471,8 +471,8 @@ const SendClientReminderModal = ({ open, onOpenChange, order, onEmailSent }: Sen
           )}
 
           {/* Info */}
-          <div className="bg-blue-50 dark:bg-blue-950/30 rounded-lg p-3 text-sm">
-            <p className="text-blue-700 dark:text-blue-300">
+          <div className="bg-info/5 dark:bg-info/30 rounded-lg p-3 text-sm">
+            <p className="text-info dark:text-blue-300">
               <strong>Note:</strong> This will send an email to the client ({order.contact_email || "no email"}) and a notification to the entire team (11 members).
             </p>
           </div>

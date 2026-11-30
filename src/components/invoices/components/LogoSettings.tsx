@@ -91,7 +91,7 @@ export const LogoSettings: React.FC<LogoSettingsProps> = ({
                 Reset to Default
               </Button>
             </div>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-muted-foreground">
               AB Media Team logo is set as default. Upload a custom logo or use the default.
             </p>
           </div>

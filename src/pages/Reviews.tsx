@@ -48,13 +48,13 @@ const Reviews = () => {
               description="Manage and track all review orders in the system. Orders can have multiple statuses - an order can be in Review and also have other statuses like Invoice Sent or Complaint."
             />
             
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div className="bg-info/5 border border-info/30 rounded-lg p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-medium text-blue-800">
+                  <h3 className="text-sm font-medium text-info">
                     Review Orders
                   </h3>
-                  <p className="text-sm text-blue-600 mt-1">
+                  <p className="text-sm text-info mt-1">
                     Orders that have been manually sent to the review section. These orders may also have other statuses active simultaneously.
                   </p>
                 </div>

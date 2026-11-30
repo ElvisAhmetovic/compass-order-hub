@@ -199,13 +199,13 @@ export const InquiriesList = ({ showAll = false }: InquiriesListProps) => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "open":
-        return "bg-yellow-500";
+        return "bg-warning";
       case "replied":
-        return "bg-blue-500";
+        return "bg-info";
       case "closed":
-        return "bg-green-500";
+        return "bg-success";
       default:
-        return "bg-gray-500";
+        return "bg-status-cancelled";
     }
   };
 
@@ -271,8 +271,8 @@ export const InquiriesList = ({ showAll = false }: InquiriesListProps) => {
                     </Button>
                     {(inquiry.unread_count || 0) > 0 && (
                       <span className="relative flex h-2.5 w-2.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-destructive opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-destructive" />
                       </span>
                     )}
                   </div>

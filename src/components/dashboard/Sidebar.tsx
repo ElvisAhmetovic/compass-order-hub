@@ -47,9 +47,12 @@ import {
   Music2,
   Twitter as TwitterIcon,
   Share2,
-  Search
+  Search,
+  PanelLeftClose,
+  PanelLeftOpen
 } from 'lucide-react';
 import { OPEN_GLOBAL_SEARCH } from '@/components/layout/GlobalSearch';
+import { BrandMark } from '@/components/layout/BrandMark';
 import { isSuperAdminEmail, fetchLateCountToday } from '@/services/workHoursV2Service';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
@@ -77,6 +80,15 @@ const Sidebar = () => {
   const location = useLocation();
   const { user } = useAuth();
   const [currentTime, setCurrentTime] = useState(new Date());
+  const [collapsed, setCollapsed] = useState<boolean>(() => {
+    try { return localStorage.getItem('sidebar_collapsed') === '1'; } catch { return false; }
+  });
+  const toggleCollapsed = () => {
+    setCollapsed((c) => {
+      try { localStorage.setItem('sidebar_collapsed', c ? '0' : '1'); } catch { /* ignore */ }
+      return !c;
+    });
+  };
   const [unreadSupportCount, setUnreadSupportCount] = useState(0);
   const [openTicketCount, setOpenTicketCount] = useState(0);
   const [lateWhCount, setLateWhCount] = useState(0);
@@ -292,11 +304,11 @@ const Sidebar = () => {
           key={`${item.href}-${item.label}`}
           title="Restricted to authorized admins"
           aria-disabled="true"
-          className="mx-3 flex items-center justify-between rounded-lg px-3 py-2 text-sm text-sidebar-foreground/40 cursor-not-allowed select-none"
+          className="sb-item mx-3 flex items-center justify-between rounded-lg px-3 py-2 text-sm text-sidebar-foreground/40 cursor-not-allowed select-none"
         >
           <div className="flex items-center">
             <Icon className="w-5 h-5 mr-3" strokeWidth={1.75} />
-            {item.label}
+            <span className="sb-label">{item.label}</span>
           </div>
           <Lock className="w-4 h-4" />
         </div>
@@ -307,8 +319,9 @@ const Sidebar = () => {
       <Link
         key={`${item.href}-${item.label}`}
         to={item.href}
+        title={collapsed ? item.label : undefined}
         className={cn(
-          "mx-3 flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
+          "sb-item mx-3 flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
           isActive && "bg-sidebar-accent text-sidebar-foreground shadow-sm ring-1 ring-sidebar-primary/30"
         )}
       >
@@ -317,7 +330,7 @@ const Sidebar = () => {
             className={cn("w-[18px] h-[18px] mr-3 transition-colors", isActive ? "text-sidebar-primary" : "text-sidebar-foreground/55")}
             strokeWidth={1.75}
           />
-          <span className="relative inline-block">
+          <span className="sb-label relative inline-block">
             {item.label}
             <span
               className={cn(
@@ -329,12 +342,12 @@ const Sidebar = () => {
           </span>
         </div>
         {showSupportBadge && (
-          <Badge variant="destructive" className="h-5 min-w-[20px] px-1.5 flex items-center justify-center text-xs">
+          <Badge variant="destructive" className="sb-hide h-5 min-w-[20px] px-1.5 flex items-center justify-center text-xs">
             {unreadSupportCount > 99 ? '99+' : unreadSupportCount}
           </Badge>
         )}
         {showTicketBadge && (
-          <Badge variant="destructive" className="h-5 min-w-[20px] px-1.5 flex items-center justify-center text-xs">
+          <Badge variant="destructive" className="sb-hide h-5 min-w-[20px] px-1.5 flex items-center justify-center text-xs">
             {openTicketCount > 99 ? '99+' : openTicketCount}
           </Badge>
         )}
@@ -342,7 +355,7 @@ const Sidebar = () => {
           <Badge
             variant="destructive"
             title={`${lateWhCount} late submission${lateWhCount === 1 ? '' : 's'} today`}
-            className="h-5 min-w-[20px] px-1.5 flex items-center justify-center text-xs animate-pulse"
+            className="sb-hide h-5 min-w-[20px] px-1.5 flex items-center justify-center text-xs animate-pulse"
           >
             {lateWhCount > 99 ? '99+' : lateWhCount}
           </Badge>
@@ -357,15 +370,15 @@ const Sidebar = () => {
                 <button
                   onClick={() => setSocialOpen(!socialOpen)}
                   className={cn(
-                    "mx-3 flex items-center justify-between w-[calc(100%-1.5rem)] rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
+                    "sb-item mx-3 flex items-center justify-between w-[calc(100%-1.5rem)] rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
                     socialActive && "text-sidebar-foreground"
                   )}
                 >
                   <div className="flex items-center">
                     <Share2 className="w-5 h-5 mr-3" />
-                    Social Media
+                    <span className="sb-label">Social Media</span>
                   </div>
-                  <ChevronDown className={cn("w-4 h-4 transition-transform", socialOpen && "rotate-180")} />
+                  <ChevronDown className={cn("sb-hide w-4 h-4 transition-transform", socialOpen && "rotate-180")} />
                 </button>
                 {socialOpen && (
                   <div className="py-1 space-y-0.5">
@@ -376,16 +389,17 @@ const Sidebar = () => {
                         <Link
                           key={item.href}
                           to={item.href}
+                          title={collapsed ? item.label : undefined}
                           className={cn(
-                            "flex items-center px-10 py-2.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
-                            isActive && "bg-sidebar-accent text-sidebar-foreground border-r-2 border-sidebar-primary"
+                            "sb-item mx-3 flex items-center rounded-lg pl-9 pr-3 py-1.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
+                            isActive && "bg-sidebar-accent text-sidebar-foreground"
                           )}
                         >
                           <Icon
                             className={cn("w-4 h-4 mr-3 transition-colors", isActive ? "text-sidebar-primary" : "text-sidebar-foreground/60")}
                             strokeWidth={1.75}
                           />
-                          <span className="relative inline-block">
+                          <span className="sb-label relative inline-block">
                             {item.label}
                             <span
                               className={cn(
@@ -419,15 +433,15 @@ const Sidebar = () => {
                   <button
                     onClick={() => setAiOpen(!open)}
                     className={cn(
-                      "mx-3 flex items-center justify-between w-[calc(100%-1.5rem)] rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
+                      "sb-item mx-3 flex items-center justify-between w-[calc(100%-1.5rem)] rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
                       aiActive && "text-sidebar-foreground"
                     )}
                   >
                     <div className="flex items-center">
                       <Sparkles className="w-5 h-5 mr-3" />
-                      AI
+                      <span className="sb-label">AI</span>
                     </div>
-                    <ChevronDown className={cn("w-4 h-4 transition-transform", open && "rotate-180")} />
+                    <ChevronDown className={cn("sb-hide w-4 h-4 transition-transform", open && "rotate-180")} />
                   </button>
                   {open && (
                     <div className="py-1 space-y-0.5">
@@ -438,8 +452,9 @@ const Sidebar = () => {
                           <Link
                             key={item.href}
                             to={item.href}
+                            title={collapsed ? item.label : undefined}
                             className={cn(
-                              "mx-3 flex items-center rounded-lg pl-9 pr-3 py-1.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
+                              "sb-item mx-3 flex items-center rounded-lg pl-9 pr-3 py-1.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors",
                               isActive && "bg-sidebar-accent text-sidebar-foreground"
                             )}
                           >
@@ -458,23 +473,46 @@ const Sidebar = () => {
   };
 
   return (
-    <aside className="sticky top-0 flex h-screen w-64 shrink-0 self-start flex-col bg-sidebar border-r border-sidebar-border">
-      <div className="px-6 pt-6 pb-4 shrink-0">
-        <a
-          href="https://www.mediaamarketing.com/de"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block text-xl font-bold font-heading text-sidebar-foreground hover:text-sidebar-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring rounded transition-colors"
-        >
-          Media Marketing - CRM
-        </a>
-        <div className="mt-2 text-sidebar-foreground/60">
-          <div className="font-mono text-lg font-semibold text-sidebar-foreground">
+    <aside
+      data-testid="crm-sidebar"
+      data-collapsed={collapsed ? 'true' : 'false'}
+      className={cn(
+        "sticky top-0 flex h-screen shrink-0 self-start flex-col bg-sidebar border-r border-sidebar-border transition-[width] duration-200",
+        collapsed ? "sidebar-collapsed w-[76px]" : "w-64"
+      )}
+    >
+      <div className={cn("pt-5 pb-4 shrink-0", collapsed ? "px-3" : "px-5")}>
+        <div className={cn("flex items-center gap-3", collapsed && "flex-col")}>
+          <a
+            href="https://www.mediaamarketing.com/de"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Media Marketing"
+            className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+          >
+            <BrandMark />
+            <span className="sb-label min-w-0 leading-tight">
+              <span className="block truncate text-[15px] font-bold font-heading text-sidebar-foreground">Media Marketing</span>
+              <span className="block text-[11px] font-medium uppercase tracking-wider text-sidebar-foreground/50">Team CRM</span>
+            </span>
+          </a>
+          <button
+            type="button"
+            onClick={toggleCollapsed}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            className={cn("rounded-md p-1.5 text-sidebar-foreground/50 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors", !collapsed && "ml-auto")}
+          >
+            {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+          </button>
+        </div>
+        <div className="sb-hide mt-4 rounded-xl bg-sidebar-accent/50 px-3 py-2 text-sidebar-foreground/60">
+          <div className="font-mono text-base font-semibold text-sidebar-foreground tabular-nums">
             {currentTime.toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin' })}
           </div>
-          <div className="text-xs">
+          <div className="text-[11px]">
             {currentTime.toLocaleDateString('en-US', { timeZone: 'Europe/Berlin', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })}
-            {' · '}Duisburg, Germany
+            {' · '}Duisburg
           </div>
         </div>
       </div>
@@ -482,11 +520,12 @@ const Sidebar = () => {
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event(OPEN_GLOBAL_SEARCH))}
-          className="flex w-full items-center gap-2 rounded-lg border border-sidebar-border bg-sidebar-accent/50 px-3 py-2 text-sm text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
+          title="Search (Ctrl K)"
+          className="sb-item flex w-full items-center gap-2 rounded-lg border border-sidebar-border bg-sidebar-accent/50 px-3 py-2 text-sm text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
         >
           <Search className="h-4 w-4" />
-          <span className="flex-1 text-left">Search…</span>
-          <kbd className="rounded border border-sidebar-border px-1.5 text-[10px] font-mono">Ctrl K</kbd>
+          <span className="sb-label flex-1 text-left">Search…</span>
+          <kbd className="sb-hide rounded border border-sidebar-border px-1.5 text-[10px] font-mono">Ctrl K</kbd>
         </button>
       </div>
       <nav className="mt-2 flex-1 min-h-0 overflow-y-auto pb-6">
@@ -508,7 +547,7 @@ const Sidebar = () => {
                 const group = SIDEBAR_GROUP[item.label] ?? 'Other';
                 if (group !== lastGroup) {
                   nodes.push(
-                    <div key={`h-${group}`} className="px-6 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/40">
+                    <div key={`h-${group}`} className="sb-hide px-6 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/40">
                       {group}
                     </div>
                   );
@@ -527,13 +566,13 @@ const Sidebar = () => {
               <div className="border-t border-sidebar-border mt-3 pt-2" data-testid="sidebar-more">
                 <button
                   onClick={() => setMoreOpen(!moreOpen)}
-                  className="mx-3 flex items-center justify-between w-[calc(100%-1.5rem)] rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors"
+                  className="sb-item mx-3 flex items-center justify-between w-[calc(100%-1.5rem)] rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors"
                 >
                   <div className="flex items-center">
                     <MoreHorizontal className="w-5 h-5 mr-3" />
-                    More...
+                    <span className="sb-label">More...</span>
                   </div>
-                  <ChevronDown className={cn("w-4 h-4 transition-transform", moreOpen && "rotate-180")} />
+                  <ChevronDown className={cn("sb-hide w-4 h-4 transition-transform", moreOpen && "rotate-180")} />
                 </button>
                 {moreOpen && (
                   <div className="py-1 space-y-0.5">

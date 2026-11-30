@@ -62,11 +62,11 @@ export const RankingCard = ({ ranking, maxCount, showAchievements = true, showSt
   const getRankIcon = (rank: number) => {
     switch (rank) {
       case 1:
-        return <Crown className="h-6 w-6 text-yellow-500" />;
+        return <Crown className="h-6 w-6 text-warning" />;
       case 2:
-        return <Medal className="h-6 w-6 text-gray-400" />;
+        return <Medal className="h-6 w-6 text-muted-foreground" />;
       case 3:
-        return <Medal className="h-6 w-6 text-amber-600" />;
+        return <Medal className="h-6 w-6 text-warning" />;
       default:
         return null;
     }
@@ -75,11 +75,11 @@ export const RankingCard = ({ ranking, maxCount, showAchievements = true, showSt
   const getRankColor = (rank: number) => {
     switch (rank) {
       case 1:
-        return 'from-yellow-500/20 to-yellow-600/5 border-yellow-500/30';
+        return 'from-yellow-500/20 to-yellow-600/5 border-warning/30';
       case 2:
         return 'from-gray-400/20 to-gray-500/5 border-gray-400/30';
       case 3:
-        return 'from-amber-600/20 to-amber-700/5 border-amber-600/30';
+        return 'from-amber-600/20 to-amber-700/5 border-warning/30';
       default:
         return 'from-background to-background';
     }
@@ -92,14 +92,14 @@ export const RankingCard = ({ ranking, maxCount, showAchievements = true, showSt
       <Card ref={cardRef} className={`relative transition-all duration-300 ease-in-out hover:shadow-lg hover:scale-[1.02] hover:-translate-y-1 bg-gradient-to-br ${getRankColor(ranking.rank)}`}>
         {ranking.rank === 1 && (
           <>
-            <div className="absolute inset-0 bg-yellow-500/10 rounded-lg blur-xl animate-pulse pointer-events-none" />
+            <div className="absolute inset-0 bg-warning/10 rounded-lg blur-xl animate-pulse pointer-events-none" />
             <Tooltip>
               <TooltipTrigger asChild>
                 <div className="absolute top-2 right-2 z-10 cursor-pointer hover:scale-110 transition-transform duration-200">
                   <img 
                     src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnU1c3ZleDJ5eGN6b2QyMHJ1dDg5eWJjZGZmeWs3NDBxZjhqdmdxeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/YVBC4HdSpB7z2/giphy.gif" 
                     alt="Wolf of Wall Street - Pump those numbers up"
-                    className="w-16 h-16 md:w-20 md:h-20 rounded-lg shadow-lg border-2 border-yellow-500/50 object-cover"
+                    className="w-16 h-16 md:w-20 md:h-20 rounded-lg shadow-lg border-2 border-warning/50 object-cover"
                     loading="lazy"
                   />
                 </div>

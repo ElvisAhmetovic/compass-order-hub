@@ -573,7 +573,7 @@ const CreateOrderModal = ({ open, onClose }: CreateOrderModalProps) => {
                       <FormItem>
                         <div className="flex items-center gap-1">
                           <FormLabel className="text-sm">Company Name</FormLabel>
-                          <span className="text-red-500">*</span>
+                          <span className="text-destructive">*</span>
                         </div>
                         <FormControl>
                           <Input placeholder="Enter company name" {...field} />
@@ -591,7 +591,7 @@ const CreateOrderModal = ({ open, onClose }: CreateOrderModalProps) => {
                       <FormItem>
                         <div className="flex items-center gap-1">
                           <FormLabel className="text-sm">Contact Email</FormLabel>
-                          <span className="text-red-500">*</span>
+                          <span className="text-destructive">*</span>
                         </div>
                         <FormControl>
                           <Input type="email" placeholder="Email Address" {...field} />
@@ -676,7 +676,7 @@ const CreateOrderModal = ({ open, onClose }: CreateOrderModalProps) => {
                         <FormItem>
                           <div className="flex items-center gap-1">
                             <FormLabel className="text-sm">Price</FormLabel>
-                            <span className="text-red-500">*</span>
+                            <span className="text-destructive">*</span>
                             <div className="ml-1 tooltip" title="Order price before taxes">
                               <Info className="h-4 w-4 text-muted-foreground" />
                             </div>
@@ -706,7 +706,7 @@ const CreateOrderModal = ({ open, onClose }: CreateOrderModalProps) => {
                         <FormItem>
                           <div className="flex items-center gap-1">
                             <FormLabel className="text-sm">Currency</FormLabel>
-                            <span className="text-red-500">*</span>
+                            <span className="text-destructive">*</span>
                           </div>
                           <Select 
                             onValueChange={field.onChange} 

@@ -53,13 +53,13 @@ export const PaymentReminderCard = () => {
 
   if (loading) {
     return (
-      <Card className="border shadow-sm border-amber-200 bg-amber-50/50 dark:bg-amber-950/20 dark:border-amber-800">
+      <Card className="border shadow-sm border-warning/30 bg-amber-50/50 dark:bg-warning/20 dark:border-warning">
         <CardContent className="p-6">
           <div className="animate-pulse flex items-center gap-4">
-            <div className="h-10 w-10 bg-amber-200 dark:bg-amber-800 rounded-full"></div>
+            <div className="h-10 w-10 bg-warning/20 dark:bg-warning/20 rounded-full"></div>
             <div className="flex-1">
-              <div className="h-4 bg-amber-200 dark:bg-amber-800 rounded w-32 mb-2"></div>
-              <div className="h-3 bg-amber-200 dark:bg-amber-800 rounded w-24"></div>
+              <div className="h-4 bg-warning/20 dark:bg-warning/20 rounded w-32 mb-2"></div>
+              <div className="h-3 bg-warning/20 dark:bg-warning/20 rounded w-24"></div>
             </div>
           </div>
         </CardContent>
@@ -74,24 +74,24 @@ export const PaymentReminderCard = () => {
   return (
     <>
       <Card 
-        className="border shadow-sm border-amber-200 bg-amber-50/50 dark:bg-amber-950/20 dark:border-amber-800 cursor-pointer hover:bg-amber-100/50 dark:hover:bg-amber-950/30 transition-colors"
+        className="border shadow-sm border-warning/30 bg-amber-50/50 dark:bg-warning/20 dark:border-warning cursor-pointer hover:bg-warning/50 dark:hover:bg-warning/30 transition-colors"
         onClick={() => setModalOpen(true)}
       >
         <CardContent className="p-6">
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-amber-100 dark:bg-amber-900/50 rounded-full">
-              <Bell className="h-6 w-6 text-amber-600 dark:text-amber-400" />
+            <div className="p-3 bg-warning/10 dark:bg-warning/50 rounded-full">
+              <Bell className="h-6 w-6 text-warning dark:text-warning" />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-lg text-amber-800 dark:text-amber-200">
+              <h3 className="font-semibold text-lg text-warning-foreground dark:text-warning dark:text-amber-200">
                 Payment Reminders
               </h3>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-amber-700 dark:text-amber-300">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-warning-foreground dark:text-warning dark:text-amber-300">
                 <span>
                   {stats.totalCount} {stats.totalCount === 1 ? 'order' : 'orders'} scheduled
                 </span>
                 {stats.dueTodayCount > 0 && (
-                  <span className="font-semibold text-amber-900 dark:text-amber-100 bg-amber-200 dark:bg-amber-800 px-2 py-0.5 rounded-full text-xs">
+                  <span className="font-semibold text-warning-foreground dark:text-warning dark:text-amber-100 bg-warning/20 dark:bg-warning/20 px-2 py-0.5 rounded-full text-xs">
                     {stats.dueTodayCount} due today
                   </span>
                 )}
@@ -100,7 +100,7 @@ export const PaymentReminderCard = () => {
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+            <ChevronRight className="h-5 w-5 text-warning dark:text-warning" />
           </div>
         </CardContent>
       </Card>

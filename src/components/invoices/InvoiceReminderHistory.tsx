@@ -226,12 +226,12 @@ const InvoiceReminderHistory: React.FC<InvoiceReminderHistoryProps> = ({ invoice
           <div className="flex items-center gap-2 p-3 rounded-lg bg-muted text-sm">
             {isPaid ? (
               <>
-                <CheckCircle2 size={16} className="text-green-600" />
+                <CheckCircle2 size={16} className="text-success" />
                 <span>Invoice paid — no more reminders scheduled</span>
               </>
             ) : nextReminderAt ? (
               <>
-                <Clock size={16} className="text-amber-600" />
+                <Clock size={16} className="text-warning" />
                 <span>Next reminder: {new Date(nextReminderAt).toLocaleString('de-DE')}</span>
               </>
             ) : (

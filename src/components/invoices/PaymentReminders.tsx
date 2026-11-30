@@ -280,7 +280,7 @@ const PaymentReminders = () => {
                                   <AlertDialogCancel>Cancel</AlertDialogCancel>
                                   <AlertDialogAction
                                     onClick={() => deleteInvoice(invoice.id)}
-                                    className="bg-red-600 hover:bg-red-700"
+                                    className="bg-destructive hover:bg-destructive"
                                   >
                                     Delete Invoice
                                   </AlertDialogAction>
@@ -294,7 +294,7 @@ const PaymentReminders = () => {
 
                     {/* Expanded Email Editor */}
                     {isExpanded && (
-                      <div className="border-t p-4 bg-gray-50">
+                      <div className="border-t p-4 bg-muted/50">
                         <EmailTemplateEditor
                           invoiceData={{
                             clientName: invoice.client?.name || '',

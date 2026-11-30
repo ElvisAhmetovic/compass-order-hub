@@ -102,9 +102,9 @@ const CronRunStatusPanel: React.FC<Props> = ({ isAdmin, onRefresh }) => {
   if (loading) return null;
 
   const formatDate = (s: string) => new Date(s).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" });
-  const statusColor = lastRun?.status === "completed" ? "text-green-600" :
-                      lastRun?.status === "failed" ? "text-red-600" :
-                      lastRun?.status === "completed_with_errors" ? "text-amber-600" : "text-muted-foreground";
+  const statusColor = lastRun?.status === "completed" ? "text-success" :
+                      lastRun?.status === "failed" ? "text-destructive" :
+                      lastRun?.status === "completed_with_errors" ? "text-warning" : "text-muted-foreground";
 
   return (
     <div className="bg-card border rounded-lg p-4">
@@ -124,7 +124,7 @@ const CronRunStatusPanel: React.FC<Props> = ({ isAdmin, onRefresh }) => {
               <div>
                 {lastRun.client_emails_sent}/{lastRun.contracts_total} client emails sent
                 {lastRun.errors_count > 0 && (
-                  <span className="text-red-600 ml-2">• {lastRun.errors_count} errors</span>
+                  <span className="text-destructive ml-2">• {lastRun.errors_count} errors</span>
                 )}
               </div>
             </div>
@@ -162,16 +162,16 @@ const CronRunStatusPanel: React.FC<Props> = ({ isAdmin, onRefresh }) => {
               <div key={r.id} className="flex items-center justify-between gap-2 border-b pb-2">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    {r.status === "sent" && <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />}
-                    {r.status === "failed" && <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />}
+                    {r.status === "sent" && <CheckCircle2 className="w-4 h-4 text-success shrink-0" />}
+                    {r.status === "failed" && <AlertCircle className="w-4 h-4 text-destructive shrink-0" />}
                     {r.status === "skipped" && <Clock className="w-4 h-4 text-muted-foreground shrink-0" />}
-                    {r.status === "already_sent" && <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />}
+                    {r.status === "already_sent" && <CheckCircle2 className="w-4 h-4 text-info shrink-0" />}
                     <span className="font-medium truncate">{r.client_name}</span>
                     <Badge variant="outline" className="text-xs">{r.status}</Badge>
                   </div>
                   <div className="text-xs text-muted-foreground ml-6 break-words">
                     {r.month_label} {r.reason && `— ${r.reason}`}
-                    {r.error_detail && <span className="text-red-600"> ({r.error_detail})</span>}
+                    {r.error_detail && <span className="text-destructive"> ({r.error_detail})</span>}
                   </div>
 
                 </div>

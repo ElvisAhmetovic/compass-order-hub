@@ -382,7 +382,7 @@ const MonthlyInstallmentsTable: React.FC<Props> = ({ contracts, installments, on
                         <TooltipTrigger asChild>
                           <span className="shrink-0">
                             {hasPortal ? (
-                              <UserCheck className="w-4 h-4 text-green-500" />
+                              <UserCheck className="w-4 h-4 text-success" />
                             ) : (
                               <UserX className="w-4 h-4 text-muted-foreground/50" />
                             )}
@@ -393,7 +393,7 @@ const MonthlyInstallmentsTable: React.FC<Props> = ({ contracts, installments, on
                         </TooltipContent>
                       </Tooltip>
                     </TooltipProvider>
-                    <span className={`shrink-0 text-xs font-medium rounded px-1.5 py-0.5 border ${portalState === "active" ? "border-green-500 text-green-600" : portalState === "invited" ? "border-amber-500 text-amber-600" : "text-muted-foreground"}`}>
+                    <span className={`shrink-0 text-xs font-medium rounded px-1.5 py-0.5 border ${portalState === "active" ? "border-success text-success" : portalState === "invited" ? "border-warning text-warning" : "text-muted-foreground"}`}>
                       {PORTAL_LABEL[portalState]}
                     </span>
                     {contract.offer_id && (
@@ -439,7 +439,7 @@ const MonthlyInstallmentsTable: React.FC<Props> = ({ contracts, installments, on
                 <Button
                   variant="outline"
                   size="sm"
-                  className={`h-8 px-2 ${hasPortal ? "border-green-500 text-green-600 hover:bg-green-50 dark:hover:bg-green-950" : ""}`}
+                  className={`h-8 px-2 ${hasPortal ? "border-success text-success hover:bg-success/5 dark:hover:bg-success/20" : ""}`}
                   onClick={(e) => {
                     e.stopPropagation();
                     setPortalModalContract(contract);
@@ -520,7 +520,7 @@ const MonthlyInstallmentsTable: React.FC<Props> = ({ contracts, installments, on
                       const isCreating = creatingInvoiceIds.has(inst.id);
                       const hasInvoice = !!createdInvoices[inst.id] || !!invoiceIdMap[inst.id] || !!inst.invoice_id;
                       return (
-                        <TableRow key={inst.id} className={cn(isPaid ? "bg-green-500/5 hover:bg-green-500/10" : "bg-red-500/5 hover:bg-red-500/10")}>
+                        <TableRow key={inst.id} className={cn(isPaid ? "bg-success/5 hover:bg-success/10" : "bg-destructive/5 hover:bg-destructive/10")}>
                           <TableCell className="font-medium">{inst.month_label}</TableCell>
                           <TableCell>{new Date(inst.due_date).toLocaleDateString("en-US")}</TableCell>
                           <TableCell className="font-semibold">{formatPrice(inst.amount, inst.currency)}</TableCell>

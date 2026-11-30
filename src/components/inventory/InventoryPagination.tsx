@@ -34,7 +34,7 @@ const InventoryPagination = ({ filteredDataLength }: InventoryPaginationProps) =
         <Button variant="outline" size="sm" className="h-8">Next</Button>
         <Button variant="outline" size="sm" className="h-8">Last</Button>
       </div>
-      <div className="text-gray-600">
+      <div className="text-muted-foreground">
         Shows 1 - {Math.min(filteredDataLength, 10)} of {filteredDataLength} entries
       </div>
     </div>
