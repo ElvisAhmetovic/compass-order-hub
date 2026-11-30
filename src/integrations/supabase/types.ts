@@ -4362,6 +4362,7 @@ export type Database = {
       }
     }
     Functions: {
+      assert_team_or_service: { Args: never; Returns: undefined }
       calculate_line_total: {
         Args: {
           discount_rate_param?: number
