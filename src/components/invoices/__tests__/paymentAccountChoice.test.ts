@@ -25,7 +25,7 @@ describe("Payoneer account", () => {
     expect([...MONTHLY_PAYMENT_ACCOUNT_IDS]).not.toContain("payoneer");
   });
   it("uses the owner names from the list as tick-box labels", () => {
-    expect(OPTS.map((o) => o.label)).toEqual(["German Bank Account (Media Marketing)", "MEDIA MARKETING PAYONEER", "WEBS WORKERS LTD REVOLUT"]);
+    expect(OPTS.map((o) => o.label)).toEqual(["German Bank Account (Media Marketing)", "MEDIA MARKETING PAYONEER", "WEBS WORKERS LTD REVOLUT", "WEBS WORKERS LTD PAYONEER"]);
   });
 });
 
@@ -33,5 +33,19 @@ describe("Wise UK account", () => {
   it("is removed: an old saved wiseUk choice is dropped, other ticks stay", () => {
     expect(norm(["wiseUk", "payoneer"])).toEqual(["payoneer"]);
     expect(PAYMENT_ACCOUNTS.some((a) => a.iban.replace(/\s/g, "") === "GB83TRWI60846467278739")).toBe(false);
+  });
+});
+
+describe("Webs Workers Payoneer account", () => {
+  it("Given it is ticked, When accounts are picked, Then its IBAN, bank and owner print", () => {
+    const [a] = pick(ALL, ["websWorkersPayoneer"]);
+    expect(a.iban).toBe("LU774080000049186763");
+    expect(a.bic).toBe("BCIRLULL");
+    expect(a.bank).toBe("Banking Circle S.A.");
+    expect(a.accountHolder).toBe("WEBS WORKERS LTD");
+  });
+  it("is not ticked by default and never on monthly invoices", () => {
+    expect(norm(undefined)).not.toContain("websWorkersPayoneer");
+    expect([...MONTHLY_PAYMENT_ACCOUNT_IDS]).not.toContain("websWorkersPayoneer");
   });
 });

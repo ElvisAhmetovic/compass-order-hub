@@ -102,7 +102,18 @@ const InvoicePreview: React.FC<InvoicePreviewProps> = ({
     bank: "Payoneer",
   };
 
-  const selectedAccounts = filterAccountsByChoice([germanyAccount, revolutAccount, payoneerAccount], templateSettings.selectedPaymentAccount);
+  const websWorkersPayoneerAccount = {
+    ...germanyAccount,
+    id: "websWorkersPayoneer",
+    name: "WEBS WORKERS LTD PAYONEER",
+    accountHolder: "WEBS WORKERS LTD" as string | undefined,
+    iban: "LU774080000049186763",
+    bic: "BCIRLULL",
+    bank: "Banking Circle S.A.",
+    address: "2, Boulevard de la Foire L-1528 LUXEMBOURG" as string | undefined,
+  };
+
+  const selectedAccounts = filterAccountsByChoice([germanyAccount, revolutAccount, payoneerAccount, websWorkersPayoneerAccount], templateSettings.selectedPaymentAccount);
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-GB', {

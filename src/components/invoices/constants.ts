@@ -40,6 +40,16 @@ export const PAYMENT_ACCOUNTS: PaymentAccount[] = [
     iban: "LU574080000049188578",
     bic: "BCIRLULL",
     bank: "Payoneer"
+  },
+  {
+    id: "websWorkersPayoneer",
+    country: "Luxembourg",
+    name: "WEBS WORKERS LTD PAYONEER",
+    iban: "LU774080000049186763",
+    bic: "BCIRLULL",
+    bank: "Banking Circle S.A.",
+    address: "2, Boulevard de la Foire L-1528 LUXEMBOURG",
+    accountHolder: "WEBS WORKERS LTD"
   }
 ];
 
@@ -100,6 +110,7 @@ export const PAYMENT_ACCOUNT_OPTIONS = [
   { id: "germany", label: "German Bank Account (Media Marketing)" },
   { id: "payoneer", label: "MEDIA MARKETING PAYONEER" },
   { id: "revolut", label: "WEBS WORKERS LTD REVOLUT" },
+  { id: "websWorkersPayoneer", label: "WEBS WORKERS LTD PAYONEER" },
 ];
 
 /** Turns saved settings (array, or older single-choice strings) into a list of account ids. */
