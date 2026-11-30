@@ -337,7 +337,7 @@ const REGISTERED_OFFICE = "Monomark House, 27 Old Gloucester Street, London WC1N
 
 const BANK_ACCOUNTS = [
   { label: "German Bank Account", iban: "DE91240703680071572200", bic: "DEUTDE2HP22", bank: "Postbank/DSL Ndl of Deutsche Bank", accountHolder: "Dr. Selmin Huzbasic" },
-  { label: "Media Marketing Limited", iban: "BE75903030215751", bic: "TRWIBEB1XXX", bank: "Wise" },
+  { label: "Webs Workers LTD", iban: "GB40REVO23012083344414", bic: "REVOGB21", bank: "Revolut Ltd" },
 ];
 
 const LOGO_URL = "https://empriatech.com/__l5e/assets-v1/c75cf69c-b426-41f3-a0ee-f479e4acf86e/media-marketing-symbol.png";

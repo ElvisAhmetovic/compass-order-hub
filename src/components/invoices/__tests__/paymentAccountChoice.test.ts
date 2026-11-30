@@ -5,8 +5,9 @@ const ids = (choice?: unknown) => filterAccountsByChoice(PAYMENT_ACCOUNTS, choic
 
 describe("payment account selection", () => {
   it("default is German + Revolut", () => expect(ids(undefined)).toEqual(["germany", "revolut"]));
-  it("Wise alone", () => expect(ids(["wise"])).toEqual(["wise"]));
-  it("all three", () => expect(ids(["wise", "germany", "revolut"])).toEqual(["germany", "wise", "revolut"]));
+  it("old saved Wise choice is dropped (account removed)", () => expect(ids(["wise"])).toEqual(["germany", "revolut"]));
+  it("Wise is dropped but other ticked accounts stay", () => expect(ids(["wise", "germany", "payoneer"])).toEqual(["germany", "payoneer"]));
+  it("Media Marketing Wise IBAN is in no account", () => expect(PAYMENT_ACCOUNTS.some((a) => a.iban.replace(/\s/g, "") === "BE75903030215751")).toBe(false));
   it("empty selection falls back to German + Revolut", () => expect(ids([])).toEqual(["germany", "revolut"]));
   it("old 'revolut_only' value", () => expect(ids("revolut_only")).toEqual(["revolut"]));
   it("old 'all' value", () => expect(ids("all")).toEqual(["germany", "revolut"]));
@@ -24,7 +25,7 @@ describe("Payoneer account", () => {
     expect([...MONTHLY_PAYMENT_ACCOUNT_IDS]).not.toContain("payoneer");
   });
   it("uses the owner names from the list as tick-box labels", () => {
-    expect(OPTS.map((o) => o.label)).toEqual(["German Bank Account (Media Marketing)", "MEDIA MARKETING WISE", "MEDIA MARKETING PAYONEER", "MEDIA MARKETING WISE UK", "WEBS WORKERS LTD REVOLUT"]);
+    expect(OPTS.map((o) => o.label)).toEqual(["German Bank Account (Media Marketing)", "MEDIA MARKETING PAYONEER", "MEDIA MARKETING WISE UK", "WEBS WORKERS LTD REVOLUT"]);
   });
 });
 

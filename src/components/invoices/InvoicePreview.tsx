@@ -92,16 +92,6 @@ const InvoicePreview: React.FC<InvoicePreviewProps> = ({
     bank: "Revolut Ltd",
   };
 
-  const wiseAccount = {
-    ...germanyAccount,
-    id: "wise",
-    name: "Media Marketing Limited",
-    accountHolder: undefined,
-    iban: "BE75903030215751",
-    bic: "TRWIBEB1XXX",
-    bank: "Wise",
-  };
-
   const payoneerAccount = {
     ...germanyAccount,
     id: "payoneer",
@@ -125,7 +115,7 @@ const InvoicePreview: React.FC<InvoicePreviewProps> = ({
     address: "Worship Square, 65 Clifton Street, London, EC2A 4JE, United Kingdom",
   };
 
-  const selectedAccounts = filterAccountsByChoice([germanyAccount, revolutAccount, wiseAccount, payoneerAccount, wiseUkAccount], templateSettings.selectedPaymentAccount);
+  const selectedAccounts = filterAccountsByChoice([germanyAccount, revolutAccount, payoneerAccount, wiseUkAccount], templateSettings.selectedPaymentAccount);
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-GB', {

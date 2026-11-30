@@ -19,8 +19,8 @@ describe("every tickable account prints on preview and PDF", () => {
     expect(readFileSync(files[1], "utf8")).toContain("LU574080000049188578");
   });
   it("prints accounts in tick-box order", () => {
-    const accs = ["germany", "revolut", "wise", "payoneer"].map((id) => ({ id }));
-    expect(filterAccountsByChoice(accs, ["revolut", "payoneer", "germany", "wise"]).map((a) => a.id))
-      .toEqual(["germany", "wise", "payoneer", "revolut"]);
+    const accs = ["germany", "revolut", "payoneer"].map((id) => ({ id }));
+    expect(filterAccountsByChoice(accs, ["revolut", "payoneer", "germany"]).map((a) => a.id))
+      .toEqual(["germany", "payoneer", "revolut"]);
   });
 });

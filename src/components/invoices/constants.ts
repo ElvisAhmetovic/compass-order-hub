@@ -34,14 +34,6 @@ export const PAYMENT_ACCOUNTS: PaymentAccount[] = [
     bank: "Revolut Ltd"
   },
   {
-    id: "wise",
-    country: "Belgium",
-    name: "Media Marketing WISE",
-    iban: "BE75903030215751",
-    bic: "TRWIBEB1XXX",
-    bank: "Wise"
-  },
-  {
     id: "payoneer",
     country: "Luxembourg",
     name: "Payoneer",
@@ -117,15 +109,14 @@ export const DEFAULT_PAYMENT_ACCOUNT_IDS = ["germany", "revolut"];
 /** Checkbox labels only (owner in brackets) — never printed on invoices. */
 export const PAYMENT_ACCOUNT_OPTIONS = [
   { id: "germany", label: "German Bank Account (Media Marketing)" },
-  { id: "wise", label: "MEDIA MARKETING WISE" },
   { id: "payoneer", label: "MEDIA MARKETING PAYONEER" },
   { id: "wiseUk", label: "MEDIA MARKETING WISE UK" },
   { id: "revolut", label: "WEBS WORKERS LTD REVOLUT" },
 ];
 
 /** Turns saved settings (array, or older single-choice strings) into a list of account ids. */
-/** Monthly package invoices always list German + Revolut, never Wise. */
-export const MONTHLY_PAYMENT_ACCOUNT_IDS = ["germany", "wise"] as const;
+/** Monthly package invoices always list German + Revolut. */
+export const MONTHLY_PAYMENT_ACCOUNT_IDS = ["germany", "revolut"] as const;
 
 export const normalizePaymentAccountIds = (choice?: unknown): string[] => {
   const valid = PAYMENT_ACCOUNT_OPTIONS.map((o) => o.id);
