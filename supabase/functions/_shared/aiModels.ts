@@ -1,8 +1,8 @@
 import { generateResponse } from "npm:@lovable.dev/ai-gateway";
 
-/** Main light model for team AI features; fallback is used only when the main model provably never ran. */
-export const PRIMARY_MODEL = "openai/gpt-5.4-mini";
-export const FALLBACK_MODEL = "openai/gpt-6-astra";
+/** Main model (standard GPT-6 Astra) for team AI features; light fallback; fallback is used only when the main model provably never ran. */
+export const PRIMARY_MODEL = "openai/gpt-6-astra";
+export const FALLBACK_MODEL = "openai/gpt-5.4-mini";
 
 type ErrLike = { code?: string; outcome?: string; httpStatus?: number; remote?: { code?: string | number; type?: string } };
 
