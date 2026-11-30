@@ -1,0 +1,4 @@
+# Edge function rules
+
+- Edge-function AI calls (admin-assistant, outreachDraft, outreach-spam-scan, service-insights, assistant-learn-replies) go through `generateWithFallback` in `_shared/aiModels.ts`: standard `PRIMARY_MODEL` (Astra), one retry on light `FALLBACK_MODEL` only when `shouldFallback` proves the request never started (model unavailable/denied/rate-limited) — why: best quality by default, stays up if the model disappears, never double-charges or duplicates drafts on unclear failures.
+- Assistant knowledge rows carry `source` (chat/manual/site_walkthrough/client_replies) and `kind` (fact/process/rule); `assistant-learn-replies` (admin-only) replaces only `client_replies` rows with anonymised patterns filtered by `patternRejectReason` — why: real client tone is learned without storing personal data.
