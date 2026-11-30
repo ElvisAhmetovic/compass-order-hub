@@ -6,8 +6,8 @@
 - Agents can currently only see clients they created themselves, not all clients.
 - No client portal page reads the clients list. Only team pages, quick search and server jobs do. Server jobs aren't affected by these rules.
 
-## Decision needed (will ask before building)
-Should agents see all clients, like admins, or only the ones they created, like today? The plan uses "same as today" by default, so nothing changes for agents.
+## Decision
+Agents keep seeing only the clients they created, as today (confirmed by owner).
 
 ## Scenarios
 - Given an admin, when they open Clients, then they see, add, edit and delete every client (unchanged).
