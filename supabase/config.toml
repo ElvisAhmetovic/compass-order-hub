@@ -152,3 +152,9 @@ verify_jwt = false
 
 [functions.outreach-reply-send]
 verify_jwt = false
+
+[functions.paid-code-verify]
+verify_jwt = false
+
+[functions.paid-code-rotate]
+verify_jwt = false

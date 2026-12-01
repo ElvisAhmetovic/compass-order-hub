@@ -2,6 +2,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { Invoice, Client, InvoiceLineItem, Payment, InvoiceFormData } from "@/types/invoice";
 import { InvoiceAuditService, type InvoiceAuditSource } from "./invoiceAuditService";
+import { ensurePaidUnlocked } from "@/lib/paidLock";
 
 export class InvoiceService {
   // Helper method to get authenticated user with extensive logging
@@ -397,6 +398,7 @@ export class InvoiceService {
   }
 
   static async updateInvoice(id: string, invoiceData: Partial<InvoiceFormData> | Record<string, any>): Promise<Invoice> {
+    if ((invoiceData as { status?: string }).status === 'paid') await ensurePaidUnlocked();
     const { data, error } = await supabase
       .from('invoices')
       .update(invoiceData)
@@ -676,6 +678,7 @@ export class InvoiceService {
   }
 
   static async addPayment(paymentData: Omit<Payment, 'id' | 'created_at'>): Promise<Payment> {
+    await ensurePaidUnlocked();
     const { data, error } = await supabase
       .from('payments')
       .insert(paymentData)

@@ -29,6 +29,7 @@ import { usePortalStatuses, PORTAL_LABEL } from "@/components/dashboard/portalSt
 import { supabase } from "@/integrations/supabase/client";
 import { enqueueNotification } from "@/utils/notificationQueue";
 import { nextReminderForInvoice } from "@/utils/reminderInterval";
+import { ensurePaidUnlocked } from "@/lib/paidLock";
 
 const getFrequencyLabel = (freq: number): string => {
   if (freq === 1) return "month";
@@ -259,6 +260,7 @@ const MonthlyInstallmentsTable: React.FC<Props> = ({ contracts, installments, on
     const newStatus = installment.payment_status === "paid" ? "unpaid" : "paid";
     setTogglingIds((prev) => new Set(prev).add(installment.id));
     try {
+      if (newStatus === "paid" && (invoiceIdMap[installment.id] || installment.invoice_id)) await ensurePaidUnlocked();
       await monthlyContractService.togglePaymentStatus(installment.id, newStatus);
 
       // Sync linked invoice status

@@ -4,6 +4,7 @@ import { orderLocale } from '@/utils/countryLanguage';
 
 import { supabase } from "@/integrations/supabase/client";
 import { Order, OrderStatus } from "@/types";
+import { ensurePaidUnlocked } from "@/lib/paidLock";
 import { nextReminderForInvoice, nextReminderForOrder } from "@/utils/reminderInterval";
 
 // Short-lived shared cache so several widgets on one page share a single orders download.
@@ -705,6 +706,7 @@ export class OrderService {
     clearOrdersCache();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error('User not authenticated');
+    if (status === 'Invoice Paid' && enabled) await ensurePaidUnlocked();
 
     // Get current order to check existing status
     const { data: currentOrder, error: fetchError } = await supabase

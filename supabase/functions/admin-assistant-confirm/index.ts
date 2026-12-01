@@ -1,6 +1,7 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
 import { json, requireAdmin } from "../_shared/assistantAuth.ts";
+import { isPaidOwner } from "../_shared/paidCodeRules.ts";
 import { ORDER_STATUS_COLUMNS, INVOICE_STATUSES } from "../_shared/assistantRules.ts";
 import { InvoiceIds, BulkStatus, SupportTicket, sendConfirmedReminders, setConfirmedBulkStatus, prepareTicket, claimAssistantAction } from "../_shared/assistantOperations.ts";
 
@@ -32,6 +33,11 @@ Deno.serve(async (req) => {
   const { data: action } = await db.from("assistant_actions").select("*").eq("id", parsed.data.actionId).eq("user_id", userId).maybeSingle();
   if (!action) return json({ error: "Not found" }, 404);
   if (action.status !== "pending") return json({ error: `Already ${action.status}` }, 409);
+  // Paid lock: assistant actions that mark something paid follow the same owner/code rule as the app.
+  if (/"status"\s*:\s*"(paid|Invoice Paid)"|"status_invoice_paid"\s*:\s*true/.test(JSON.stringify(action.args ?? {})) || /payment/i.test(String(action.tool)) && /record|add|create/i.test(String(action.tool))) {
+    const { data: unlock } = await db.from("paid_unlocks").select("id").eq("user_id", userId).gt("expires_at", new Date().toISOString()).limit(1);
+    if (!isPaidOwner(admin.email) && !unlock?.length) return json({ error: "PAID_LOCKED: Marking as paid needs today's unlock code." }, 403);
+  }
   const finish = async (status: string, result: unknown) => {
     const { data: saved, error } = await db.from("assistant_actions").update({ status, result, confirmed_by: userId }).eq("id", action.id).in("status", status === "cancelled" ? ["pending"] : ["pending", "processing"]).select("id");
     if (error) return json({ error: "Could not save action outcome. Do not repeat the action." }, 500);
