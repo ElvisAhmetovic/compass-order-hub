@@ -38,6 +38,12 @@
 - [x] Quick-and-calm motion, unified toast look, last plain "Loading..." texts replaced, red trash buttons, keyboard focus ring
 - [ ] Signed-in click-through of team pages (signed-in checks not available here; owner checks)
 
+## Monthly invoices (Dec 2026)
+- [x] Bank accounts: German Bank + Media Marketing Payoneer, Webs Workers removed
+- [x] Sender stops before the ~150 s edge limit and continues in a fresh run
+- [x] Daily catch-up: same time budget + continuation, so every due client is reached
+- [ ] Watch the 09:00 UTC catch-up send the remaining December invoices
+
 ## Design QA round 3 (approved 2026-11-30)
 - [x] Leftover offer and portal status colours moved to status colours
 - [x] Page fade-in, staggered Today cards, table rows fade, count-up numbers, status pulse on change, tab pop, shimmer loading
