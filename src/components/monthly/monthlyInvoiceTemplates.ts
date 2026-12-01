@@ -40,11 +40,13 @@ SWIFT/BIC: DEUTDE2HP22
 
 Bank: Postbank/DSL Ndl of Deutsche Bank
 
-IBAN: GB40 REVO 2301 2083 3444 14
+Media Marketing Limited (Payoneer)
 
-SWIFT/BIC: REVOGB21
+IBAN: LU57 4080 0000 4918 8578
 
-Bank: Revolut Ltd
+SWIFT/BIC: BCIRLULL
+
+Bank: Payoneer
 
 We kindly request that you settle the invoice amount by the due date stated on the invoice to ensure smooth and uninterrupted processing of your services.
 
@@ -70,11 +72,13 @@ SWIFT/BIC: DEUTDE2HP22
 
 Bank: Postbank/DSL Ndl of Deutsche Bank
 
-IBAN: GB40 REVO 2301 2083 3444 14
+Media Marketing Limited (Payoneer)
 
-SWIFT/BIC: REVOGB21
+IBAN: LU57 4080 0000 4918 8578
 
-Bank: Revolut Ltd
+SWIFT/BIC: BCIRLULL
+
+Bank: Payoneer
 
 Wir bitten Sie, den Rechnungsbetrag bis zu dem auf der Rechnung angegebenen Fälligkeitsdatum zu begleichen, um eine reibungslose und ununterbrochene Bearbeitung Ihrer Dienstleistungen sicherzustellen.
 
@@ -100,11 +104,13 @@ SWIFT/BIC: DEUTDE2HP22
 
 Bank: Postbank/DSL Ndl of Deutsche Bank
 
-IBAN: GB40 REVO 2301 2083 3444 14
+Media Marketing Limited (Payoneer)
 
-SWIFT/BIC: REVOGB21
+IBAN: LU57 4080 0000 4918 8578
 
-Bank: Revolut Ltd
+SWIFT/BIC: BCIRLULL
+
+Bank: Payoneer
 
 Wij verzoeken u vriendelijk het factuurbedrag uiterlijk op de op de factuur vermelde vervaldatum te voldoen om een vlotte en ononderbroken verwerking van uw diensten te garanderen.
 
@@ -130,11 +136,13 @@ SWIFT/BIC: DEUTDE2HP22
 
 Bank: Postbank/DSL Ndl of Deutsche Bank
 
-IBAN: GB40 REVO 2301 2083 3444 14
+Media Marketing Limited (Payoneer)
 
-SWIFT/BIC: REVOGB21
+IBAN: LU57 4080 0000 4918 8578
 
-Bank: Revolut Ltd
+SWIFT/BIC: BCIRLULL
+
+Bank: Payoneer
 
 Nous vous prions de bien vouloir régler le montant de la facture au plus tard à la date d'échéance indiquée sur la facture afin d'assurer un traitement fluide et ininterrompu de vos services.
 
@@ -160,11 +168,13 @@ SWIFT/BIC: DEUTDE2HP22
 
 Bank: Postbank/DSL Ndl of Deutsche Bank
 
-IBAN: GB40 REVO 2301 2083 3444 14
+Media Marketing Limited (Payoneer)
 
-SWIFT/BIC: REVOGB21
+IBAN: LU57 4080 0000 4918 8578
 
-Bank: Revolut Ltd
+SWIFT/BIC: BCIRLULL
+
+Bank: Payoneer
 
 Le rogamos que liquide el importe de la factura a más tardar en la fecha de vencimiento indicada en la factura para garantizar un procesamiento fluido e ininterrumpido de sus servicios.
 
@@ -190,11 +200,13 @@ SWIFT/BIC: DEUTDE2HP22
 
 Bank: Postbank/DSL Ndl of Deutsche Bank
 
-IBAN: GB40 REVO 2301 2083 3444 14
+Media Marketing Limited (Payoneer)
 
-SWIFT/BIC: REVOGB21
+IBAN: LU57 4080 0000 4918 8578
 
-Bank: Revolut Ltd
+SWIFT/BIC: BCIRLULL
+
+Bank: Payoneer
 
 Vi beder dig venligst om at betale fakturabeløbet senest på den forfaldsdato, der er angivet på fakturaen for at sikre en problemfri og uafbrudt behandling af dine tjenester.
 
@@ -220,11 +232,13 @@ SWIFT/BIC: DEUTDE2HP22
 
 Bank: Postbank/DSL Ndl of Deutsche Bank
 
-IBAN: GB40 REVO 2301 2083 3444 14
+Media Marketing Limited (Payoneer)
 
-SWIFT/BIC: REVOGB21
+IBAN: LU57 4080 0000 4918 8578
 
-Bank: Revolut Ltd
+SWIFT/BIC: BCIRLULL
+
+Bank: Payoneer
 
 Vi ber deg vennligst om å betale fakturabeløpet innen forfallsdatoen som er angitt på fakturaen for å sikre en smidig og uavbrutt behandling av dine tjenester.
 
@@ -250,11 +264,13 @@ SWIFT/BIC: DEUTDE2HP22
 
 Bank: Postbank/DSL Ndl of Deutsche Bank
 
-IBAN: GB40 REVO 2301 2083 3444 14
+Media Marketing Limited (Payoneer)
 
-SWIFT/BIC: REVOGB21
+IBAN: LU57 4080 0000 4918 8578
 
-Bank: Revolut Ltd
+SWIFT/BIC: BCIRLULL
+
+Bank: Payoneer
 
 Žádáme Vás o uhrazení částky faktury do data splatnosti uvedeného na faktuře, aby bylo zajištěno plynulé a nepřerušené zpracování Vašich služeb.
 
@@ -280,11 +296,13 @@ SWIFT/BIC: DEUTDE2HP22
 
 Bank: Postbank/DSL Ndl of Deutsche Bank
 
-IBAN: GB40 REVO 2301 2083 3444 14
+Media Marketing Limited (Payoneer)
 
-SWIFT/BIC: REVOGB21
+IBAN: LU57 4080 0000 4918 8578
 
-Bank: Revolut Ltd
+SWIFT/BIC: BCIRLULL
+
+Bank: Payoneer
 
 Uprzejmie prosimy o uregulowanie kwoty faktury do terminu płatności wskazanego na fakturze w celu zapewnienia sprawnego i nieprzerwanego przetwarzania Państwa usług.
 
@@ -310,11 +328,13 @@ SWIFT/BIC: DEUTDE2HP22
 
 Bank: Postbank/DSL Ndl of Deutsche Bank
 
-IBAN: GB40 REVO 2301 2083 3444 14
+Media Marketing Limited (Payoneer)
 
-SWIFT/BIC: REVOGB21
+IBAN: LU57 4080 0000 4918 8578
 
-Bank: Revolut Ltd
+SWIFT/BIC: BCIRLULL
+
+Bank: Payoneer
 
 Vi ber dig vänligen att betala fakturabeloppet senast på det förfallodatum som anges på fakturan för att säkerställa en smidig och oavbruten hantering av dina tjänster.
 

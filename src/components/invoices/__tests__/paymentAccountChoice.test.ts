@@ -21,8 +21,9 @@ describe("Payoneer account", () => {
   it("is not ticked by default", () => {
     expect(norm(undefined)).not.toContain("payoneer");
   });
-  it("is never on monthly invoices", () => {
-    expect([...MONTHLY_PAYMENT_ACCOUNT_IDS]).not.toContain("payoneer");
+  it("is on monthly invoices (owner switched from Revolut, Dec 2026)", () => {
+    expect([...MONTHLY_PAYMENT_ACCOUNT_IDS]).toContain("payoneer");
+    expect([...MONTHLY_PAYMENT_ACCOUNT_IDS]).not.toContain("revolut");
   });
   it("uses the owner names from the list as tick-box labels", () => {
     expect(OPTS.map((o) => o.label)).toEqual(["German Bank Account (Media Marketing)", "MEDIA MARKETING PAYONEER", "WEBS WORKERS LTD REVOLUT", "WEBS WORKERS LTD PAYONEER"]);

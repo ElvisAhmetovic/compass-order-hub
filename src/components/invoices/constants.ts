@@ -114,8 +114,8 @@ export const PAYMENT_ACCOUNT_OPTIONS = [
 ];
 
 /** Turns saved settings (array, or older single-choice strings) into a list of account ids. */
-/** Monthly package invoices always list German + Revolut. */
-export const MONTHLY_PAYMENT_ACCOUNT_IDS = ["germany", "revolut"] as const;
+/** Monthly package invoices always list German + Media Marketing Payoneer (owner, Dec 2026). */
+export const MONTHLY_PAYMENT_ACCOUNT_IDS = ["germany", "payoneer"] as const;
 
 export const normalizePaymentAccountIds = (choice?: unknown): string[] => {
   const valid = PAYMENT_ACCOUNT_OPTIONS.map((o) => o.id);

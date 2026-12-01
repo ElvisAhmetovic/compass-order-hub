@@ -275,9 +275,10 @@ export const buildReminderEmailHtml = (data: {
                 <tr><td style="color:#5f6368; padding:3px 0; font-family:Roboto,Arial,sans-serif; font-size:13px;">IBAN:</td><td style="color:#0f1b3d; font-family:Roboto,Arial,sans-serif; font-size:13px;">DE91240703680071572200</td></tr>
                 <tr><td style="color:#5f6368; padding:3px 0; font-family:Roboto,Arial,sans-serif; font-size:13px;">BIC:</td><td style="color:#0f1b3d; font-family:Roboto,Arial,sans-serif; font-size:13px;">DEUTDE2HP22</td></tr>
                 <tr><td style="color:#5f6368; padding:3px 0; font-family:Roboto,Arial,sans-serif; font-size:13px;">Bank:</td><td style="color:#0f1b3d; font-family:Roboto,Arial,sans-serif; font-size:13px;">Postbank/DSL Ndl of Deutsche Bank</td></tr>
-                <tr><td style="color:#5f6368; padding:3px 0; font-family:Roboto,Arial,sans-serif; font-size:13px;">IBAN:</td><td style="color:#0f1b3d; font-family:Roboto,Arial,sans-serif; font-size:13px;">GB40REVO23012083344414</td></tr>
-                <tr><td style="color:#5f6368; padding:3px 0; font-family:Roboto,Arial,sans-serif; font-size:13px;">BIC:</td><td style="color:#0f1b3d; font-family:Roboto,Arial,sans-serif; font-size:13px;">REVOGB21</td></tr>
-                <tr><td style="color:#5f6368; padding:3px 0; font-family:Roboto,Arial,sans-serif; font-size:13px;">Bank:</td><td style="color:#0f1b3d; font-family:Roboto,Arial,sans-serif; font-size:13px;">Revolut Ltd</td></tr>
+                <tr><td colspan="2" style="font-weight:bold; padding:8px 0 4px; color:#0f1b3d; font-family:Roboto,Arial,sans-serif; font-size:14px;">Media Marketing Limited (Payoneer)</td></tr>
+                <tr><td style="color:#5f6368; padding:3px 0; font-family:Roboto,Arial,sans-serif; font-size:13px;">IBAN:</td><td style="color:#0f1b3d; font-family:Roboto,Arial,sans-serif; font-size:13px;">LU574080000049188578</td></tr>
+                <tr><td style="color:#5f6368; padding:3px 0; font-family:Roboto,Arial,sans-serif; font-size:13px;">BIC:</td><td style="color:#0f1b3d; font-family:Roboto,Arial,sans-serif; font-size:13px;">BCIRLULL</td></tr>
+                <tr><td style="color:#5f6368; padding:3px 0; font-family:Roboto,Arial,sans-serif; font-size:13px;">Bank:</td><td style="color:#0f1b3d; font-family:Roboto,Arial,sans-serif; font-size:13px;">Payoneer</td></tr>
               </table>
             </td></tr>
           </table>
