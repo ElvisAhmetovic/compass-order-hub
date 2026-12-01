@@ -2,6 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { jsPDF } from "https://esm.sh/jspdf@2.5.1";
 import { isCompanyWeekend } from "../_shared/businessDays.ts";
 import { stripeBillsContract } from "../_shared/stripeRules.ts";
+import { BANK_ACCOUNTS, shouldHandOff } from "./monthlyRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -19,7 +20,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // even when several invocations run back-to-back.
 const INTER_EMAIL_DELAY_MS = 2000;   // pause between client and team email
 const INTER_CONTRACT_DELAY_MS = 4000; // pause between contracts in batch mode
-const RATE_LIMIT_BACKOFF_MS = 1500;   // extra sleep after a 429 before retrying
+const RATE_LIMIT_BACKOFF_MS = 1500;
+   // extra sleep after a 429 before retrying
 
 // Wrap a Resend send with one automatic retry on HTTP 429 (Too Many Requests).
 async function resendFetchWithRetry(body: unknown): Promise<Response> {
@@ -335,10 +337,7 @@ const COMPANY = {
 
 const REGISTERED_OFFICE = "Monomark House, 27 Old Gloucester Street, London WC1N 3AX, United Kingdom";
 
-const BANK_ACCOUNTS = [
-  { label: "German Bank Account", iban: "DE91240703680071572200", bic: "DEUTDE2HP22", bank: "Postbank/DSL Ndl of Deutsche Bank", accountHolder: "Dr. Selmin Huzbasic" },
-  { label: "Webs Workers LTD", iban: "GB40REVO23012083344414", bic: "REVOGB21", bank: "Revolut Ltd" },
-];
+
 
 const LOGO_URL = "https://empriatech.com/__l5e/assets-v1/c75cf69c-b426-41f3-a0ee-f479e4acf86e/media-marketing-symbol.png";
 function bytesToBase64(input: Uint8Array | ArrayBuffer): string {
@@ -879,6 +878,7 @@ Deno.serve(async (req) => {
   }
 
   let runId: string | null = null;
+  const startedAtMs = Date.now();
   let supabase: any = null;
 
   try {
@@ -946,7 +946,12 @@ Deno.serve(async (req) => {
       }
     };
 
+    let handedOff = false;
     for (const contract of contracts) {
+      if (shouldHandOff(startedAtMs, Date.now(), Boolean(contractIdFilter))) {
+        handedOff = true;
+        break;
+      }
       try {
         // Stripe subscriptions bill themselves (recorded by stripe-webhook) — never also send a bank-transfer invoice.
         if (stripeBillsContract(contract.payment_method, contract.stripe_status)) {
@@ -1208,8 +1213,22 @@ Deno.serve(async (req) => {
 
     console.log(`Processed ${processed} installments, created ${invoicesCreated} invoices, sent ${emailsSent} client emails, ${teamEmailsSent} team emails, ${errorsCount} errors`);
 
+    if (handedOff) {
+      // Continue in a fresh run: already-sent months are skipped there, so nobody is billed twice.
+      const hop = Number(url.searchParams.get("hop") || "0") + 1;
+      if (hop <= 10) {
+        fetch(`${supabaseUrl}/functions/v1/generate-monthly-installments?trigger=${encodeURIComponent(triggerSource)}&hop=${hop}`, {
+          method: "POST", headers: { Authorization: `Bearer ${serviceRoleKey}` },
+        }).catch((e) => console.error("Hand-off to next batch failed:", e));
+        await sleep(1500);
+      } else {
+        console.error("Hand-off limit reached; daily catch-up will finish the rest");
+      }
+    }
+
     if (runId) {
       await supabase.from("monthly_cron_runs").update({
+        notes: handedOff ? "Time limit reached - continued in a new run" : null,
         status: errorsCount > 0 ? "completed_with_errors" : "completed",
         finished_at: new Date().toISOString(),
         contracts_total: contracts.length,
