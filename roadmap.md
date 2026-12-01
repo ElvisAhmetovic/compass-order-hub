@@ -42,7 +42,7 @@
 - [x] Bank accounts: German Bank + Media Marketing Payoneer, Webs Workers removed
 - [x] Sender stops before the ~150 s edge limit and continues in a fresh run
 - [x] Daily catch-up: same time budget + continuation, so every due client is reached
-- [ ] Watch the 09:00 UTC catch-up send the remaining December invoices
+- [x] Watch the 09:00 UTC catch-up send the remaining December invoices (done 1 Dec: 66 of 68 sent, 2 not due)
 
 ## Design QA round 3 (approved 2026-11-30)
 - [x] Leftover offer and portal status colours moved to status colours
