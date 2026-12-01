@@ -2589,6 +2589,106 @@ export type Database = {
         }
         Relationships: []
       }
+      paid_change_log: {
+        Row: {
+          created_at: string
+          entity: string
+          id: string
+          record_id: string | null
+          user_email: string | null
+          user_id: string | null
+          via: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          entity: string
+          id?: string
+          record_id?: string | null
+          user_email?: string | null
+          user_id?: string | null
+          via: string
+        }
+        Update: {
+          created_at?: string
+          entity?: string
+          id?: string
+          record_id?: string | null
+          user_email?: string | null
+          user_id?: string | null
+          via?: string
+        }
+        Relationships: []
+      }
+      paid_code_attempts: {
+        Row: {
+          created_at: string
+          id: string
+          success: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          success: boolean
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          success?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
+      paid_unlock_codes: {
+        Row: {
+          code_hash: string
+          created_at: string
+          id: string
+          valid_from: string
+          valid_until: string
+        }
+        ComputedFields: never
+        Insert: {
+          code_hash: string
+          created_at?: string
+          id?: string
+          valid_from?: string
+          valid_until: string
+        }
+        Update: {
+          code_hash?: string
+          created_at?: string
+          id?: string
+          valid_from?: string
+          valid_until?: string
+        }
+        Relationships: []
+      }
+      paid_unlocks: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       payment_reminder_logs: {
         Row: {
           action: string
@@ -4462,6 +4562,7 @@ export type Database = {
         }
         Returns: number
       }
+      can_set_paid: { Args: Record<PropertyKey, never>; Returns: boolean }
       client_owns_order: {
         Args: {
           p_client_id: string
@@ -4504,6 +4605,7 @@ export type Database = {
         Args: { company_id_param: string }
         Returns: boolean
       }
+      is_paid_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_team: { Args: Record<PropertyKey, never>; Returns: boolean }
       portal_status_for_emails: {
         Args: { p_emails: string[] }
