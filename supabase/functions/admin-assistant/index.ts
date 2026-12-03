@@ -1,4 +1,5 @@
 import { generateWithFallback } from "../_shared/aiModels.ts";
+import { HISTORY_MESSAGES, toolOutput } from "./costRules.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
 import { json, requireAdmin } from "../_shared/assistantAuth.ts";
@@ -159,7 +160,7 @@ Deno.serve(async (req) => {
   if (insErr) return json({ error: insErr.message }, 500);
   if (thread.title === "New chat") await db.from("assistant_threads").update({ title: message.slice(0, 60) }).eq("id", threadId);
 
-  const { data: hist } = await db.from("assistant_messages").select("role,content").eq("thread_id", threadId).order("created_at", { ascending: false }).limit(30);
+  const { data: hist } = await db.from("assistant_messages").select("role,content").eq("thread_id", threadId).order("created_at", { ascending: false }).limit(HISTORY_MESSAGES);
   // deno-lint-ignore no-explicit-any
   const input: any[] = (hist ?? []).reverse().map((m) => ({ role: m.role, content: m.content }));
   const ctx: Ctx = { db: admin, threadId };
@@ -188,7 +189,7 @@ Deno.serve(async (req) => {
         trace.push({ tool: call.name, args, result });
         const r = result as { action_id?: string };
         if (r.action_id) actions.push(r.action_id);
-        input.push({ type: "function_call_output", call_id: call.call_id, output: JSON.stringify(result).slice(0, 20000) });
+        input.push({ type: "function_call_output", call_id: call.call_id, output: toolOutput(result) });
       }
     }
   } catch (e) {
